@@ -679,6 +679,12 @@ static void drawGameListCards(GameWindow *window, WinInstanceData *instData)
 
 // Tooltips -------------------------------------------------------------------------------
 
+// The scroll bar is a child of the list and a row is found by height alone, so a point on the bar would give the row beside it.
+static Bool overListScrollBar(GameWindow *window, Int x, Int y)
+{
+	return window->winPointInChild(x, y, TRUE) != window;
+}
+
 static void playerTooltip(GameWindow *window,
 													WinInstanceData *instData,
 													UnsignedInt mouse)
@@ -688,6 +694,10 @@ static void playerTooltip(GameWindow *window,
 	y = HILONGTOSHORT(mouse);
 
 	GadgetListBoxGetEntryBasedOnXY(window, x, y, row, col);
+	if (overListScrollBar(window, x, y))
+	{
+		row = -1;
+	}
 	GenOnlineRoomsInterface* pRoomsInterface = GenOnlineServicesManager::GetInterface<GenOnlineRoomsInterface>();
 	NetworkRoomMember* roomMember = (row >= 0 && pRoomsInterface != nullptr) ? pRoomsInterface->GetRoomMemberFromID((int)(intptr_t)GadgetListBoxGetItemData(window, row, 0)) : nullptr;
 	if (roomMember == nullptr)
@@ -1361,7 +1371,7 @@ static Bool chatLineAuthorCard(GameWindow *window, Int x, Int y, GenOnlinePlayer
 static void chatTooltip(GameWindow *window, WinInstanceData *, UnsignedInt mouse)
 {
 	GenOnlinePlayerCardInfo info;
-	if (!chatLineAuthorCard(window, LOLONGTOSHORT(mouse), HILONGTOSHORT(mouse), info))
+	if (overListScrollBar(window, LOLONGTOSHORT(mouse), HILONGTOSHORT(mouse)) || !chatLineAuthorCard(window, LOLONGTOSHORT(mouse), HILONGTOSHORT(mouse), info))
 	{
 		GenOnlineHidePlayerCard();
 		return;

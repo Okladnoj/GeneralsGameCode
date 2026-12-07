@@ -459,7 +459,11 @@ void drawCard(GameWindow *window, WinInstanceData *)
 	}
 	const MouseIO *mouse = TheMouse->getMouseStatus();
 	const Bool inside = mouse->pos.x >= s_hot.lo.x && mouse->pos.x < s_hot.hi.x && mouse->pos.y >= s_hot.lo.y && mouse->pos.y < s_hot.hi.y;
-	if (!inside)
+	// A held scroll thumb moves over the rows of its list, which would otherwise keep the card of a row open.
+	GameWindow *grabbed = TheWindowManager->winGetGrabWindow();
+	const Bool scrolling = grabbed != nullptr && (BitIsSet(grabbed->winGetStyle(), GWS_VERT_SLIDER)
+		|| (grabbed->winGetParent() != nullptr && BitIsSet(grabbed->winGetParent()->winGetStyle(), GWS_VERT_SLIDER)));
+	if (!inside || scrolling)
 	{
 		// The window is only hidden here, because destroying it unlinks it while the window list is being drawn.
 		window->winHide(TRUE);
