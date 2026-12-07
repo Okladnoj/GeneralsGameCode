@@ -2217,7 +2217,7 @@ void drawKindIcon(const Item &item, Int x, Int y, Int size)
 		return;
 	}
 	Color fill = GameMakeColor(24, 44, 120, 255);
-	Color frame = GameMakeColor(98, 109, 250, 255);
+	Color frame = GameMakeColor(37, 52, 255, 255);
 	std::wstring label = L"GRP";
 	if (item.kind == static_cast<Int>(ConversationKind::Clan))
 	{
@@ -2606,7 +2606,7 @@ Int drawInviteCard(const Rect &conv, Int top, Int mouseX, Int mouseY)
 	const Bool pending = state == LobbyInviteState::Pending;
 	const Rect card = { conv.left + pad, top + gap, conv.right - pad, top + gap + cardHeight };
 	TheWindowManager->winFillRect(GOUIColor(GOUICOLOR_FIELD_FILL, GameMakeColor(12, 16, 42, 255)), 1.0f, card.left, card.top, card.right, card.bottom);
-	GadgetListBoxDrawKitFrame(pending ? GOUIColor(GOUICOLOR_LINE_HILITE, GameMakeColor(98, 109, 250, 255)) : lineColor(), card.left, card.top, card.right - card.left, card.bottom - card.top);
+	GadgetListBoxDrawKitFrame(pending ? GOUIColor(GOUICOLOR_LINE_HILITE, GameMakeColor(37, 52, 255, 255)) : lineColor(), card.left, card.top, card.right - card.left, card.bottom - card.top);
 
 	Int right = card.right - pad;
 	if (pending)

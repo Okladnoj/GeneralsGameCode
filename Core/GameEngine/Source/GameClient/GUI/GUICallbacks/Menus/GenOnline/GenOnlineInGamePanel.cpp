@@ -277,7 +277,7 @@ namespace
 	// The kit edge of a control at rest, which outlines the keyboard focus.
 	Color focusColor()
 	{
-		return GOUIColor(GOUICOLOR_LINE_HILITE, GameMakeColor(84, 95, 255, 255));
+		return GOUIColor(GOUICOLOR_LINE_HILITE, GameMakeColor(37, 52, 255, 255));
 	}
 
 	Color lineColor()
@@ -1154,7 +1154,7 @@ namespace
 		if (closeLit)
 		{
 			TheWindowManager->winFillRect(GameMakeColor(43, 52, 184, 160), 1.0f, close.left, close.top, close.right, close.bottom);
-			TheWindowManager->winOpenRect(GOUIColor(GOUICOLOR_LINE_HILITE, GameMakeColor(98, 109, 250, 255)), 1.0f, close.left, close.top, close.right, close.bottom);
+			TheWindowManager->winOpenRect(GOUIColor(GOUICOLOR_LINE_HILITE, GameMakeColor(37, 52, 255, 255)), 1.0f, close.left, close.top, close.right, close.bottom);
 		}
 		drawCentredText(FALSE, UnicodeString(L"\x00D7"), close, closeLit ? GenOnlineKitTextColor(TRUE) : dimColor());
 		const Int left = strip.left + scaleX(Inset);

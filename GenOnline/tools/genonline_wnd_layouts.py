@@ -436,7 +436,7 @@ MENU_RULES = ("frame", "edges", "labels", "spacing", "insets", "gaps", "columns"
 IN_GAME_RULES = ("edges", "labels", "spacing")
 KEPT_RULES = ("rows",)     # equal rows within STRICT only
 
-# retail blue family and the retail Generals frame gold -> the frame line #2F37A8, which the engine shows in the colour of the theme
+# retail blue family and the retail Generals frame gold -> the frame key (47, 55, 168), which the engine shows in the colour of the theme
 COLOR_REMAP = {
     (47, 55, 168): (47, 55, 168),
     (49, 55, 168): (47, 55, 168),
@@ -507,7 +507,7 @@ SETUP_ADDED_WINDOWS = {
 }
 
 # kit colours of the menu colour fixes (kit_colors), the colours of the kit art (GenOnline/tools/genonline_ui_kit.py BUTTON_STATES)
-KIT_HILITE = (98, 109, 250)          # the control edge
+KIT_HILITE = (98, 109, 250)          # the control edge key, the engine shows the LineHilite colour of the theme for it
 KIT_DISABLED_LINE = (78, 80, 115)
 KIT_BUTTON_FILL = (7, 10, 24)
 KIT_HILITE_FILL = (43, 52, 184)

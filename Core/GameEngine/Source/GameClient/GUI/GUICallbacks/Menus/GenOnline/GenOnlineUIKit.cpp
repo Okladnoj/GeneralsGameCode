@@ -194,7 +194,7 @@ void GenOnlineDrawKitStripTab(Int x, Int y, Int width, Int height, Bool first, B
 {
 	const Int line = (std::max)(1, GadgetListBoxGetKitScrollLineWidth());
 	const Color frame = GOUIColor(GOUICOLOR_LINE, GameMakeColor(47, 55, 168, 255));
-	const Color edge = GOUIColor(GOUICOLOR_LINE_HILITE, GameMakeColor(98, 109, 250, 255));
+	const Color edge = GOUIColor(GOUICOLOR_LINE_HILITE, GameMakeColor(37, 52, 255, 255));
 	if (lit)
 	{
 		TheWindowManager->winFillRect(GameMakeColor(43, 52, 184, 96), 1.0f, x, y, x + width, y + height);

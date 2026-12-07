@@ -64,9 +64,9 @@ THEME = sys.argv[sys.argv.index("--theme") + 1] if "--theme" in sys.argv else ""
 THEMES = {
     "zerohour": {},  # the colours of the kit as drawn
     "generals": {
-        "#545FFF": "#B67F20",  # control edge at rest
-        "#7D86FF": "#E8AB30",  # control edge under the mouse
-        "#B2B7FF": "#F4CD71",  # control edge pressed, the focused field and the open drop-down
+        "#2534FF": "#B67F20",  # control edge at rest
+        "#626DFA": "#E8AB30",  # control edge under the mouse
+        "#7BEDFB": "#F4CD71",  # control edge pressed, the focused field and the open drop-down
         "#404159": "#4A4232",  # control edge disabled
         "#4E5073": "#5A4A38",  # unlit rating star
         "#2F37A8": "#6B3A06",  # frame line
@@ -89,12 +89,12 @@ def rgba(hex_color, alpha=1.0):
 
 TRANSPARENT = (0.0, 0.0, 0.0, 0.0)
 
-# The palette of the Retail refined design (odd/design/r2-refined/spec.md): retail Zero Hour colours in one violet blue
+# The palette of the Retail refined design (odd/design/r2-refined/spec.md): retail Zero Hour colours in one blue
 # family plus the retail hover green. Each retail border is a pair of colours per state, the kit draws the one retail
 # colour that sits between them, so the edge brightens in the retail order without the cyan core.
-EDGE = rgba("#545FFF")            # at rest, also the value of sliders, progress bars and scroll thumbs
-EDGE_HOVER = rgba("#7D86FF")      # under the mouse, also a scroll thumb under the mouse or dragged
-EDGE_PRESSED = rgba("#B2B7FF")    # pressed
+EDGE = rgba("#2534FF")            # at rest, also the value of sliders, progress bars and scroll thumbs
+EDGE_HOVER = rgba("#626DFA")      # under the mouse, also a scroll thumb under the mouse or dragged
+EDGE_PRESSED = rgba("#7BEDFB")    # pressed
 EDGE_OFF = rgba("#404159")        # disabled
 FRAME = rgba("#2F37A8")           # windows, lists, panels, tab strips and tracks
 ACCENT = rgba("#BAFF0C")          # the retail hover: the text and icon of a control under the mouse, and nothing else
@@ -151,7 +151,8 @@ SLIDER_ON = (EDGE, EDGE)
 SLIDER_OFF = (FRAME, FILL)
 SLIDER_HOVER = rgba("#2B34B8", 0.25)
 # track slider (drawn only by the GO track slider draw): plain flat bars with square ends, no outline
-SLIDER_TRACK = FRAME
+# the empty track is the frame line at half strength, so the value reads against it as the retail lit blocks do against the dark ones
+SLIDER_TRACK = rgba("#2F37A8", 0.5)
 SLIDER_FILL = EDGE
 # the thumb is a plain bar at the value, 4 units wide and 1.75 track heights tall (W3DHorizontalSlider)
 # the thumb takes the pale edge tone at rest and white under the mouse, a slider has no text, so it never turns green
