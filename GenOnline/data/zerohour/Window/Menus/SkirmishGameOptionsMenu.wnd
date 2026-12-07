@@ -98,8 +98,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 84 514,
-                   BOTTOMRIGHT: 263 550,
+      SCREENRECT = UPPERLEFT: 37 514,
+                   BOTTOMRIGHT: 216 550,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ButtonStart";
       STATUS = ENABLED+IMAGE+NOFOCUS;
@@ -194,8 +194,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 533 514,
-                   BOTTOMRIGHT: 709 550,
+      SCREENRECT = UPPERLEFT: 581 514,
+                   BOTTOMRIGHT: 757 550,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ButtonBack";
       STATUS = ENABLED+IMAGE+NOFOCUS;
@@ -242,8 +242,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = USER;
-      SCREENRECT = UPPERLEFT: 296 350,
-                   BOTTOMRIGHT: 756 508,
+      SCREENRECT = UPPERLEFT: 291 350,
+                   BOTTOMRIGHT: 757 508,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:";
       STATUS = ENABLED;
@@ -289,8 +289,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = SCROLLLISTBOX;
-      SCREENRECT = UPPERLEFT: 299 343,
-                   BOTTOMRIGHT: 755 508,
+      SCREENRECT = UPPERLEFT: 294 343,
+                   BOTTOMRIGHT: 756 508,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ListboxInfo";
       STATUS = ENABLED;
@@ -351,8 +351,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = HORZSLIDER;
-      SCREENRECT = UPPERLEFT: 168 310,
-                   BOTTOMRIGHT: 261 337,
+      SCREENRECT = UPPERLEFT: 189 310,
+                   BOTTOMRIGHT: 276 337,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:SliderGameSpeed";
       STATUS = ENABLED+IMAGE+TABSTOP;
@@ -476,8 +476,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 30 312,
-                   BOTTOMRIGHT: 169 336,
+      SCREENRECT = UPPERLEFT: 37 312,
+                   BOTTOMRIGHT: 185 336,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:StaticTextBattleHonors1";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -525,8 +525,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 356 309,
-                   BOTTOMRIGHT: 452 333,
+      SCREENRECT = UPPERLEFT: 366 312,
+                   BOTTOMRIGHT: 462 336,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:";
       STATUS = ENABLED+IMAGE;
@@ -575,8 +575,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = CHECKBOX;
-      SCREENRECT = UPPERLEFT: 598 311,
-                   BOTTOMRIGHT: 755 335,
+      SCREENRECT = UPPERLEFT: 588 312,
+                   BOTTOMRIGHT: 757 336,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:CheckboxLimitSuperweapons";
       STATUS = ENABLED+IMAGE;
@@ -624,8 +624,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 454 311,
-                   BOTTOMRIGHT: 561 331,
+      SCREENRECT = UPPERLEFT: 466 314,
+                   BOTTOMRIGHT: 573 334,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ComboBoxStartingCash";
       STATUS = ENABLED+IMAGE;
@@ -866,7 +866,7 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = USER;
-      SCREENRECT = UPPERLEFT: 46 350,
+      SCREENRECT = UPPERLEFT: 37 350,
                    BOTTOMRIGHT: 287 508,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:";

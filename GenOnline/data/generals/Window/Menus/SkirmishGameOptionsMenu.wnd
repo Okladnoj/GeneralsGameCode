@@ -98,8 +98,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 93 509,
-                   BOTTOMRIGHT: 267 545,
+      SCREENRECT = UPPERLEFT: 56 509,
+                   BOTTOMRIGHT: 230 545,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ButtonStart";
       STATUS = ENABLED+IMAGE+NOFOCUS;
@@ -194,8 +194,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 529 509,
-                   BOTTOMRIGHT: 700 545,
+      SCREENRECT = UPPERLEFT: 574 509,
+                   BOTTOMRIGHT: 745 545,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ButtonBack";
       STATUS = ENABLED+IMAGE+NOFOCUS;
@@ -1063,7 +1063,7 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 542 280,
+      SCREENRECT = UPPERLEFT: 544 280,
                    BOTTOMRIGHT: 708 304,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ButtonSelectMap";
@@ -9497,8 +9497,8 @@ WINDOW
 CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 548 328,
-                   BOTTOMRIGHT: 715 348,
+      SCREENRECT = UPPERLEFT: 544 328,
+                   BOTTOMRIGHT: 708 348,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ComboBoxStartingCash";
       STATUS = ENABLED+IMAGE;
