@@ -120,6 +120,9 @@ public:
 	int Social_CommunicatorX() const { return m_Social_CommunicatorX; }
 	int Social_CommunicatorY() const { return m_Social_CommunicatorY; }
 	void Social_SetCommunicatorPosition(int x, int y);
+	// The order of the conversation list: 0 newest activity first, 1 online players first, 2 by name.
+	int Social_ConversationSort() const { return m_Social_ConversationSort; }
+	void Social_SetConversationSort(int sort);
 
 
 	// Debug mode turns on verbose logs and full crash dumps.
@@ -236,6 +239,7 @@ private:
 	std::string m_Social_PresenceStatus = "online";
 	int m_Social_CommunicatorX = -1;
 	int m_Social_CommunicatorY = -1;
+	int m_Social_ConversationSort = 0;
 
 	std::set<std::string> m_Maps_Favourites;
 

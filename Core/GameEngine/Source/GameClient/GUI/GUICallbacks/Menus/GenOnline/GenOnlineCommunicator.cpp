@@ -151,6 +151,7 @@ enum ButtonAction
 	BUTTON_DECLINE_INVITE,
 	BUTTON_PICK,
 	BUTTON_NEW_GROUP,
+	BUTTON_SORT,
 	BUTTON_CREATE_GROUP,
 	BUTTON_ADD_PICKED,
 	BUTTON_CANCEL_PICK,
@@ -273,6 +274,9 @@ struct TopRow
 GameWindow *s_parent = nullptr;
 GameWindow *s_search = nullptr;
 GameWindow *s_tag = nullptr;
+// The third entry filters the conversation list by name and shows on the Messages tab only.
+GameWindow *s_filter = nullptr;
+Bool s_filterShown = FALSE;
 const char *s_hintKey = nullptr;
 Pick s_pick;
 Confirm s_confirm;
@@ -488,6 +492,17 @@ std::wstring searchText()
 	return text.str();
 }
 
+std::wstring filterText()
+{
+	if (s_filter == nullptr)
+	{
+		return std::wstring();
+	}
+	UnicodeString text = GadgetTextEntryGetText(s_filter);
+	text.trim();
+	return text.str();
+}
+
 void requestStats(const std::vector<int64_t> &users)
 {
 	GenOnlineStatsInterface *pStats = GenOnlineServicesManager::GetInterface<GenOnlineStatsInterface>();
@@ -586,6 +601,13 @@ UnicodeString buttonLabel(ButtonAction action, int64_t user)
 	case BUTTON_DECLINE_INVITE: return TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOClanDecline", L"Decline");
 	case BUTTON_PICK: return s_pick.chosen.contains(user) ? TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOGroupChosen", L"Chosen") : TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOGroupChoose", L"Choose");
 	case BUTTON_NEW_GROUP: return TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOChatNew", L"+ New chat");
+	case BUTTON_SORT:
+		switch (GenOnlineServicesManager::Settings.Social_ConversationSort())
+		{
+		case 1: return TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOChatSortOnline", L"Sort: Online");
+		case 2: return TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOChatSortName", L"Sort: Name");
+		default: return TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOChatSortRecent", L"Sort: Recent");
+		}
 	case BUTTON_INVITE_JOIN: return TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOJoin", L"Join");
 	case BUTTON_INVITE_DISMISS: return TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOInviteDismiss", L"Dismiss");
 	case BUTTON_MANAGE: return TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOClanManage", L"Manage");
@@ -1068,9 +1090,16 @@ void buildMessages(GenOnlineSocialInterface *social, std::vector<int64_t> &users
 	{
 		s_friendsOnline += pair.second.online ? 1 : 0;
 	}
+	const std::wstring filter = lowered(filterText());
+	Int conversations = 0;
 	for (const GenOnlineRealtime::ConversationEntry &entry : GenOnlineGetConversationList())
 	{
 		s_messagesUnread += entry.unread > 0 ? 1 : 0;
+		++conversations;
+		if (!matchesFilter(filter, from_utf8(entry.name)))
+		{
+			continue;
+		}
 		Item item;
 		item.conversation = TRUE;
 		item.key = entry.key;
@@ -1103,7 +1132,19 @@ void buildMessages(GenOnlineSocialInterface *social, std::vector<int64_t> &users
 		}
 		items.push_back(item);
 	}
-	s_conversations = (Int)items.size();
+	s_conversations = conversations;
+	// The list arrives newest activity first, and a stable sort keeps that order inside each group.
+	switch (GenOnlineServicesManager::Settings.Social_ConversationSort())
+	{
+	case 1:
+		std::stable_sort(items.begin(), items.end(), [](const Item &a, const Item &b) { return (a.dot == "offline") < (b.dot == "offline"); });
+		break;
+	case 2:
+		std::stable_sort(items.begin(), items.end(), [](const Item &a, const Item &b) { return lowered(a.name) < lowered(b.name); });
+		break;
+	default:
+		break;
+	}
 }
 
 void buildClan(GenOnlineSocialInterface *social, std::vector<int64_t> &users)
@@ -1877,6 +1918,11 @@ void runTopAction(ButtonAction action)
 	case BUTTON_NEW_GROUP:
 		startPicker(0);
 		return;
+	case BUTTON_SORT:
+		GenOnlineServicesManager::Settings.Social_SetConversationSort((GenOnlineServicesManager::Settings.Social_ConversationSort() + 1) % 3);
+		s_first[VIEW_MESSAGES] = 0;
+		s_dirty = TRUE;
+		return;
 	case BUTTON_INVITE_JOIN:
 	case BUTTON_INVITE_DISMISS:
 	{
@@ -2337,6 +2383,11 @@ void drawList(const Rect &listArea, Int view, Int mouseX, Int mouseY)
 			L"Nobody is blocked",
 			L"No friends to choose yet.",
 		};
+		if (view == VIEW_MESSAGES && !filterText().empty())
+		{
+			drawText(s_textSmall, UnicodeString(L"No conversation matches the search."), area.left + scaleX(PAD), top + scaleY(4), top + scaleY(4 + ROW), area.right - scaleX(PAD), muted());
+			return;
+		}
 		const Bool bClanInviteOnly = view == VIEW_CLAN && !GenOnlineRealtimeBridge::HasPermission(GenOnlineRealtime::PERMISSION_CLANS_CREATE);
 		drawText(s_textSmall, UnicodeString(bClanInviteOnly ? L"You are not in a clan. A clan invite shows here." : empty[view]), area.left + scaleX(PAD), top + scaleY(4), top + scaleY(4 + ROW), area.right - scaleX(PAD), muted());
 		return;
@@ -2685,10 +2736,22 @@ void drawMessagesTab(const Rect &window, Int top, Int bottom, Int mouseX, Int mo
 	if (showList)
 	{
 		const Int newChatHeight = scaleY(NEW_CHAT_ROW);
-		const Rect button = { list.left + pad, list.top + scaleY(4), list.right - pad, list.top + newChatHeight - scaleY(4) };
+		const UnicodeString sortLabel = buttonLabel(BUTTON_SORT, 0);
+		const Rect sort = { list.right - pad - buttonWidth(sortLabel), list.top + scaleY(4), list.right - pad, list.top + newChatHeight - scaleY(4) };
+		const Rect button = { list.left + pad, sort.top, sort.left - scaleX(BUTTON_GAP), sort.bottom };
 		s_hits.push_back({ button, HIT_ACTION, 0, BUTTON_NEW_GROUP });
 		drawButton(button, buttonLabel(BUTTON_NEW_GROUP, 0), STYLE_PLAIN, button.contains(mouseX, mouseY));
-		drawList({ list.left, list.top + newChatHeight, list.right, list.bottom }, VIEW_MESSAGES, mouseX, mouseY);
+		s_hits.push_back({ sort, HIT_ACTION, 0, BUTTON_SORT });
+		drawButton(sort, sortLabel, STYLE_PLAIN, sort.contains(mouseX, mouseY));
+		Int listTop = list.top + newChatHeight;
+		if (s_filter != nullptr)
+		{
+			s_filterShown = TRUE;
+			s_filter->winSetPosition(list.left + pad - window.left, listTop - window.top);
+			s_filter->winSetSize(list.right - list.left - 2 * pad, scaleY(SEARCH));
+			listTop += scaleY(SEARCH) + scaleY(4);
+		}
+		drawList({ list.left, listTop, list.right, list.bottom }, VIEW_MESSAGES, mouseX, mouseY);
 	}
 	if (showConversation)
 	{
@@ -2844,6 +2907,7 @@ void drawCommunicator(GameWindow *window, WinInstanceData *)
 
 	const MouseIO *mouse = TheMouse->getMouseStatus();
 	s_hits.clear();
+	s_filterShown = FALSE;
 	TheWindowManager->winFillRect(WINDOW_FILL, 1.0f, rect.left, rect.top, rect.right, rect.bottom);
 	GadgetListBoxDrawKitFrame(lineColor(), rect.left, rect.top, rect.right - rect.left, rect.bottom - rect.top);
 	// The status menu and the player menu lie over the tabs and rows, so nothing under them lights while one is open.
@@ -2871,6 +2935,10 @@ void drawCommunicator(GameWindow *window, WinInstanceData *)
 			top += scaleY(SEARCH + 2 * PAD);
 		}
 		drawList({ rect.left + frameInset(), top, rect.right - frameInset(), bottom }, currentView(), underX, underY);
+	}
+	if (s_filter != nullptr)
+	{
+		s_filter->winHide(!s_filterShown);
 	}
 	drawFooter(rect);
 	if (s_manageOpen)
@@ -3366,6 +3434,21 @@ void GenOnlineBuddyOverlayInit(WindowLayout *layout, void *userData)
 			GenOnlineSetKitFieldHint(s_tag, TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOClanTagHint", L"Tag"));
 			s_tag->winHide(TRUE);
 		}
+		entryData.maxTextLen = 32;
+		s_filter = TheWindowManager->gogoGadgetTextEntry(s_parent, WIN_STATUS_ENABLED | WIN_STATUS_IMAGE, 0, 0, scaleX(100), scaleY(SEARCH), &instance, &entryData, font, FALSE);
+		if (s_filter != nullptr)
+		{
+			if (font != nullptr)
+			{
+				GadgetTextEntrySetFont(s_filter, font);
+			}
+			GenOnlineSetKitTextEntryArt(s_filter);
+			s_filter->winSetEnabledTextColors(WHITE, BLACK);
+			s_filter->winSetHiliteTextColors(WHITE, BLACK);
+			s_filter->winSetDisabledTextColors(WHITE, BLACK);
+			GenOnlineMakeKitSearchField(s_filter, TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOChatSearchHint", L"Search conversations"));
+			s_filter->winHide(TRUE);
+		}
 		const Rect rect = windowRect();
 		s_parent->winSetPosition(rect.left, rect.top);
 		s_parent->winSetSize(rect.right - rect.left, rect.bottom - rect.top);
@@ -3399,6 +3482,7 @@ void GenOnlineBuddyOverlayShutdown(WindowLayout *layout, void *userData)
 	freeString(s_textTiny);
 	s_search = nullptr;
 	s_tag = nullptr;
+	s_filter = nullptr;
 	s_hintKey = nullptr;
 	s_pick = Pick();
 	s_parent = nullptr;
@@ -3538,6 +3622,12 @@ WindowMsgHandledType GenOnlineBuddyOverlaySystem(GameWindow *window, UnsignedInt
 		if (reinterpret_cast<GameWindow *>(mData1) == s_search && s_search != nullptr)
 		{
 			s_first[currentView()] = 0;
+			s_dirty = TRUE;
+			return MSG_HANDLED;
+		}
+		if (reinterpret_cast<GameWindow *>(mData1) == s_filter && s_filter != nullptr)
+		{
+			s_first[VIEW_MESSAGES] = 0;
 			s_dirty = TRUE;
 			return MSG_HANDLED;
 		}

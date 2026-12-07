@@ -60,6 +60,7 @@
 #define SETTINGS_KEY_SOCIAL_PRESENCE_STATUS "presence_status"
 #define SETTINGS_KEY_SOCIAL_COMMUNICATOR_X "communicator_x"
 #define SETTINGS_KEY_SOCIAL_COMMUNICATOR_Y "communicator_y"
+#define SETTINGS_KEY_SOCIAL_CONVERSATION_SORT "conversation_sort"
 
 #define SETTINGS_KEY_DEBUG "debug"
 #define SETTINGS_KEY_STATS "stats"
@@ -604,6 +605,10 @@ void GenOnlineSettings::Load(void)
 					m_Social_CommunicatorX = socialSettings[SETTINGS_KEY_SOCIAL_COMMUNICATOR_X];
 					m_Social_CommunicatorY = socialSettings[SETTINGS_KEY_SOCIAL_COMMUNICATOR_Y];
 				}
+				if (socialSettings.contains(SETTINGS_KEY_SOCIAL_CONVERSATION_SORT) && socialSettings[SETTINGS_KEY_SOCIAL_CONVERSATION_SORT].is_number_integer())
+				{
+					m_Social_ConversationSort = std::clamp<int>(socialSettings[SETTINGS_KEY_SOCIAL_CONVERSATION_SORT], 0, 2);
+				}
             }
 
 			// The plugins value is checked here and not by the key table, so the old object form only costs a warning.
@@ -684,6 +689,7 @@ void GenOnlineSettings::Load(void)
         m_Social_PresenceStatus = "online";
         m_Social_CommunicatorX = -1;
         m_Social_CommunicatorY = -1;
+        m_Social_ConversationSort = 0;
 
 		m_Camera_RotateFactor = GenOnlineClientOptions::CameraFactorDefault;
 		m_Camera_PitchFactor = GenOnlineClientOptions::CameraFactorDefault;
@@ -737,6 +743,16 @@ void GenOnlineSettings::Social_SetCommunicatorPosition(int x, int y)
 	}
 	m_Social_CommunicatorX = x;
 	m_Social_CommunicatorY = y;
+	Save();
+}
+
+void GenOnlineSettings::Social_SetConversationSort(int sort)
+{
+	if (sort == m_Social_ConversationSort)
+	{
+		return;
+	}
+	m_Social_ConversationSort = sort;
 	Save();
 }
 
@@ -932,6 +948,7 @@ bool GenOnlineSettings::Save()
                     {SETTINGS_KEY_SOCIAL_PRESENCE_STATUS, m_Social_PresenceStatus},
                     {SETTINGS_KEY_SOCIAL_COMMUNICATOR_X, m_Social_CommunicatorX},
                     {SETTINGS_KEY_SOCIAL_COMMUNICATOR_Y, m_Social_CommunicatorY},
+                    {SETTINGS_KEY_SOCIAL_CONVERSATION_SORT, m_Social_ConversationSort},
                 }
         },
 
