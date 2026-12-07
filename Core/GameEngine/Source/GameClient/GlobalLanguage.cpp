@@ -217,7 +217,6 @@ struct UIFontFile
 static const UIFontFile UIFontFiles[] =
 {
 	{ "Fonts\\IBMPlexSans-Regular.ttf", "IBM Plex Sans", FW_NORMAL },
-	{ "Fonts\\IBMPlexSansCondensed-SemiBold.ttf", "IBM Plex Sans Cond SmBld", FW_SEMIBOLD },
 	{ "Fonts\\IBMPlexSans-Bold.ttf", "IBM Plex Sans", FW_BOLD },
 };
 
