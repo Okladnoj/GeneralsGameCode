@@ -1251,7 +1251,39 @@ Bool GenOnlineAnyPlayerMenuOpen()
 	// the player menu of the lobby is held by the lobby screen alone and shares the system callback
 	GameWindow *lone = TheWindowManager->winGetLoneWindow();
 	const Bool loneMenu = lone != nullptr && lone->winGetSystemFunc() == GenOnlineBuddyOverlayRCMenuSystem;
-	return rcMenu != nullptr || messageMenu != nullptr || reportMenu != nullptr || loneMenu || GenOnlineCommunicatorMenuOpen();
+	int64_t removeUser = 0;
+	UnicodeString removeName;
+	const Bool removeMenu = GenOnlineGameSetupRemoveMenuPlayer(lone, &removeUser, &removeName);
+	return rcMenu != nullptr || messageMenu != nullptr || reportMenu != nullptr || loneMenu || removeMenu || GenOnlineCommunicatorMenuOpen();
+}
+
+Bool GenOnlineContextMenuPlayer(GameWindow *menu, int64_t *user, UnicodeString *name)
+{
+	if (menu == nullptr)
+	{
+		return FALSE;
+	}
+	if (menu == messageMenu && messageMenuAuthorID > 0)
+	{
+		*user = messageMenuAuthorID;
+		*name = UnicodeString(from_utf8(messageMenuAuthorName.str()).c_str());
+		return TRUE;
+	}
+	if (GenOnlineGameSetupRemoveMenuPlayer(menu, user, name))
+	{
+		return TRUE;
+	}
+	if (menu->winGetSystemFunc() == GenOnlineBuddyOverlayRCMenuSystem)
+	{
+		const GameSpyRCMenuData *data = (const GameSpyRCMenuData *)menu->winGetUserData();
+		if (data != nullptr && data->m_id > 0)
+		{
+			*user = data->m_id;
+			*name = UnicodeString(from_utf8(data->m_nick.str()).c_str());
+			return TRUE;
+		}
+	}
+	return FALSE;
 }
 
 void GenOnlineCloseMatchReportMenu()

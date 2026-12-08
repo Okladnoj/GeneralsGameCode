@@ -3035,15 +3035,30 @@ void drawPlayerMenu(Int mouseX, Int mouseY)
 		width = (std::max)(width, textWidth(s_textName, buttonLabel(action, s_menuUser)));
 	}
 	width += 2 * pad;
-	const Int height = (Int)actions.size() * row + 2 * frameInset();
+	// The card of the player sits above the entries, the same card the other player menus show.
+	GenOnlinePlayerCardInfo card;
+	card.user = s_menuUser;
+	card.name = UnicodeString(playerName(s_menuUser).c_str());
+	const Item *cardItem = findItem(s_menuUser);
+	if (cardItem != nullptr)
+	{
+		card.presence = cardItem->dot;
+		card.activity = UnicodeString(cardItem->activity.c_str());
+	}
+	width = (std::max)(width, GenOnlinePlayerCardHeaderWidth() + 2 * frameInset());
+	const Int cardHeight = GenOnlineDrawPlayerCardHeader(card, 0, 0, width - 2 * frameInset(), FALSE) + frameInset();
+	const Int height = cardHeight + (Int)actions.size() * row + 2 * frameInset();
 	// The menu opens at the click and stays on screen.
 	const Int left = std::clamp<Int>(s_menuX, 0, (std::max)(0, (Int)TheDisplay->getWidth() - width));
 	const Int top = std::clamp<Int>(s_menuY, 0, (std::max)(0, (Int)TheDisplay->getHeight() - height));
 	TheWindowManager->winFillRect(GameMakeColor(5, 7, 15, 250), 1.0f, left, top, left + width, top + height);
 	GadgetListBoxDrawKitFrame(lineColor(), left, top, width, height);
+	GenOnlineDrawPlayerCardHeader(card, left + frameInset(), top + frameInset(), width - 2 * frameInset(), TRUE);
+	TheWindowManager->winFillRect(lineColor(), 1.0f, left + frameInset(), top + cardHeight, left + width - frameInset(), top + cardHeight + frameInset());
+	const Int entriesTop = top + cardHeight;
 	for (Int i = 0; i < (Int)actions.size(); ++i)
 	{
-		Hit hit = { { left + frameInset(), top + frameInset() + i * row, left + width - frameInset(), top + frameInset() + (i + 1) * row }, HIT_MENU_ITEM, s_menuUser, actions[i] };
+		Hit hit = { { left + frameInset(), entriesTop + frameInset() + i * row, left + width - frameInset(), entriesTop + frameInset() + (i + 1) * row }, HIT_MENU_ITEM, s_menuUser, actions[i] };
 		// The menu lies over the list, so its entries are hit tested first.
 		s_hits.insert(s_hits.begin(), hit);
 		const Bool hot = hit.rect.contains(mouseX, mouseY);

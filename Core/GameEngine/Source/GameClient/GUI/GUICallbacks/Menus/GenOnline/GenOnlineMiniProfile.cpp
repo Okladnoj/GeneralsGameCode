@@ -50,17 +50,17 @@ namespace
 {
 
 // 800x600 layout units.
-constexpr Int CARD_WIDTH = 200;
+constexpr Int CARD_WIDTH = 184;
 // A card with connection lines is wider so a link label, its value and its bars fit on one line.
-constexpr Int CONNECTION_CARD_WIDTH = 270;
+constexpr Int CONNECTION_CARD_WIDTH = 252;
 constexpr Int GAME_CARD_WIDTH = 220;
 constexpr Int SECTION_GAP = 6;
 constexpr Int CARD_GAP = 6;
 // Keeps the card clear of the cursor arrow.
 constexpr Int CURSOR_CLEARANCE = 12;
-constexpr Int PAD = 8;
-constexpr Int PERSONA = 40;
-constexpr Int LINE = 13;
+constexpr Int PAD = 7;
+constexpr Int PERSONA = 36;
+constexpr Int LINE = 12;
 constexpr Int SHOW_DELAY_MS = 350;
 
 const Color WHITE = GameMakeColor(255, 255, 255, 255);
@@ -77,6 +77,8 @@ std::chrono::steady_clock::time_point s_since;
 DisplayString *s_textName = nullptr;
 DisplayString *s_textSmall = nullptr;
 DisplayString *s_textTiny = nullptr;
+// The player whose stats a menu header requested last, so the header does not ask again every frame.
+int64_t s_headerStatsUser = 0;
 
 Int scaleX(Int units)
 {
@@ -318,10 +320,10 @@ void drawLines(const std::vector<GenOnlineProfileLine> &lines, Int left, Int rig
 	}
 }
 
-// Draws the card at the given top left and returns its height, so the first pass can measure it off screen.
-Int drawCardAt(Int left, Int top, Bool paint)
+// Draws the card at the given top left and returns its height so the first pass can measure it off screen, and a menu header passes its own width and draws no frame.
+Int drawCardAt(Int left, Int top, Bool paint, Int fixedWidth = 0, Bool framed = TRUE)
 {
-	const Int width = cardWidth();
+	const Int width = fixedWidth > 0 ? fixedWidth : cardWidth();
 	const Int pad = scaleX(PAD);
 	const Int right = left + width;
 	const Int persona = scaleY(PERSONA);
@@ -332,7 +334,7 @@ Int drawCardAt(Int left, Int top, Bool paint)
 	const Int rankedTop = y;
 	y += scaleY(LINE);
 	const Int statsTop = y;
-	y += scaleY(28);
+	y += scaleY(24);
 	std::vector<GenOnlineProfileLine> lines = hasStats ? statLines(stats) : std::vector<GenOnlineProfileLine>{ { TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOLoading", L"Loading..."), UnicodeString::TheEmptyString } };
 	const Int allGamesTop = y + scaleY(4);
 	const Int linesTop = allGamesTop + scaleY(LINE);
@@ -353,9 +355,12 @@ Int drawCardAt(Int left, Int top, Bool paint)
 		return height;
 	}
 
-	TheWindowManager->winFillRect(GameMakeColor(5, 7, 15, 245), 1.0f, left, top, right, top + height);
 	const Color line = GOUIColor(GOUICOLOR_LINE, GameMakeColor(47, 55, 168, 255));
-	GadgetListBoxDrawKitFrame(line, left, top, width, height);
+	if (framed)
+	{
+		TheWindowManager->winFillRect(GameMakeColor(5, 7, 15, 245), 1.0f, left, top, right, top + height);
+		GadgetListBoxDrawKitFrame(line, left, top, width, height);
+	}
 
 	GenOnlineDrawPersona(hasStats ? &stats : nullptr, left + pad, top + pad, persona);
 	const Int textLeft = left + pad + persona + scaleX(8);
@@ -628,6 +633,40 @@ static void FillCardPresence(GenOnlinePlayerCardInfo &info)
 	{
 		info.activity = info.presence == "idle" ? UnicodeString(L"Away") : info.presence == "do_not_disturb" ? UnicodeString(L"Do not disturb") : info.presence == "offline" ? UnicodeString(L"Offline") : UnicodeString(L"Online");
 	}
+}
+
+Int GenOnlinePlayerCardHeaderWidth()
+{
+	return scaleX(CARD_WIDTH);
+}
+
+Int GenOnlineDrawPlayerCardHeader(const GenOnlinePlayerCardInfo &shown, Int left, Int top, Int width, Bool paint)
+{
+	GenOnlinePlayerCardInfo info = shown;
+	FillCardPresence(info);
+	if (s_textName == nullptr)
+	{
+		s_textName = newString("GOLabelRegular");
+		s_textSmall = newString("GOLabelSmall");
+		s_textTiny = newString("GOLabelTiny");
+	}
+	if (s_headerStatsUser != info.user)
+	{
+		s_headerStatsUser = info.user;
+		GenOnlineStatsInterface *pStats = GenOnlineServicesManager::GetInterface<GenOnlineStatsInterface>();
+		if (pStats != nullptr)
+		{
+			pStats->findPlayerStatsByID(info.user, [](bool, PSPlayerStats) {}, EStatsRequestPolicy::RESPECT_CACHE_ALLOW_REQUEST);
+		}
+	}
+	const GenOnlinePlayerCardInfo savedInfo = s_info;
+	const Bool savedGame = s_game;
+	s_info = info;
+	s_game = FALSE;
+	const Int height = drawCardAt(left, top, paint, width, FALSE);
+	s_info = savedInfo;
+	s_game = savedGame;
+	return height;
 }
 
 void GenOnlineShowPlayerCard(const GenOnlinePlayerCardInfo &shown, Int left, Int top, Int right, Int bottom)

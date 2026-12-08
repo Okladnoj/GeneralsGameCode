@@ -2518,6 +2518,24 @@ static WindowMsgHandledType removeMenuSystem(GameWindow *window, UnsignedInt msg
 	return MSG_IGNORED;
 }
 
+Bool GenOnlineGameSetupRemoveMenuPlayer(GameWindow *menu, int64_t *user, UnicodeString *name)
+{
+	if (menu == nullptr || menu != removeMenu)
+	{
+		return FALSE;
+	}
+	GenOnlineLobbyInterface *pLobbyInterface = GenOnlineServicesManager::GetInterface<GenOnlineLobbyInterface>();
+	GenOnlineGame *game = pLobbyInterface == nullptr ? nullptr : pLobbyInterface->GetCurrentGame();
+	GenOnlineGameSlot *slot = game == nullptr ? nullptr : game->getGameSpySlot(removeMenuSlot);
+	if (slot == nullptr || !slot->isHuman() || slot->m_userID <= 0)
+	{
+		return FALSE;
+	}
+	*user = slot->m_userID;
+	*name = slot->getName();
+	return TRUE;
+}
+
 // The menu of the remove options opens under the menu segment, its right edge on the right edge of the split button.
 static void openRemoveMenu(Int slotIndex, Int right, Int top)
 {
