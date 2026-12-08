@@ -2350,7 +2350,9 @@ void drawScrollColumn(Int view, Int left, Int top, Int bottom, Int first, Int vi
 	const Int hidden = total - visible;
 	const Int thumbTop = trackTop + (hidden > 0 ? travel * first / hidden : 0);
 	const Bool hot = s_scrollDragView == view || (mouseX >= left && mouseX < left + width && mouseY >= trackTop && mouseY < trackBottom);
-	drawKitPill(hot ? KIT_SCROLL_THUMB_HILITE_TOP : KIT_SCROLL_THUMB_TOP, pillX, thumbTop, pillWidth, thumbTop + thumbHeight);
+	Int thumbX, thumbWidth;
+	GadgetListBoxGetKitScrollSpan(KIT_SCROLL_SPAN_THUMB, left, width, &thumbX, &thumbWidth);
+	drawKitPill(hot ? KIT_SCROLL_THUMB_HILITE_TOP : KIT_SCROLL_THUMB_TOP, thumbX, thumbTop, thumbWidth, thumbTop + thumbHeight);
 	s_scrollTrack[view] = { trackTop, travel, thumbTop, thumbHeight, hidden };
 	s_hits.push_back({ { left, trackTop, left + width, trackBottom }, HIT_SCROLL_TRACK, -1, view });
 }

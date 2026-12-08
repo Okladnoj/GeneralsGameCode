@@ -390,8 +390,9 @@ void W3DGadgetVerticalSliderKitThumbDraw( GameWindow *window, WinInstanceData *i
 	else if( BitIsSet( instData->getState(), WIN_STATE_HILITED ) || BitIsSet( instData->getState(), WIN_STATE_SELECTED ) )
 		top = KIT_SCROLL_THUMB_HILITE_TOP;
 
+	// GenOnline @tweak arcticdolphin 08/12/2026 The thumb is wider than the track channel.
 	Int channelX, channelWidth;
-	getKitChannel( origin.x, size.x, channelX, channelWidth );
+	GadgetListBoxGetKitScrollSpan( KIT_SCROLL_SPAN_THUMB, origin.x, size.x, &channelX, &channelWidth );
 	drawVerticalThreePieceImage( GadgetListBoxGetKitScrollImage( top ),
 															 GadgetListBoxGetKitScrollImage( (KitScrollImage)(top + 1) ),
 															 GadgetListBoxGetKitScrollImage( (KitScrollImage)(top + 2) ),

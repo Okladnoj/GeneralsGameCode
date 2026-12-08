@@ -104,8 +104,9 @@ enum KitScrollImage
 enum KitScrollSpan
 {
 	KIT_SCROLL_SPAN_CONTENT, ///< the column left of the list frame line
-	KIT_SCROLL_SPAN_PILL, ///< the track channel and the thumb
-	KIT_SCROLL_SPAN_CHEVRON ///< the arrow chevrons
+	KIT_SCROLL_SPAN_PILL, ///< the track channel
+	KIT_SCROLL_SPAN_CHEVRON, ///< the arrow chevrons
+	KIT_SCROLL_SPAN_THUMB ///< the thumb, nearly as wide as the column
 };
 
 #endif

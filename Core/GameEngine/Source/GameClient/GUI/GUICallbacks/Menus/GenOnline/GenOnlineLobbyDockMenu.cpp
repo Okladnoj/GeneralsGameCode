@@ -334,20 +334,24 @@ void splitterDraw(GameWindow *window, WinInstanceData *)
 	const Int splitter = sectionOf(window, s_splitters, LOBBY_DOCK_SECTION_COUNT - 1);
 	const GenOnlineLobbyDockRect rect = screenRect(window);
 	const MouseIO *mouse = TheMouse->getMouseStatus();
-	if (splitter < 0 || (s_dragSplitter != splitter && !rect.contains(mouse->pos.x, mouse->pos.y)))
+	if (splitter < 0)
 	{
 		return;
 	}
-	// The grip is a line along the middle of the gap, drawn only while the mouse is on the splitter.
-	const Color color = GOUIColor(GOUICOLOR_LINE_HILITE, GameMakeColor(74, 108, 230, 255));
-	const Int thickness = (std::max)(2, scaled(2));
+	// A short dim grip marks the splitter at rest and a full line along the gap shows while it is hovered or dragged.
+	const Bool active = s_dragSplitter == splitter || rect.contains(mouse->pos.x, mouse->pos.y);
+	const Color color = active ? GOUIColor(GOUICOLOR_LINE_HILITE, GameMakeColor(74, 108, 230, 255))
+		: GOUIColor(GOUICOLOR_LINE, GameMakeColor(60, 70, 110, 255));
+	const Int thickness = active ? (std::max)(2, scaled(2)) : (std::max)(1, scaled(1));
 	if (rect.width() > rect.height())
 	{
-		TheDisplay->drawFillRect(rect.left, rect.top + (rect.height() - thickness) / 2, rect.width(), thickness, color);
+		const Int length = active ? rect.width() : (std::min)(rect.width(), scaled(32));
+		TheDisplay->drawFillRect(rect.left + (rect.width() - length) / 2, rect.top + (rect.height() - thickness) / 2, length, thickness, color);
 	}
 	else
 	{
-		TheDisplay->drawFillRect(rect.left + (rect.width() - thickness) / 2, rect.top, thickness, rect.height(), color);
+		const Int length = active ? rect.height() : (std::min)(rect.height(), scaled(32));
+		TheDisplay->drawFillRect(rect.left + (rect.width() - thickness) / 2, rect.top + (rect.height() - length) / 2, thickness, length, color);
 	}
 }
 
