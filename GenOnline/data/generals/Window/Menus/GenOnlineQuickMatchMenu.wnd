@@ -53,7 +53,7 @@ WINDOW
   WINDOW
     WINDOWTYPE = USER;
     SCREENRECT = UPPERLEFT: 41 41,
-                 BOTTOMRIGHT: 759 559,
+                 BOTTOMRIGHT: 760 560,
                  CREATIONRESOLUTION: 800 600;
     NAME = "WOLQuickMatchMenu.wnd:SubParent";
     STATUS = ENABLED;
@@ -98,8 +98,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 603 515,
-                   BOTTOMRIGHT: 735 547,
+      SCREENRECT = UPPERLEFT: 607 516,
+                   BOTTOMRIGHT: 739 548,
                    CREATIONRESOLUTION: 800 600;
       NAME = "WOLQuickMatchMenu.wnd:ButtonBack";
       STATUS = ENABLED+IMAGE+NOFOCUS;
@@ -146,8 +146,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 466 515,
-                   BOTTOMRIGHT: 598 547,
+      SCREENRECT = UPPERLEFT: 469 516,
+                   BOTTOMRIGHT: 601 548,
                    CREATIONRESOLUTION: 800 600;
       NAME = "WOLQuickMatchMenu.wnd:ButtonOptions";
       STATUS = ENABLED+IMAGE+NOFOCUS;
@@ -194,8 +194,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 329 515,
-                   BOTTOMRIGHT: 461 547,
+      SCREENRECT = UPPERLEFT: 331 516,
+                   BOTTOMRIGHT: 463 548,
                    CREATIONRESOLUTION: 800 600;
       NAME = "WOLQuickMatchMenu.wnd:ButtonBuddies";
       STATUS = ENABLED+HIDDEN+IMAGE+NOFOCUS;
@@ -242,8 +242,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 192 515,
-                   BOTTOMRIGHT: 324 547,
+      SCREENRECT = UPPERLEFT: 193 516,
+                   BOTTOMRIGHT: 325 548,
                    CREATIONRESOLUTION: 800 600;
       NAME = "WOLQuickMatchMenu.wnd:ButtonWiden";
       STATUS = ENABLED+IMAGE;
@@ -290,8 +290,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 69 515,
-                   BOTTOMRIGHT: 187 547,
+      SCREENRECT = UPPERLEFT: 69 516,
+                   BOTTOMRIGHT: 187 548,
                    CREATIONRESOLUTION: 800 600;
       NAME = "WOLQuickMatchMenu.wnd:ButtonStop";
       STATUS = ENABLED+IMAGE+NOFOCUS;
@@ -338,8 +338,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 69 515,
-                   BOTTOMRIGHT: 187 547,
+      SCREENRECT = UPPERLEFT: 69 516,
+                   BOTTOMRIGHT: 187 548,
                    CREATIONRESOLUTION: 800 600;
       NAME = "WOLQuickMatchMenu.wnd:ButtonStart";
       STATUS = ENABLED+IMAGE+NOFOCUS;
@@ -386,8 +386,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = SCROLLLISTBOX;
-      SCREENRECT = UPPERLEFT: 69 347,
-                   BOTTOMRIGHT: 739 507,
+      SCREENRECT = UPPERLEFT: 69 348,
+                   BOTTOMRIGHT: 740 508,
                    CREATIONRESOLUTION: 800 600;
       NAME = "WOLQuickMatchMenu.wnd:ListboxQuickMatch";
       STATUS = ENABLED+NOFOCUS;
@@ -550,8 +550,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 329 515,
-                   BOTTOMRIGHT: 461 547,
+      SCREENRECT = UPPERLEFT: 329 516,
+                   BOTTOMRIGHT: 462 548,
                    CREATIONRESOLUTION: 800 600;
       NAME = "WOLQuickMatchMenu.wnd:StaticTextQueue";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -598,8 +598,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 69 321,
-                   BOTTOMRIGHT: 575 345,
+      SCREENRECT = UPPERLEFT: 69 322,
+                   BOTTOMRIGHT: 575 346,
                    CREATIONRESOLUTION: 800 600;
       NAME = "WOLQuickMatchMenu.wnd:StaticTextMatchingProgress";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -648,7 +648,7 @@ WINDOW
     WINDOW
       WINDOWTYPE = USER;
       SCREENRECT = UPPERLEFT: 47 86,
-                   BOTTOMRIGHT: 753 328,
+                   BOTTOMRIGHT: 754 328,
                    CREATIONRESOLUTION: 800 600;
       NAME = "WOLQuickMatchMenu.wnd:ParentOptions";
       STATUS = ENABLED+HIDDEN+SEE_THRU;
@@ -938,8 +938,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = STATICTEXT;
-        SCREENRECT = UPPERLEFT: 356 96,
-                     BOTTOMRIGHT: 484 120,
+        SCREENRECT = UPPERLEFT: 357 96,
+                     BOTTOMRIGHT: 485 120,
                      CREATIONRESOLUTION: 800 600;
         NAME = "WOLQuickMatchMenu.wnd:StaticTextSide";
         STATUS = ENABLED+IMAGE;
@@ -988,7 +988,7 @@ WINDOW
       WINDOW
         WINDOWTYPE = SCROLLLISTBOX;
         SCREENRECT = UPPERLEFT: 500 124,
-                     BOTTOMRIGHT: 739 284,
+                     BOTTOMRIGHT: 740 284,
                      CREATIONRESOLUTION: 800 600;
         NAME = "WOLQuickMatchMenu.wnd:ListBoxMapSelect";
         STATUS = ENABLED;
@@ -1153,7 +1153,7 @@ WINDOW
       WINDOW
         WINDOWTYPE = STATICTEXT;
         SCREENRECT = UPPERLEFT: 500 94,
-                     BOTTOMRIGHT: 739 122,
+                     BOTTOMRIGHT: 740 122,
                      CREATIONRESOLUTION: 800 600;
         NAME = "WOLQuickMatchMenu.wnd:StaticTextAllowableMaps";
         STATUS = ENABLED+IMAGE;
@@ -2412,8 +2412,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 360 122,
-                   BOTTOMRIGHT: 488 142,
+      SCREENRECT = UPPERLEFT: 361 122,
+                   BOTTOMRIGHT: 489 142,
                    CREATIONRESOLUTION: 800 600;
       NAME = "WOLQuickMatchMenu.wnd:ComboBoxSide";
       STATUS = ENABLED+HIDDEN+IMAGE;
@@ -2654,7 +2654,7 @@ WINDOW
     WINDOW
       WINDOWTYPE = USER;
       SCREENRECT = UPPERLEFT: 41 79,
-                   BOTTOMRIGHT: 758 80,
+                   BOTTOMRIGHT: 759 80,
                    CREATIONRESOLUTION: 800 600;
       NAME = "WOLQuickMatchMenu.wnd:Line";
       STATUS = ENABLED;
@@ -2701,7 +2701,7 @@ WINDOW
     WINDOW
       WINDOWTYPE = USER;
       SCREENRECT = UPPERLEFT: 81 86,
-                   BOTTOMRIGHT: 725 328,
+                   BOTTOMRIGHT: 726 328,
                    CREATIONRESOLUTION: 800 600;
       NAME = "WOLQuickMatchMenu.wnd:ParentStats";
       STATUS = ENABLED+SEE_THRU;
@@ -2746,8 +2746,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = USER;
-        SCREENRECT = UPPERLEFT: 370 118,
-                     BOTTOMRIGHT: 659 317,
+        SCREENRECT = UPPERLEFT: 371 118,
+                     BOTTOMRIGHT: 660 318,
                      CREATIONRESOLUTION: 800 600;
         NAME = "WOLQuickMatchMenu.wnd:";
         STATUS = ENABLED;
@@ -2793,7 +2793,7 @@ WINDOW
         WINDOW
           WINDOWTYPE = STATICTEXT;
           SCREENRECT = UPPERLEFT: 375 262,
-                       BOTTOMRIGHT: 574 286,
+                       BOTTOMRIGHT: 575 286,
                        CREATIONRESOLUTION: 800 600;
           NAME = "WOLQuickMatchMenu.wnd:StaticTextStreak";
           STATUS = ENABLED;
@@ -2891,7 +2891,7 @@ WINDOW
         WINDOW
           WINDOWTYPE = STATICTEXT;
           SCREENRECT = UPPERLEFT: 375 178,
-                       BOTTOMRIGHT: 574 202,
+                       BOTTOMRIGHT: 575 202,
                        CREATIONRESOLUTION: 800 600;
           NAME = "WOLQuickMatchMenu.wnd:StaticTextLosses";
           STATUS = ENABLED;
@@ -2940,7 +2940,7 @@ WINDOW
         WINDOW
           WINDOWTYPE = STATICTEXT;
           SCREENRECT = UPPERLEFT: 375 206,
-                       BOTTOMRIGHT: 574 230,
+                       BOTTOMRIGHT: 575 230,
                        CREATIONRESOLUTION: 800 600;
           NAME = "WOLQuickMatchMenu.wnd:StaticTextDisconnects";
           STATUS = ENABLED;
@@ -2989,7 +2989,7 @@ WINDOW
         WINDOW
           WINDOWTYPE = STATICTEXT;
           SCREENRECT = UPPERLEFT: 375 234,
-                       BOTTOMRIGHT: 574 258,
+                       BOTTOMRIGHT: 575 258,
                        CREATIONRESOLUTION: 800 600;
           NAME = "WOLQuickMatchMenu.wnd:StaticTextBestStreak";
           STATUS = ENABLED;
@@ -3136,7 +3136,7 @@ WINDOW
         WINDOW
           WINDOWTYPE = STATICTEXT;
           SCREENRECT = UPPERLEFT: 375 122,
-                       BOTTOMRIGHT: 574 146,
+                       BOTTOMRIGHT: 575 146,
                        CREATIONRESOLUTION: 800 600;
           NAME = "WOLQuickMatchMenu.wnd:StaticTextGamesPlayed";
           STATUS = ENABLED;
@@ -3332,7 +3332,7 @@ WINDOW
         WINDOW
           WINDOWTYPE = STATICTEXT;
           SCREENRECT = UPPERLEFT: 375 150,
-                       BOTTOMRIGHT: 574 174,
+                       BOTTOMRIGHT: 575 174,
                        CREATIONRESOLUTION: 800 600;
           NAME = "WOLQuickMatchMenu.wnd:StaticTextWins";
           STATUS = ENABLED;
@@ -3381,7 +3381,7 @@ WINDOW
         WINDOW
           WINDOWTYPE = STATICTEXT;
           SCREENRECT = UPPERLEFT: 375 290,
-                       BOTTOMRIGHT: 574 314,
+                       BOTTOMRIGHT: 575 314,
                        CREATIONRESOLUTION: 800 600;
           NAME = "WOLQuickMatchMenu.wnd:StaticTextWinPercent";
           STATUS = ENABLED;
@@ -3481,7 +3481,7 @@ WINDOW
       WINDOW
         WINDOWTYPE = USER;
         SCREENRECT = UPPERLEFT: 103 117,
-                     BOTTOMRIGHT: 266 304,
+                     BOTTOMRIGHT: 267 305,
                      CREATIONRESOLUTION: 800 600;
         NAME = "WOLQuickMatchMenu.wnd:WinRankParent";
         STATUS = ENABLED;
@@ -3573,7 +3573,7 @@ WINDOW
           WINDOW
             WINDOWTYPE = STATICTEXT;
             SCREENRECT = UPPERLEFT: 117 247,
-                         BOTTOMRIGHT: 264 264,
+                         BOTTOMRIGHT: 265 264,
                          CREATIONRESOLUTION: 800 600;
             NAME = "WOLQuickMatchMenu.wnd:StaticTextRankNotSoMuch";
             STATUS = ENABLED+WRAP_CENTERED;
@@ -3624,7 +3624,7 @@ WINDOW
         WINDOW
           WINDOWTYPE = PROGRESSBAR;
           SCREENRECT = UPPERLEFT: 105 283,
-                       BOTTOMRIGHT: 265 302,
+                       BOTTOMRIGHT: 265 303,
                        CREATIONRESOLUTION: 800 600;
           NAME = "WOLQuickMatchMenu.wnd:ProgressBarRank";
           STATUS = ENABLED;
@@ -3671,7 +3671,7 @@ WINDOW
         WINDOW
           WINDOWTYPE = USER;
           SCREENRECT = UPPERLEFT: 103 280,
-                       BOTTOMRIGHT: 266 281,
+                       BOTTOMRIGHT: 267 281,
                        CREATIONRESOLUTION: 800 600;
           NAME = "WOLQuickMatchMenu.wnd:RankLine";
           STATUS = ENABLED;
@@ -3719,7 +3719,7 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = STATICTEXT;
-        SCREENRECT = UPPERLEFT: 370 90,
+        SCREENRECT = UPPERLEFT: 371 90,
                      BOTTOMRIGHT: 526 118,
                      CREATIONRESOLUTION: 800 600;
         NAME = "WOLQuickMatchMenu.wnd:";
@@ -3817,7 +3817,7 @@ WINDOW
       WINDOW
         WINDOWTYPE = STATICTEXT;
         SCREENRECT = UPPERLEFT: 190 90,
-                     BOTTOMRIGHT: 356 118,
+                     BOTTOMRIGHT: 357 118,
                      CREATIONRESOLUTION: 800 600;
         NAME = "WOLQuickMatchMenu.wnd:StaticTextRank";
         STATUS = ENABLED;

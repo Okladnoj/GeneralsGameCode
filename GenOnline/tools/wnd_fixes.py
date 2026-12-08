@@ -26,18 +26,19 @@ def _setup_rects(zero_hour=True):
     The Game panel holds a fixed grid of options and the status list under the map. Generals has no starting cash, superweapon or army controls."""
     p = "GameSpyGameOptionsMenu.wnd:"
     rects = {
-        p + "StaticTextPlayers": (99, 85, 243, 109),
-        p + "StaticTextColor": (247, 85, 303, 109),
-        p + "StaticTextFaction": (307, 85, 427, 109),
-        p + "StaticTextTeam": (431, 85, 493, 109),
-        p + "ListboxChatWindowGameSpyGameSetup": (47, 117 + SETUP_ROWS * 24, 531, 480),
+        p + "StaticTextPlayers": (99, 85, 247, 109),
+        p + "StaticTextColor": (247, 85, 305, 109),
+        p + "StaticTextFaction": (305, 85, 429, 109),
+        p + "StaticTextTeam": (429, 85, 493, 109),
+        p + "ListboxChatWindowGameSpyGameSetup": (47, 117 + SETUP_ROWS * 20, 531, 480),
         p + "TextEntryChat": (47, 486, 497, 511),
         p + "ButtonEmote": (501, 486, 531, 511),
         p + "ButtonStart": (47, 517, 219, 553),
         p + "ButtonBack": (581, 517, 753, 553),
         p + "PanelGame": (537, 85, 753, 511),
         p + "StaticTextMapPreview": (545, 89, 745, 109),
-        p + "ButtonEditLobby": (727, 48, 751, 72),
+        # the heading row is 41 to 79 tall, the pencil is a square of the 28 unit top bar button centred in it and right aligned like the room picker
+        p + "ButtonEditLobby": (725, 46, 753, 74),
         p + "MapWindow": (572, 113, 718, 259),
         p + "TextEntryMapDisplay": (545, 263, 745, 287),
         p + "ButtonSelectMap": (545, 290, 745, 314),
@@ -59,16 +60,16 @@ def _setup_rects(zero_hour=True):
     rects[p + "CheckBoxUseStats"] = (545, 364, 745, 382)
     rects[p + "CheckBoxAllowObservers"] = (545, checks, 745, checks + 18)
     rects[p + "ListboxInfo"] = (545, checks + 24, 745, 503)
-    # 12 rows keep the 24 unit pitch of 8 and the chat shrinks to the space under them, so the game grows the chat over rows it hides
+    # the rows touch with no gap and the chat takes the space under them, so the game grows the chat over rows it hides
     for i in range(SETUP_ROWS):
-        top = 111 + i * 24
+        top = 111 + i * 20
         # the status cell packs the accept box, the shield and the connection bars, the player column takes the rest
         rects[p + f"GenericPing{i}"] = (47, top, 95, top + 20)
-        rects[p + f"StaticTextPlayer{i}"] = (99, top, 243, top + 20)
-        rects[p + f"ComboBoxPlayer{i}"] = (99, top, 243, top + 20)
-        rects[p + f"ComboBoxColor{i}"] = (247, top, 303, top + 20)
-        rects[p + f"ComboBoxPlayerTemplate{i}"] = (307, top, 427, top + 20)
-        rects[p + f"ComboBoxTeam{i}"] = (431, top, 493, top + 20)
+        rects[p + f"StaticTextPlayer{i}"] = (99, top, 247, top + 20)
+        rects[p + f"ComboBoxPlayer{i}"] = (99, top, 247, top + 20)
+        rects[p + f"ComboBoxColor{i}"] = (247, top, 305, top + 20)
+        rects[p + f"ComboBoxPlayerTemplate{i}"] = (305, top, 429, top + 20)
+        rects[p + f"ComboBoxTeam{i}"] = (429, top, 493, top + 20)
         # Remove and its menu of remove options form one split button: the wide remove segment and the narrow menu segment touch.
         rects[p + f"ButtonKick{i}"] = (497, top, 517, top + 20)
         rects[p + f"ButtonBan{i}"] = (517, top, 531, top + 20)
@@ -250,7 +251,8 @@ FIXES = {
         "WOLCustomLobby.wnd:ListboxGamesLarge": (47, 129, 509, 300),
         # the hidden lock header cell has no width, so it never overlaps the header cells over the name
         "WOLCustomLobby.wnd:StaticTextHeaderLock": (47, 109, 47, 129),
-        "WOLCustomLobby.wnd:ComboBoxGroupRooms": (553, 43, 753, 63),
+        # the room picker sits at the right end of the heading row like the pencil of the game setup
+        "WOLCustomLobby.wnd:ComboBoxGroupRooms": (553, 50, 753, 70),
         "WOLCustomLobby.wnd:ListboxPlayers": (515, 83, 753, 300),
         "WOLCustomLobby.wnd:ListboxChat": (47, 320, 753, 480),
         "WOLCustomLobby.wnd:TextEntryChat": (47, 486, 717, 511),

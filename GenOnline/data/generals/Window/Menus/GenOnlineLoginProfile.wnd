@@ -53,7 +53,7 @@ WINDOW
   WINDOW
     WINDOWTYPE = USER;
     SCREENRECT = UPPERLEFT: 41 41,
-                 BOTTOMRIGHT: 759 559,
+                 BOTTOMRIGHT: 760 560,
                  CREATIONRESOLUTION: 800 600;
     NAME = "GameSpyLoginProfile.wnd:GadgetParent";
     STATUS = ENABLED;
@@ -98,8 +98,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = USER;
-      SCREENRECT = UPPERLEFT: 45 496,
-                   BOTTOMRIGHT: 249 556,
+      SCREENRECT = UPPERLEFT: 45 497,
+                   BOTTOMRIGHT: 249 557,
                    CREATIONRESOLUTION: 800 600;
       NAME = "GameSpyLoginProfile.wnd:ParentESRB";
       STATUS = ENABLED+HIDDEN;
@@ -144,8 +144,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = STATICTEXT;
-        SCREENRECT = UPPERLEFT: 49 500,
-                     BOTTOMRIGHT: 245 518,
+        SCREENRECT = UPPERLEFT: 49 501,
+                     BOTTOMRIGHT: 245 519,
                      CREATIONRESOLUTION: 800 600;
         NAME = "GameSpyLoginProfile.wnd:StaticTextESRBTop";
         STATUS = ENABLED+IMAGE;
@@ -193,8 +193,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = STATICTEXT;
-        SCREENRECT = UPPERLEFT: 51 516,
-                     BOTTOMRIGHT: 243 552,
+        SCREENRECT = UPPERLEFT: 51 517,
+                     BOTTOMRIGHT: 243 553,
                      CREATIONRESOLUTION: 800 600;
         NAME = "GameSpyLoginProfile.wnd:StaticTextESRBBottom";
         STATUS = ENABLED+IMAGE+WRAP_CENTERED;
@@ -245,7 +245,7 @@ WINDOW
     WINDOW
       WINDOWTYPE = USER;
       SCREENRECT = UPPERLEFT: 110 113,
-                   BOTTOMRIGHT: 682 429,
+                   BOTTOMRIGHT: 683 430,
                    CREATIONRESOLUTION: 800 600;
       NAME = "GameSpyLoginProfile.wnd:";
       STATUS = ENABLED;
@@ -290,8 +290,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = PUSHBUTTON;
-        SCREENRECT = UPPERLEFT: 123 385,
-                     BOTTOMRIGHT: 304 417,
+        SCREENRECT = UPPERLEFT: 124 386,
+                     BOTTOMRIGHT: 304 418,
                      CREATIONRESOLUTION: 800 600;
         NAME = "GameSpyLoginProfile.wnd:ButtonLogin";
         STATUS = ENABLED+HIDDEN+IMAGE;
@@ -338,8 +338,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = PUSHBUTTON;
-        SCREENRECT = UPPERLEFT: 317 385,
-                     BOTTOMRIGHT: 497 417,
+        SCREENRECT = UPPERLEFT: 317 386,
+                     BOTTOMRIGHT: 498 418,
                      CREATIONRESOLUTION: 800 600;
         NAME = "GameSpyLoginProfile.wnd:ButtonCreateAccount";
         STATUS = ENABLED+HIDDEN+IMAGE;
@@ -386,8 +386,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = PUSHBUTTON;
-        SCREENRECT = UPPERLEFT: 509 345,
-                     BOTTOMRIGHT: 669 377,
+        SCREENRECT = UPPERLEFT: 509 346,
+                     BOTTOMRIGHT: 670 378,
                      CREATIONRESOLUTION: 800 600;
         NAME = "GameSpyLoginProfile.wnd:ButtonTOS";
         STATUS = ENABLED+HIDDEN+IMAGE;
@@ -434,8 +434,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = PUSHBUTTON;
-        SCREENRECT = UPPERLEFT: 509 385,
-                     BOTTOMRIGHT: 669 417,
+        SCREENRECT = UPPERLEFT: 509 386,
+                     BOTTOMRIGHT: 670 418,
                      CREATIONRESOLUTION: 800 600;
         NAME = "GameSpyLoginProfile.wnd:ButtonBack";
         STATUS = ENABLED+HIDDEN+IMAGE;
@@ -482,8 +482,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = CHECKBOX;
-        SCREENRECT = UPPERLEFT: 123 341,
-                     BOTTOMRIGHT: 315 366,
+        SCREENRECT = UPPERLEFT: 124 342,
+                     BOTTOMRIGHT: 315 367,
                      CREATIONRESOLUTION: 800 600;
         NAME = "GameSpyLoginProfile.wnd:CheckBoxRememberInfo";
         STATUS = ENABLED+HIDDEN+IMAGE;
@@ -531,8 +531,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = STATICTEXT;
-        SCREENRECT = UPPERLEFT: 123 282,
-                     BOTTOMRIGHT: 393 309,
+        SCREENRECT = UPPERLEFT: 124 282,
+                     BOTTOMRIGHT: 394 310,
                      CREATIONRESOLUTION: 800 600;
         NAME = "GameSpyLoginProfile.wnd:StaticTextPassword";
         STATUS = ENABLED+HIDDEN;
@@ -580,8 +580,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = ENTRYFIELD;
-        SCREENRECT = UPPERLEFT: 123 311,
-                     BOTTOMRIGHT: 393 335,
+        SCREENRECT = UPPERLEFT: 124 312,
+                     BOTTOMRIGHT: 394 336,
                      CREATIONRESOLUTION: 800 600;
         NAME = "GameSpyLoginProfile.wnd:TextEntryPassword";
         STATUS = ENABLED+HIDDEN+IMAGE;
@@ -633,8 +633,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = STATICTEXT;
-        SCREENRECT = UPPERLEFT: 123 225,
-                     BOTTOMRIGHT: 398 253,
+        SCREENRECT = UPPERLEFT: 124 225,
+                     BOTTOMRIGHT: 399 253,
                      CREATIONRESOLUTION: 800 600;
         NAME = "GameSpyLoginProfile.wnd:StaticTextLoginName";
         STATUS = ENABLED+HIDDEN;
@@ -682,8 +682,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = STATICTEXT;
-        SCREENRECT = UPPERLEFT: 123 161,
-                     BOTTOMRIGHT: 393 189,
+        SCREENRECT = UPPERLEFT: 124 161,
+                     BOTTOMRIGHT: 394 189,
                      CREATIONRESOLUTION: 800 600;
         NAME = "GameSpyLoginProfile.wnd:StaticTextEmail";
         STATUS = ENABLED+HIDDEN;
@@ -732,7 +732,7 @@ WINDOW
       WINDOW
         WINDOWTYPE = USER;
         SCREENRECT = UPPERLEFT: 110 153,
-                     BOTTOMRIGHT: 682 154,
+                     BOTTOMRIGHT: 683 154,
                      CREATIONRESOLUTION: 800 600;
         NAME = "GameSpyLoginProfile.wnd:Line";
         STATUS = ENABLED;
@@ -778,8 +778,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = USER;
-        SCREENRECT = UPPERLEFT: 454 167,
-                     BOTTOMRIGHT: 667 335,
+        SCREENRECT = UPPERLEFT: 455 167,
+                     BOTTOMRIGHT: 668 336,
                      CREATIONRESOLUTION: 800 600;
         NAME = "GameSpyLoginProfile.wnd:WinAge";
         STATUS = ENABLED+HIDDEN;
@@ -824,8 +824,8 @@ WINDOW
         CHILD
         WINDOW
           WINDOWTYPE = STATICTEXT;
-          SCREENRECT = UPPERLEFT: 454 170,
-                       BOTTOMRIGHT: 661 199,
+          SCREENRECT = UPPERLEFT: 455 170,
+                       BOTTOMRIGHT: 662 199,
                        CREATIONRESOLUTION: 800 600;
           NAME = "GameSpyLoginProfile.wnd:StaticTextEmail1";
           STATUS = ENABLED;
@@ -873,8 +873,8 @@ WINDOW
         CHILD
         WINDOW
           WINDOWTYPE = STATICTEXT;
-          SCREENRECT = UPPERLEFT: 461 216,
-                       BOTTOMRIGHT: 605 240,
+          SCREENRECT = UPPERLEFT: 462 216,
+                       BOTTOMRIGHT: 606 240,
                        CREATIONRESOLUTION: 800 600;
           NAME = "GameSpyLoginProfile.wnd:";
           STATUS = ENABLED+IMAGE;
@@ -923,7 +923,7 @@ WINDOW
         WINDOW
           WINDOWTYPE = ENTRYFIELD;
           SCREENRECT = UPPERLEFT: 608 294,
-                       BOTTOMRIGHT: 654 317,
+                       BOTTOMRIGHT: 655 318,
                        CREATIONRESOLUTION: 800 600;
           NAME = "GameSpyLoginProfile.wnd:TextEntryYear";
           STATUS = ENABLED+IMAGE;
@@ -976,7 +976,7 @@ WINDOW
         WINDOW
           WINDOWTYPE = ENTRYFIELD;
           SCREENRECT = UPPERLEFT: 608 252,
-                       BOTTOMRIGHT: 654 276,
+                       BOTTOMRIGHT: 655 276,
                        CREATIONRESOLUTION: 800 600;
           NAME = "GameSpyLoginProfile.wnd:TextEntryDay";
           STATUS = ENABLED+IMAGE;
@@ -1029,7 +1029,7 @@ WINDOW
         WINDOW
           WINDOWTYPE = ENTRYFIELD;
           SCREENRECT = UPPERLEFT: 608 216,
-                       BOTTOMRIGHT: 654 240,
+                       BOTTOMRIGHT: 655 240,
                        CREATIONRESOLUTION: 800 600;
           NAME = "GameSpyLoginProfile.wnd:TextEntryMonth";
           STATUS = ENABLED+IMAGE;
@@ -1081,8 +1081,8 @@ WINDOW
         CHILD
         WINDOW
           WINDOWTYPE = STATICTEXT;
-          SCREENRECT = UPPERLEFT: 461 252,
-                       BOTTOMRIGHT: 605 276,
+          SCREENRECT = UPPERLEFT: 462 252,
+                       BOTTOMRIGHT: 606 276,
                        CREATIONRESOLUTION: 800 600;
           NAME = "GameSpyLoginProfile.wnd:";
           STATUS = ENABLED+IMAGE;
@@ -1130,8 +1130,8 @@ WINDOW
         CHILD
         WINDOW
           WINDOWTYPE = STATICTEXT;
-          SCREENRECT = UPPERLEFT: 461 294,
-                       BOTTOMRIGHT: 605 317,
+          SCREENRECT = UPPERLEFT: 462 294,
+                       BOTTOMRIGHT: 606 318,
                        CREATIONRESOLUTION: 800 600;
           NAME = "GameSpyLoginProfile.wnd:";
           STATUS = ENABLED+IMAGE;
@@ -1179,8 +1179,8 @@ WINDOW
         CHILD
         WINDOW
           WINDOWTYPE = USER;
-          SCREENRECT = UPPERLEFT: 454 198,
-                       BOTTOMRIGHT: 667 199,
+          SCREENRECT = UPPERLEFT: 455 198,
+                       BOTTOMRIGHT: 668 199,
                        CREATIONRESOLUTION: 800 600;
           NAME = "GameSpyLoginProfile.wnd:AgeLine";
           STATUS = ENABLED;
@@ -1231,7 +1231,7 @@ WINDOW
     WINDOW
       WINDOWTYPE = USER;
       SCREENRECT = UPPERLEFT: 110 113,
-                   BOTTOMRIGHT: 682 429,
+                   BOTTOMRIGHT: 683 430,
                    CREATIONRESOLUTION: 800 600;
       NAME = "GameSpyLoginProfile.wnd:ParentSignIn";
       STATUS = ENABLED;
@@ -1276,8 +1276,8 @@ WINDOW
         CHILD
         WINDOW
           WINDOWTYPE = STATICTEXT;
-          SCREENRECT = UPPERLEFT: 123 176,
-                       BOTTOMRIGHT: 669 204,
+          SCREENRECT = UPPERLEFT: 124 176,
+                       BOTTOMRIGHT: 670 204,
                        CREATIONRESOLUTION: 800 600;
           NAME = "GameSpyLoginProfile.wnd:StaticTextSignInStatus";
           STATUS = ENABLED;
@@ -1325,7 +1325,7 @@ WINDOW
         CHILD
         WINDOW
           WINDOWTYPE = PUSHBUTTON;
-          SCREENRECT = UPPERLEFT: 123 216,
+          SCREENRECT = UPPERLEFT: 124 216,
                        BOTTOMRIGHT: 303 248,
                        CREATIONRESOLUTION: 800 600;
           NAME = "GameSpyLoginProfile.wnd:ButtonUseAnotherAccount";
@@ -1374,7 +1374,7 @@ WINDOW
         WINDOW
           WINDOWTYPE = PUSHBUTTON;
           SCREENRECT = UPPERLEFT: 509 216,
-                       BOTTOMRIGHT: 669 248,
+                       BOTTOMRIGHT: 670 248,
                        CREATIONRESOLUTION: 800 600;
           NAME = "GameSpyLoginProfile.wnd:ButtonCancel";
           STATUS = ENABLED+IMAGE;
@@ -1424,7 +1424,7 @@ WINDOW
     WINDOW
       WINDOWTYPE = COMBOBOX;
       SCREENRECT = UPPERLEFT: 128 259,
-                   BOTTOMRIGHT: 396 279,
+                   BOTTOMRIGHT: 397 279,
                    CREATIONRESOLUTION: 800 600;
       NAME = "GameSpyLoginProfile.wnd:ComboBoxLoginName";
       STATUS = ENABLED+HIDDEN+IMAGE;
@@ -1665,7 +1665,7 @@ WINDOW
     WINDOW
       WINDOWTYPE = COMBOBOX;
       SCREENRECT = UPPERLEFT: 128 196,
-                   BOTTOMRIGHT: 396 216,
+                   BOTTOMRIGHT: 397 216,
                    CREATIONRESOLUTION: 800 600;
       NAME = "GameSpyLoginProfile.wnd:ComboBoxEmail";
       STATUS = ENABLED+HIDDEN+IMAGE;
@@ -1955,7 +1955,7 @@ WINDOW
     WINDOW
       WINDOWTYPE = USER;
       SCREENRECT = UPPERLEFT: 180 53,
-                   BOTTOMRIGHT: 606 501,
+                   BOTTOMRIGHT: 606 502,
                    CREATIONRESOLUTION: 800 600;
       NAME = "GameSpyLoginProfile.wnd:ParentTOS";
       STATUS = DRAGABLE+ENABLED+HIDDEN;
@@ -2000,8 +2000,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = USER;
-        SCREENRECT = UPPERLEFT: 190 62,
-                     BOTTOMRIGHT: 606 492,
+        SCREENRECT = UPPERLEFT: 191 62,
+                     BOTTOMRIGHT: 606 493,
                      CREATIONRESOLUTION: 800 600;
         NAME = "GameSpyLoginProfile.wnd:";
         STATUS = ENABLED;
@@ -2046,8 +2046,8 @@ WINDOW
         CHILD
         WINDOW
           WINDOWTYPE = PUSHBUTTON;
-          SCREENRECT = UPPERLEFT: 520 459,
-                       BOTTOMRIGHT: 597 487,
+          SCREENRECT = UPPERLEFT: 521 460,
+                       BOTTOMRIGHT: 598 488,
                        CREATIONRESOLUTION: 800 600;
           NAME = "GameSpyLoginProfile.wnd:ButtonTOSOK";
           STATUS = ENABLED+IMAGE+NOFOCUS;
@@ -2095,7 +2095,7 @@ WINDOW
         WINDOW
           WINDOWTYPE = SCROLLLISTBOX;
           SCREENRECT = UPPERLEFT: 198 118,
-                       BOTTOMRIGHT: 594 455,
+                       BOTTOMRIGHT: 595 456,
                        CREATIONRESOLUTION: 800 600;
           NAME = "GameSpyLoginProfile.wnd:ListboxTOS";
           STATUS = ENABLED;
@@ -2257,7 +2257,7 @@ WINDOW
         CHILD
         WINDOW
           WINDOWTYPE = USER;
-          SCREENRECT = UPPERLEFT: 190 107,
+          SCREENRECT = UPPERLEFT: 191 107,
                        BOTTOMRIGHT: 606 108,
                        CREATIONRESOLUTION: 800 600;
           NAME = "GameSpyLoginProfile.wnd:Line1";
@@ -2306,8 +2306,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = STATICTEXT;
-        SCREENRECT = UPPERLEFT: 194 64,
-                     BOTTOMRIGHT: 598 105,
+        SCREENRECT = UPPERLEFT: 195 64,
+                     BOTTOMRIGHT: 599 105,
                      CREATIONRESOLUTION: 800 600;
         NAME = "GameSpyLoginProfile.wnd:StaticTextTitle1";
         STATUS = ENABLED;

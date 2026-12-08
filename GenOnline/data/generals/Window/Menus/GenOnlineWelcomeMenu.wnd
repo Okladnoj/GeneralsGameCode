@@ -53,7 +53,7 @@ WINDOW
   WINDOW
     WINDOWTYPE = USER;
     SCREENRECT = UPPERLEFT: 41 41,
-                 BOTTOMRIGHT: 759 559,
+                 BOTTOMRIGHT: 760 560,
                  CREATIONRESOLUTION: 800 600;
     NAME = "WOLWelcomeMenu.wnd:GadgetParent";
     STATUS = ENABLED;
@@ -99,7 +99,7 @@ WINDOW
     WINDOW
       WINDOWTYPE = USER;
       SCREENRECT = UPPERLEFT: 41 80,
-                   BOTTOMRIGHT: 759 81,
+                   BOTTOMRIGHT: 760 81,
                    CREATIONRESOLUTION: 800 600;
       NAME = "WOLWelcomeMenu.wnd:";
       STATUS = ENABLED;
@@ -146,7 +146,7 @@ WINDOW
     WINDOW
       WINDOWTYPE = USER;
       SCREENRECT = UPPERLEFT: 56 85,
-                   BOTTOMRIGHT: 756 555,
+                   BOTTOMRIGHT: 757 556,
                    CREATIONRESOLUTION: 800 600;
       NAME = "WOLWelcomeMenu.wnd:";
       STATUS = ENABLED;
@@ -192,7 +192,7 @@ WINDOW
       WINDOW
         WINDOWTYPE = SCROLLLISTBOX;
         SCREENRECT = UPPERLEFT: 283 141,
-                     BOTTOMRIGHT: 575 553,
+                     BOTTOMRIGHT: 576 554,
                      CREATIONRESOLUTION: 800 600;
         NAME = "WOLWelcomeMenu.wnd:InfoListbox";
         STATUS = ENABLED;
@@ -354,8 +354,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = PUSHBUTTON;
-        SCREENRECT = UPPERLEFT: 581 141,
-                     BOTTOMRIGHT: 753 177,
+        SCREENRECT = UPPERLEFT: 582 141,
+                     BOTTOMRIGHT: 754 177,
                      CREATIONRESOLUTION: 800 600;
         NAME = "WOLWelcomeMenu.wnd:ButtonQuickMatch";
         STATUS = ENABLED+IMAGE+NOFOCUS;
@@ -402,8 +402,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = PUSHBUTTON;
-        SCREENRECT = UPPERLEFT: 581 183,
-                     BOTTOMRIGHT: 753 219,
+        SCREENRECT = UPPERLEFT: 582 183,
+                     BOTTOMRIGHT: 754 219,
                      CREATIONRESOLUTION: 800 600;
         NAME = "WOLWelcomeMenu.wnd:ButtonCustomMatch";
         STATUS = ENABLED+IMAGE+NOFOCUS;
@@ -450,8 +450,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = PUSHBUTTON;
-        SCREENRECT = UPPERLEFT: 581 267,
-                     BOTTOMRIGHT: 753 303,
+        SCREENRECT = UPPERLEFT: 582 267,
+                     BOTTOMRIGHT: 754 304,
                      CREATIONRESOLUTION: 800 600;
         NAME = "WOLWelcomeMenu.wnd:ButtonOptions";
         STATUS = ENABLED+IMAGE+NOFOCUS;
@@ -498,8 +498,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = PUSHBUTTON;
-        SCREENRECT = UPPERLEFT: 581 225,
-                     BOTTOMRIGHT: 753 261,
+        SCREENRECT = UPPERLEFT: 582 225,
+                     BOTTOMRIGHT: 754 261,
                      CREATIONRESOLUTION: 800 600;
         NAME = "WOLWelcomeMenu.wnd:ButtonMyInfo";
         STATUS = ENABLED+IMAGE+NOFOCUS;
@@ -546,8 +546,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = PUSHBUTTON;
-        SCREENRECT = UPPERLEFT: 548 249,
-                     BOTTOMRIGHT: 720 285,
+        SCREENRECT = UPPERLEFT: 549 249,
+                     BOTTOMRIGHT: 721 285,
                      CREATIONRESOLUTION: 800 600;
         NAME = "WOLWelcomeMenu.wnd:ButtonBuddies";
         STATUS = ENABLED+HIDDEN+IMAGE+NOFOCUS;
@@ -594,8 +594,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = PUSHBUTTON;
-        SCREENRECT = UPPERLEFT: 581 517,
-                     BOTTOMRIGHT: 753 553,
+        SCREENRECT = UPPERLEFT: 582 518,
+                     BOTTOMRIGHT: 754 554,
                      CREATIONRESOLUTION: 800 600;
         NAME = "WOLWelcomeMenu.wnd:ButtonBack";
         STATUS = ENABLED+IMAGE+NOFOCUS;
@@ -645,7 +645,7 @@ WINDOW
     WINDOW
       WINDOWTYPE = USER;
       SCREENRECT = UPPERLEFT: 47 141,
-                   BOTTOMRIGHT: 277 335,
+                   BOTTOMRIGHT: 277 336,
                    CREATIONRESOLUTION: 800 600;
       NAME = "WOLWelcomeMenu.wnd:PlayerInfoParent";
       STATUS = ENABLED+SEE_THRU;
@@ -936,7 +936,7 @@ CHILD
       WINDOW
         WINDOWTYPE = USER;
         SCREENRECT = UPPERLEFT: 53 172,
-                     BOTTOMRIGHT: 183 317,
+                     BOTTOMRIGHT: 183 318,
                      CREATIONRESOLUTION: 800 600;
         NAME = "WOLWelcomeMenu.wnd:RankBorder";
         STATUS = ENABLED+HIDDEN;
@@ -981,8 +981,8 @@ CHILD
         CHILD
         WINDOW
           WINDOWTYPE = USER;
-          SCREENRECT = UPPERLEFT: 53 300,
-                       BOTTOMRIGHT: 183 301,
+          SCREENRECT = UPPERLEFT: 53 301,
+                       BOTTOMRIGHT: 183 302,
                        CREATIONRESOLUTION: 800 600;
           NAME = "WOLWelcomeMenu.wnd:RankLine";
           STATUS = ENABLED+HIDDEN;
@@ -1030,8 +1030,8 @@ CHILD
       CHILD
       WINDOW
         WINDOWTYPE = PROGRESSBAR;
-        SCREENRECT = UPPERLEFT: 55 302,
-                     BOTTOMRIGHT: 179 316,
+        SCREENRECT = UPPERLEFT: 55 303,
+                     BOTTOMRIGHT: 179 317,
                      CREATIONRESOLUTION: 800 600;
         NAME = "WOLWelcomeMenu.wnd:ProgressBarRank";
         STATUS = ENABLED+HIDDEN;
@@ -1125,7 +1125,7 @@ CHILD
       WINDOW
         WINDOWTYPE = STATICTEXT;
         SCREENRECT = UPPERLEFT: 47 89,
-                     BOTTOMRIGHT: 753 135,
+                     BOTTOMRIGHT: 754 135,
                      CREATIONRESOLUTION: 800 600;
         NAME = "WOLWelcomeMenu.wnd:StaticTextNumPlayersOnline";
         STATUS = ENABLED+NOINPUT;
@@ -1272,7 +1272,7 @@ CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
       SCREENRECT = UPPERLEFT: 44 41,
-                   BOTTOMRIGHT: 676 80,
+                   BOTTOMRIGHT: 677 80,
                    CREATIONRESOLUTION: 800 600;
       NAME = "WOLWelcomeMenu.wnd:StaticTextTitle";
       STATUS = ENABLED;

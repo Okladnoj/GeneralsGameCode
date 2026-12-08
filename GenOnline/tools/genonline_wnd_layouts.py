@@ -216,7 +216,8 @@ RULER_FRAME = (41, 41, 759, 559)  # retail content frame inside the ruler
 # box drawn in the ruler art per game, frames sit on it (the gap to the ticks is in the art). Zero Hour draws the wide
 # ruler of ImprovedMenus (data/zerohour/Art/Textures/GenOnline_MainMenuRuler.tga), Generals its retail ruler
 # the Zero Hour box puts the frame line on the guide line of the wide ruler art, whose centre runs at 30.4, 41.4, 769.6 and 559.2
-RULER_BOXES = {"zerohour": (30, 41, 770, 560), "generals": (41, 41, 759, 559)}
+# the kit frame draws inside its rect, so a box ends one unit after the core of the guide line on the right and bottom, which is unit 769 and 559 for Zero Hour and 759 and 559 for Generals
+RULER_BOXES = {"zerohour": (30, 41, 770, 560), "generals": (41, 41, 760, 560)}
 RULER_BOX = RULER_BOXES["zerohour"]
 RULER_SLACK = 6                   # a content frame lies within this of RULER_FRAME or RULER_BOX
 SIBLING_SLACK = 10                # a frame sibling maps along when it lies within the old box plus this
@@ -253,9 +254,9 @@ SETUP_FIXED_LAYOUTS = {"Window/Menus/GameSpyGameOptionsMenu.wnd"}
 ENGINE_SLOTS = SLOTS       # slots of the games the layout is for; the menus only look up rows below the slot count
 SLOT_ROWS = SLOTS          # player rows the layouts lay out, 8 for the retail named layouts and 12 for the 12 row variants
 SHOW_EXTRA_ROWS = False    # rows past ENGINE_SLOTS ship hidden until the engine has more slots; their space stays
-# Player rows keep the retail 24 unit pitch with 22 unit combos, 12 rows fit with COMBO_HEIGHT combos; a 2 unit gap is between rows.
+# Player rows are 22 unit combos, or COMBO_HEIGHT combos so 12 rows fit, stacked with no gap because players found gaps too busy.
 SETUP_COMBO_HEIGHT = COMBO_HEIGHT if SLOTS > 8 else 22
-ROW_PITCH = SETUP_COMBO_HEIGHT + 2  # top to top distance of the player rows: the SETUP_COMBO_HEIGHT combos and a 2 unit gap
+ROW_PITCH = SETUP_COMBO_HEIGHT  # top to top distance of the player rows, which touch
 SETUP_ROW_KINDS = ("COMBOBOX", "ENTRYFIELD", "STATICTEXT")  # row windows that take the row height and font
 SETUP_TEMPLATE = "GOComboBoxEntry"  # header template of the row text, the same as every other menu combo box
 SETUP_FONT = 10            # its point size, also written as the FONT size the template replaces
