@@ -348,16 +348,20 @@ void W3DGadgetPushButtonKitScrollArrowDraw( GameWindow *window,
 	if( listbox && GadgetListBoxGetDownButton( listbox ) == window )
 		arrow = KIT_SCROLL_DOWN;
 
-	// GenOnline @tweak arcticdolphin 08/11/2026 Hover and pushed light only the chevron, with no cell behind it.
-	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == FALSE )
-		arrow = (KitScrollImage)(arrow + 3);
+	// GenOnline @tweak arcticdolphin 08/12/2026 The arrow sits in a square cell that shows the button state.
+	Int stateIndex = 0;
+	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == FALSE ||
+			( listbox && GadgetListBoxKitScrollHasTravel( GadgetListBoxGetSlider( listbox ) ) == FALSE ) )
+		stateIndex = 3;
 	else if( BitIsSet( instData->getState(), WIN_STATE_SELECTED ) )
-		arrow = (KitScrollImage)(arrow + 2);
+		stateIndex = 2;
 	else if( BitIsSet( instData->getState(), WIN_STATE_HILITED ) )
-		arrow = (KitScrollImage)(arrow + 1);
+		stateIndex = 1;
+	arrow = (KitScrollImage)(arrow + stateIndex);
 
 	const Image *image = GadgetListBoxGetKitScrollImage( arrow );
-	if( image == nullptr )
+	const Image *cell = GadgetListBoxGetKitScrollImage( (KitScrollImage)(KIT_SCROLL_CELL + stateIndex) );
+	if( image == nullptr || cell == nullptr )
 	{
 		W3DGadgetPushButtonImageDraw( window, instData );
 		return;
@@ -366,6 +370,13 @@ void W3DGadgetPushButtonKitScrollArrowDraw( GameWindow *window,
 	ICoord2D start, size;
 	window->winGetScreenPosition( &start.x, &start.y );
 	window->winGetSize( &size.x, &size.y );
+
+	Int cellX, cellSide;
+	GadgetListBoxGetKitScrollSpan( KIT_SCROLL_SPAN_CONTENT, start.x, size.x, &cellX, &cellSide );
+	if( cellSide > size.y )
+		cellSide = size.y;
+	Int cellY = start.y + (size.y - cellSide) / 2;
+	TheWindowManager->winDrawImage( cell, cellX, cellY, cellX + cellSide, cellY + cellSide );
 
 	// GenOnline @bugfix arcticdolphin 08/11/2026 The chevron centres on the column line the scroll thumb shares.
 	Int chevronX, chevronWidth;

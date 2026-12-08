@@ -356,6 +356,9 @@ void W3DGadgetVerticalSliderImageDraw( GameWindow *window,
 // GenOnline @feature arcticdolphin 08/11/2026 Draw the list scroll track as a rounded channel when the GO kit scroll images exist.
 void W3DGadgetVerticalSliderKitTrackDraw( GameWindow *window, WinInstanceData *instData )
 {
+	if( GadgetListBoxKitScrollHasTravel( window ) == FALSE )
+		return;
+
 	ICoord2D origin, size;
 	window->winGetScreenPosition( &origin.x, &origin.y );
 	window->winGetSize( &size.x, &size.y );
@@ -376,6 +379,9 @@ void W3DGadgetVerticalSliderKitThumbDraw( GameWindow *window, WinInstanceData *i
 	window->winGetSize( &size.x, &size.y );
 
 	GameWindow *slider = window->winGetParent();
+	if( GadgetListBoxKitScrollHasTravel( slider ) == FALSE )
+		return;
+
 	Bool enabled = BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) &&
 								 ( slider == nullptr || BitIsSet( slider->winGetStatus(), WIN_STATUS_ENABLED ) );
 	KitScrollImage top = KIT_SCROLL_THUMB_TOP;

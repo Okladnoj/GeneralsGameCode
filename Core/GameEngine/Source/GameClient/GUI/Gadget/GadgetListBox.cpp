@@ -140,17 +140,21 @@ static const char *const s_kitScrollImageNames[KIT_SCROLL_IMAGE_COUNT] =
 	"GOScrollDownHilite",
 	"GOScrollDownPushed",
 	"GOScrollDownDisabled",
-	"GOScrollLine"
+	"GOScrollLine",
+	"GOScrollCell",
+	"GOScrollCellHilite",
+	"GOScrollCellPushed",
+	"GOScrollCellDisabled"
 };
 
 static const Image *s_kitScrollImages[KIT_SCROLL_IMAGE_COUNT];
 
 // GenOnline @tweak arcticdolphin 08/11/2026 A slim kit scroll column with square arrow boxes.
-static const Int KIT_SCROLL_COLUMN_WIDTH = 14;
+static const Int KIT_SCROLL_COLUMN_WIDTH = 10;
 // shortest kit thumb, the retail GADGET_SIZE thumb scaled from the 21 unit column to the kit column
-static const Int KIT_SCROLL_THUMB_MIN_HEIGHT = 11;
+static const Int KIT_SCROLL_THUMB_MIN_HEIGHT = 8;
 // GenOnline @tweak arcticdolphin 08/11/2026 The kit pill fills its channel, like the kit slider fill.
-static const Int KIT_SCROLL_CHANNEL_WIDTH = 6;
+static const Int KIT_SCROLL_CHANNEL_WIDTH = 4;
 // GenOnline @bugfix arcticdolphin 08/11/2026 Kit scroll chevrons take the same share of their square as the combo arrow chevron.
 static const Real KIT_SCROLL_CHEVRON_SHARE = 0.526f;
 // GenOnline @tweak arcticdolphin 08/11/2026 Compact kit combo drop-down rows trim an eighth of the font height off their blank top.
@@ -2839,6 +2843,20 @@ void GadgetListBoxGetKitScrollSpan( KitScrollSpan which, Int columnX, Int column
 	// GenOnline @tweak arcticdolphin 08/11/2026 Centred left of the list frame on the right, as thick as the separator, like the arrow chevrons.
 	*spanX = columnX + (contentWidth - width) / 2;
 	*spanWidth = width;
+}
+
+//=============================================================================
+// GenOnline @tweak arcticdolphin 08/12/2026 A list that fits shows no scroll thumb and greys its arrows.
+Bool GadgetListBoxKitScrollHasTravel( GameWindow *slider )
+{
+	GameWindow *thumb = slider ? slider->winGetChild() : nullptr;
+	if( thumb == nullptr )
+		return FALSE;
+
+	ICoord2D trackSize, thumbSize;
+	slider->winGetSize( &trackSize.x, &trackSize.y );
+	thumb->winGetSize( &thumbSize.x, &thumbSize.y );
+	return thumbSize.y < trackSize.y;
 }
 
 //=============================================================================

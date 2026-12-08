@@ -92,6 +92,10 @@ enum KitScrollImage
 	KIT_SCROLL_DOWN_PUSHED,
 	KIT_SCROLL_DOWN_DISABLED,
 	KIT_SCROLL_LINE,
+	KIT_SCROLL_CELL,
+	KIT_SCROLL_CELL_HILITE,
+	KIT_SCROLL_CELL_PUSHED,
+	KIT_SCROLL_CELL_DISABLED,
 
 	KIT_SCROLL_IMAGE_COUNT
 };
@@ -124,6 +128,7 @@ extern Int GadgetListBoxGetKitListFrame( GameWindow *listbox ); ///< kit frame o
 extern Int GadgetListBoxGetTextInset( GameWindow *listbox ); ///< height the list text drawing loses to its top inset and frame, 0 for kit combo drop-downs
 extern Int GadgetListBoxGetKitScrollLineWidth( void ); ///< kit scroll column separator thickness, 0 without the kit
 extern void GadgetListBoxGetKitScrollSpan( KitScrollSpan which, Int columnX, Int columnWidth, Int *spanX, Int *spanWidth ); ///< a kit scroll column span, centred on the column line
+extern Bool GadgetListBoxKitScrollHasTravel( GameWindow *slider ); ///< FALSE when the kit thumb fills its track because the whole list fits
 extern void GadgetListBoxDrawKitLines( Int x, Int y, Int width, Int height,
 																			 Bool left, Bool top, Bool right, Bool bottom ); ///< kit line edges inside a rect
 extern void GadgetListBoxDrawHeaderCell( GameWindow *cell, WinInstanceData *instData, Int labelInset, Int sort,
