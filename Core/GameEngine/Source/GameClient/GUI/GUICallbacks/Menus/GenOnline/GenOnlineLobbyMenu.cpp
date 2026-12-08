@@ -35,6 +35,8 @@
 #include "GameClient/GenOnlineContextMenu.h"
 #include "GameClient/GenOnlineMenus.h"
 #include "GameClient/GenOnlineMiniProfile.h"
+#include "GameClient/GenOnlineLobbyDock.h"
+#include "GameClient/GenOnlineLobbyDockMenu.h"
 #include "GameClient/GenOnlineLobbyRoom.h"
 #include "GameNetwork/GenOnline/GenOnlineRealtimeBridge.h"
 #include "GameNetwork/GenOnline/GenOnlineStatsRequests.h"
@@ -549,11 +551,7 @@ void GenOnlineSetLobbyAttemptHostJoin(Bool start)
 }
 
 // Sidebar headers -------------------------------------------------------------------------
-static GameWindow *s_headers = nullptr;
 static DisplayString *s_headerString = nullptr;
-
-// 800x600 layout units, the header rows are the 12 units over the players list and the chat list.
-static constexpr Int HEADER_HEIGHT = 12;
 // The players of the room the IN ROOM header counts, without the group heading rows of the list.
 static Int s_roomPlayerCount = 0;
 
@@ -565,64 +563,42 @@ static void drawSidebarHeader(Int x, Int y, Int height, const UnicodeString &tex
 	s_headerString->draw(x, y + (height - textHeight) / 2, GOUIColor(GOUICOLOR_MUTED, GameMakeColor(154, 163, 199, 255)), GameMakeColor(0, 0, 0, 255));
 }
 
-static void drawSidebarHeaders(GameWindow *window, WinInstanceData *)
+static UnicodeString dockSectionTitle(Int section)
 {
-	if (s_headerString == nullptr || listboxLobbyPlayers == nullptr || listboxLobbyChat == nullptr)
+	switch (section)
 	{
-		return;
+	case LOBBY_DOCK_GAMES:
+		return TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOHeaderGames", L"GAMES");
+	case LOBBY_DOCK_PLAYERS:
+	{
+		UnicodeString text;
+		text.format(TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOHeaderInRoom", L"IN ROOM (%d)").str(), s_roomPlayerCount);
+		return text;
 	}
-
-	Int x, y;
-	window->winGetScreenPosition(&x, &y);
-	const Int height = GameWindowManager::winScaleLayoutSize(HEADER_HEIGHT);
-	const Int pad = GameWindowManager::winScaleLayoutSize(8);
-	UnicodeString text;
-	text.format(TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOHeaderInRoom", L"IN ROOM (%d)").str(), s_roomPlayerCount);
-	drawSidebarHeader(x + pad, y, height, text);
-	Int chatX, chatY;
-	listboxLobbyChat->winGetScreenPosition(&chatX, &chatY);
-	drawSidebarHeader(x + pad, chatY - height - GameWindowManager::winScaleLayoutSize(2), height, TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOHeaderChat", L"CHAT"));
+	default:
+		return TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOHeaderChat", L"CHAT");
+	}
 }
 
-// The header strip sits over the sidebar from the row above the players list down to the chat, it only draws text.
-// It is not enabled because the hit test returns the newest enabled child under the mouse and drops the click when that child takes no input.
-// It is a child of the panel that holds the lists, because an opening combo box raises that panel and its fill above every sibling.
-static void createSidebarHeaders(GameWindow *parent)
+// The roster draws its group headings with the header font.
+static void createSidebarHeaders()
 {
-	if (parent == nullptr || listboxLobbyPlayers == nullptr || listboxLobbyChat == nullptr || s_headerString != nullptr)
+	if (s_headerString != nullptr)
 	{
 		return;
 	}
-
-	Int x, y, width, height, chatX, chatY, chatWidth, chatHeight;
-	listboxLobbyPlayers->winGetScreenPosition(&x, &y);
-	listboxLobbyPlayers->winGetSize(&width, &height);
-	listboxLobbyChat->winGetScreenPosition(&chatX, &chatY);
-	listboxLobbyChat->winGetSize(&chatWidth, &chatHeight);
-	y -= GameWindowManager::winScaleLayoutSize(HEADER_HEIGHT + 2);
-	Int parentX, parentY;
-	parent->winGetScreenPosition(&parentX, &parentY);
-	s_headers = TheWindowManager->winCreate(parent, WIN_STATUS_NO_INPUT, x - parentX, y - parentY, width, chatY + chatHeight - y, nullptr, nullptr);
-	if (s_headers != nullptr)
+	s_headerString = TheDisplayStringManager->newDisplayString();
+	GameFont *font = TheHeaderTemplateManager->getFontFromTemplate("GOLabelSmall");
+	if (font != nullptr)
 	{
-		s_headerString = TheDisplayStringManager->newDisplayString();
-		GameFont *font = TheHeaderTemplateManager->getFontFromTemplate("GOLabelSmall");
-		if (font != nullptr)
-		{
-			s_headerString->setFont(font);
-		}
-		s_headerString->setWordWrap(0);
-		s_headers->winSetDrawFunc(drawSidebarHeaders);
+		s_headerString->setFont(font);
 	}
+	s_headerString->setWordWrap(0);
 }
 
 static void destroySidebarHeaders()
 {
-	if (s_headers != nullptr)
-	{
-		TheWindowManager->winDestroy(s_headers);
-		s_headers = nullptr;
-	}
+	GenOnlineLobbyDockDestroy();
 	if (s_headerString != nullptr)
 	{
 		TheDisplayStringManager->freeDisplayString(s_headerString);
@@ -1756,7 +1732,7 @@ void GenOnlineLobbyMenuInit( WindowLayout *layout, void *userData )
 	listboxLobbyChatID = TheNameKeyGenerator->nameToKey("WOLCustomLobby.wnd:ListboxChat");
 	listboxLobbyChat = TheWindowManager->winGetWindowFromId(parent, listboxLobbyChatID);
 	SetListBoxRowAnimMode(listboxLobbyChat, LIST_ROW_ANIM_SLOT);
-	createSidebarHeaders(listboxLobbyPlayers != nullptr ? listboxLobbyPlayers->winGetParent() : nullptr);
+	createSidebarHeaders();
 	s_rosterBaseDraw = listboxLobbyPlayers->winGetDrawFunc();
 	listboxLobbyPlayers->winSetDrawFunc(drawRosterOverlay);
 	s_chatBaseInput = listboxLobbyChat->winGetInputFunc();
@@ -1824,6 +1800,16 @@ void GenOnlineLobbyMenuInit( WindowLayout *layout, void *userData )
 		s_gameListBaseDraw = GetGameListBox()->winGetDrawFunc();
 		GetGameListBox()->winSetDrawFunc(drawGameListCards);
 	}
+
+	GenOnlineLobbyDockWindows dockWindows;
+	dockWindows.search = textEntrySearch;
+	dockWindows.gameList = TheWindowManager->winGetWindowFromId(parent, NAMEKEY("WOLCustomLobby.wnd:ParentGameListLarge"));
+	dockWindows.gameListBox = GetGameListBox();
+	dockWindows.players = listboxLobbyPlayers;
+	dockWindows.chat = listboxLobbyChat;
+	dockWindows.chatEntry = textEntryChat;
+	dockWindows.chatSend = buttonChat;
+	GenOnlineLobbyDockCreate(dockWindows, dockSectionTitle);
 
 	// animate controls
 //	TheShell->registerWithAnimateManager(parent, WIN_ANIMATION_SLIDE_TOP, TRUE);

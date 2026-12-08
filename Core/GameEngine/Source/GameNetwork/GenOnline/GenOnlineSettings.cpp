@@ -62,6 +62,9 @@
 #define SETTINGS_KEY_SOCIAL_COMMUNICATOR_Y "communicator_y"
 #define SETTINGS_KEY_SOCIAL_CONVERSATION_SORT "conversation_sort"
 
+#define SETTINGS_KEY_LOBBY "lobby"
+#define SETTINGS_KEY_LOBBY_LAYOUT "layout"
+
 #define SETTINGS_KEY_DEBUG "debug"
 #define SETTINGS_KEY_STATS "stats"
 #define SETTINGS_KEY_STATS_EXPORT "export"
@@ -195,6 +198,8 @@ static const std::vector<GenOnlineClientFile::KnownKey>& ClientFileKeys()
 		{ SETTINGS_KEY_DATA, ValueType::Object },
 		{ SETTINGS_KEY_DATA "." SETTINGS_KEY_DATA_INCLUDE, ValueType::Array },
 		{ SETTINGS_KEY_DATA "." SETTINGS_KEY_DATA_EXCLUDE, ValueType::Array },
+		{ SETTINGS_KEY_LOBBY, ValueType::Object },
+		{ SETTINGS_KEY_LOBBY "." SETTINGS_KEY_LOBBY_LAYOUT, ValueType::Object },
 		{ SETTINGS_KEY_MAPS, ValueType::Object },
 		{ SETTINGS_KEY_MAPS "." SETTINGS_KEY_MAPS_FAVOURITES, ValueType::Array },
 	};
@@ -549,6 +554,12 @@ void GenOnlineSettings::Load(void)
 			}
 			m_Chat_FilterLevel = GenOnlineChatFilter::LevelFromSettings(jsonSettings);
 
+			// The lobby menu checks the layout and uses the default for one it cannot read.
+			if (jsonSettings.contains(SETTINGS_KEY_LOBBY) && jsonSettings[SETTINGS_KEY_LOBBY].contains(SETTINGS_KEY_LOBBY_LAYOUT))
+			{
+				m_Lobby_Layout = jsonSettings[SETTINGS_KEY_LOBBY][SETTINGS_KEY_LOBBY_LAYOUT].dump();
+			}
+
             if (jsonSettings.contains(SETTINGS_KEY_SOCIAL))
             {
                 auto socialSettings = jsonSettings[SETTINGS_KEY_SOCIAL];
@@ -690,6 +701,7 @@ void GenOnlineSettings::Load(void)
         m_Social_CommunicatorX = -1;
         m_Social_CommunicatorY = -1;
         m_Social_ConversationSort = 0;
+		m_Lobby_Layout.clear();
 
 		m_Camera_RotateFactor = GenOnlineClientOptions::CameraFactorDefault;
 		m_Camera_PitchFactor = GenOnlineClientOptions::CameraFactorDefault;
@@ -753,6 +765,16 @@ void GenOnlineSettings::Social_SetConversationSort(int sort)
 		return;
 	}
 	m_Social_ConversationSort = sort;
+	Save();
+}
+
+void GenOnlineSettings::Lobby_SetLayout(const std::string& layout)
+{
+	if (layout == m_Lobby_Layout)
+	{
+		return;
+	}
+	m_Lobby_Layout = layout;
 	Save();
 }
 
@@ -967,6 +989,10 @@ bool GenOnlineSettings::Save()
 	if (m_Display_HasWindowed)
 	{
 		root[SETTINGS_KEY_DISPLAY] = { {SETTINGS_KEY_DISPLAY_WINDOWED, m_Display_Windowed} };
+	}
+	if (!m_Lobby_Layout.empty())
+	{
+		root[SETTINGS_KEY_LOBBY] = { {SETTINGS_KEY_LOBBY_LAYOUT, nlohmann::json::parse(m_Lobby_Layout, nullptr, false)} };
 	}
 	if (m_Camera_DefaultView.saved)
 	{

@@ -13,6 +13,7 @@ set(COREI_GOOGLETEST_SRC
     GameEngine/GameClient/GenOnlineDefaultKeysTest.cpp
     GameEngine/GameClient/GenOnlineInGamePanelTest.cpp
     GameEngine/GameClient/GenOnlineLobbyRoomTest.cpp
+    GameEngine/GameClient/GenOnlineLobbyDockTest.cpp
     GameEngine/GameClient/GenOnlineMapCacheJsonTest.cpp
     GameEngine/GameClient/GenOnlineMotdImagesTest.cpp
     GameEngine/GameClient/GenOnlineMotdTest.cpp

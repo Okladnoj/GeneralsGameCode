@@ -240,19 +240,20 @@ FIXES = {
     "Window/Menus/WOLWelcomeMenu.wnd": _welcome_rects(True),
     "Window/Menus/WOLQuickMatchMenu.wnd": QUICKMATCH_RECTS,
     "Window/Menus/WOLBuddyOverlay.wnd": _communicator_rects(),
-    # the games list takes two thirds of the width at full height, the third beside it holds the room picker over the players of
-    # the room under their header (about 40 percent) and the chat under its header (about 60 percent), with the chat entry and
-    # send button under the chat
+    # the default lobby dock layout of GenOnlineLobbyDock.h: the games list and the players of the room share the top row in two
+    # thirds and one third, the chat spans the bottom, and each section starts under a 14 unit header strip, the lobby menu moves
+    # and sizes all of them again at runtime from the layout the player saved
+    # the room picker sits in a fixed bar over the dock because the room it joins sets both the players and the chat
     "Window/Menus/WOLCustomLobby.wnd": {
-        "WOLCustomLobby.wnd:ParentGameListLarge": (47, 77, 519, 511),
-        "WOLCustomLobby.wnd:ListboxGamesLarge": (47, 97, 519, 511),
-        "WOLCustomLobby.wnd:TextEntrySearch": (47, 49, 519, 69),
-        "WOLCustomLobby.wnd:ComboBoxGroupRooms": (525, 49, 753, 69),
+        "WOLCustomLobby.wnd:TextEntrySearch": (47, 83, 509, 103),
+        "WOLCustomLobby.wnd:ParentGameListLarge": (47, 109, 509, 300),
+        "WOLCustomLobby.wnd:ListboxGamesLarge": (47, 129, 509, 300),
         # the hidden lock header cell has no width, so it never overlaps the header cells over the name
-        "WOLCustomLobby.wnd:StaticTextHeaderLock": (47, 77, 47, 97),
-        "WOLCustomLobby.wnd:ListboxPlayers": (525, 91, 753, 241),
-        "WOLCustomLobby.wnd:ListboxChat": (525, 261, 753, 480),
-        "WOLCustomLobby.wnd:TextEntryChat": (525, 486, 717, 511),
+        "WOLCustomLobby.wnd:StaticTextHeaderLock": (47, 109, 47, 129),
+        "WOLCustomLobby.wnd:ComboBoxGroupRooms": (553, 43, 753, 63),
+        "WOLCustomLobby.wnd:ListboxPlayers": (515, 83, 753, 300),
+        "WOLCustomLobby.wnd:ListboxChat": (47, 320, 753, 480),
+        "WOLCustomLobby.wnd:TextEntryChat": (47, 486, 717, 511),
         "WOLCustomLobby.wnd:ButtonEmote": (723, 486, 753, 511),
     },
 }

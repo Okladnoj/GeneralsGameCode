@@ -123,6 +123,9 @@ public:
 	// The order of the conversation list: 0 newest activity first, 1 online players first, 2 by name.
 	int Social_ConversationSort() const { return m_Social_ConversationSort; }
 	void Social_SetConversationSort(int sort);
+	// The lobby dock layout as JSON text, empty while the player never changed it.
+	const std::string& Lobby_Layout() const { return m_Lobby_Layout; }
+	void Lobby_SetLayout(const std::string& layout);
 
 
 	// Debug mode turns on verbose logs and full crash dumps.
@@ -240,6 +243,7 @@ private:
 	int m_Social_CommunicatorX = -1;
 	int m_Social_CommunicatorY = -1;
 	int m_Social_ConversationSort = 0;
+	std::string m_Lobby_Layout;
 
 	std::set<std::string> m_Maps_Favourites;
 

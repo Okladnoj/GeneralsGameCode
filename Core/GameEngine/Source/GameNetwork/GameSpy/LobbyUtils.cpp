@@ -2266,3 +2266,10 @@ void playerTemplateListBoxTooltip(GameWindow *wndListBox, WinInstanceData *instD
 	// use no tooltip delay here
 	TheMouse->setCursorTooltip(ustringTooltip, 0);
 }
+
+#if defined(GENONLINE)
+void GenOnlineAlignGameListHeaders()
+{
+	alignGameListHeaders(listboxLobbyGamesLarge);
+}
+#endif
