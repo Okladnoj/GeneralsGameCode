@@ -818,6 +818,15 @@ def sliders_glyph(w, h):
                         solids=knob(10.0, 3.5) + knob(5.5, 8.0) + knob(9.0, 12.5))
 
 
+def cog_glyph(w, h):
+    """A ring with eight short teeth around it."""
+    teeth = []
+    for i in range(8):
+        a = math.radians(i * 45.0)
+        teeth.append([(8.0 + 3.75 * math.cos(a), 8.0 + 3.75 * math.sin(a)), (8.0 + 6.75 * math.cos(a), 8.0 + 6.75 * math.sin(a))])
+    return stroke_glyph(w, h, teeth, arcs=[(8.0, 8.0, 3.0, 0.0, 360.0)])
+
+
 def chat_mute_glyph(w, h):
     """The chat bubble crossed by one slash from its bottom left to its top right, with no gap, so the bubble stays whole
     at the size of a row icon."""
@@ -843,6 +852,7 @@ DOCK_ICONS = {
     "GODockChevronRight": chevron_right_glyph,
     "GODockDiplomacy": people_glyph,
     "GODockQuickOptions": sliders_glyph,
+    "GODockSettings": cog_glyph,
     "GODockChatMute": chat_mute_glyph,
     "GODockBlock": keep_out_glyph,
     "GODockReport": flag_glyph,
