@@ -679,13 +679,11 @@ GenOnlineLobbyInterface::GenOnlineLobbyInterface()
 
 void GenOnlineLobbyInterface::SearchForLobbies(std::function<void()> onStartCallback, std::function<void(std::vector<LobbyEntry>)> onCompleteCallback)
 {
-	const bool lobbyListWasDirty = m_bLobbyListDirty.exchange(false);
+	m_bLobbyListDirty.store(false);
 	if (m_bSearchInProgress.exchange(true))
 	{
-		if (lobbyListWasDirty)
-		{
-			m_bLobbyListDirty.store(true);
-		}
+		// A search asked for during another one runs after it, so a new search text is never lost.
+		m_bLobbyListDirty.store(true);
 		return;
 	}
 

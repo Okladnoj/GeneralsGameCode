@@ -244,8 +244,9 @@ FIXES = {
         "WOLCustomLobby.wnd:ListboxGamesLarge": (47, 129, 509, 300),
         # the hidden lock header cell has no width, so it never overlaps the header cells over the name
         "WOLCustomLobby.wnd:StaticTextHeaderLock": (47, 109, 47, 129),
-        # the room picker sits at the right end of the heading row like the pencil of the game setup
-        "WOLCustomLobby.wnd:ComboBoxGroupRooms": (553, 50, 753, 70),
+        # the room picker sits at the right end of the heading row like the pencil of the game setup, the refresh button closes the row
+        "WOLCustomLobby.wnd:ComboBoxGroupRooms": (553, 50, 725, 70),
+        "WOLCustomLobby.wnd:ButtonRefresh": (729, 48, 753, 72),
         "WOLCustomLobby.wnd:ListboxPlayers": (515, 83, 753, 300),
         "WOLCustomLobby.wnd:ListboxChat": (47, 320, 753, 480),
         "WOLCustomLobby.wnd:TextEntryChat": (47, 486, 717, 511),
@@ -290,12 +291,11 @@ HIDDEN_WINDOWS = {
     "Window/Menus/GameSpyGameOptionsMenu.wnd": ("GameSpyGameOptionsMenu.wnd:ButtonCommunicator",
                                                 *(f"GameSpyGameOptionsMenu.wnd:ButtonAccept{i}" for i in range(SETUP_ROWS))),
     "Window/Menus/ScoreScreen.wnd": ("ScoreScreen.wnd:ButtonBuddy",),
-    # the lobby list follows the service in real time, so the lobby has no refresh button
     # the game list hover cards show the game details, so the details panel never shows
-    # the search field takes the whole width above the list, so the filter drop-down never shows
+    # the Filters button beside the search field replaces the filter drop-down, so it never shows
     # the players header cell reaches over the lock, observer, ranked and anti-cheat columns, so the lock header cell never shows
-    "Window/Menus/WOLCustomLobby.wnd": ("WOLCustomLobby.wnd:ButtonRefresh", "WOLCustomLobby.wnd:ParentGameDetails",
-                                        "WOLCustomLobby.wnd:ComboBoxLobbyFilter", "WOLCustomLobby.wnd:StaticTextHeaderLock"),
+    "Window/Menus/WOLCustomLobby.wnd": ("WOLCustomLobby.wnd:ParentGameDetails", "WOLCustomLobby.wnd:ComboBoxLobbyFilter",
+                                        "WOLCustomLobby.wnd:StaticTextHeaderLock"),
 }
 
 # the Generals online setup screen hides the accept markers of its player rows like Zero Hour

@@ -939,15 +939,15 @@ WINDOW
                       MULTISELECT: 0,
                       COLUMNS: 10,
                       COLUMNSWIDTH: 4,
-                      COLUMNSWIDTH: 39,
-                      COLUMNSWIDTH: 20,
+                      COLUMNSWIDTH: 33,
+                      COLUMNSWIDTH: 33,
                       COLUMNSWIDTH: 0,
-                      COLUMNSWIDTH: 9,
-                      COLUMNSWIDTH: 4,
-                      COLUMNSWIDTH: 4,
-                      COLUMNSWIDTH: 4,
-                      COLUMNSWIDTH: 4,
-                      COLUMNSWIDTH: 12,
+                      COLUMNSWIDTH: 8,
+                      COLUMNSWIDTH: 3,
+                      COLUMNSWIDTH: 3,
+                      COLUMNSWIDTH: 3,
+                      COLUMNSWIDTH: 3,
+                      COLUMNSWIDTH: 10,
                       FORCESELECT: 0;
         LISTBOXENABLEDUPBUTTONDRAWDATA = IMAGE: VSliderUpButtonEnabled, COLOR: 255 0 0 255, BORDERCOLOR: 255 128 128 255,
                                          IMAGE: VSliderUpButtonHiliteSelected, COLOR: 255 255 0 255, BORDERCOLOR: 254 254 254 255,
@@ -1110,7 +1110,7 @@ WINDOW
       WINDOW
         WINDOWTYPE = PUSHBUTTON;
         SCREENRECT = UPPERLEFT: 54 109,
-                     BOTTOMRIGHT: 233 129,
+                     BOTTOMRIGHT: 205 129,
                      CREATIONRESOLUTION: 800 600;
         NAME = "WOLCustomLobby.wnd:ButtonHeaderName";
         STATUS = ENABLED;
@@ -1204,7 +1204,7 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = STATICTEXT;
-        SCREENRECT = UPPERLEFT: 493 109,
+        SCREENRECT = UPPERLEFT: 490 109,
                      BOTTOMRIGHT: 512 129,
                      CREATIONRESOLUTION: 800 600;
         NAME = "WOLCustomLobby.wnd:StaticTextHeaderCorner";
@@ -1252,8 +1252,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = PUSHBUTTON;
-        SCREENRECT = UPPERLEFT: 233 109,
-                     BOTTOMRIGHT: 325 129,
+        SCREENRECT = UPPERLEFT: 205 109,
+                     BOTTOMRIGHT: 356 129,
                      CREATIONRESOLUTION: 800 600;
         NAME = "WOLCustomLobby.wnd:ButtonHeaderMap";
         STATUS = ENABLED;
@@ -1299,8 +1299,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = PUSHBUTTON;
-        SCREENRECT = UPPERLEFT: 325 109,
-                     BOTTOMRIGHT: 438 129,
+        SCREENRECT = UPPERLEFT: 356 109,
+                     BOTTOMRIGHT: 444 129,
                      CREATIONRESOLUTION: 800 600;
         NAME = "WOLCustomLobby.wnd:ButtonHeaderPlayers";
         STATUS = ENABLED;
@@ -1346,8 +1346,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = PUSHBUTTON;
-        SCREENRECT = UPPERLEFT: 438 109,
-                     BOTTOMRIGHT: 493 129,
+        SCREENRECT = UPPERLEFT: 444 109,
+                     BOTTOMRIGHT: 490 129,
                      CREATIONRESOLUTION: 800 600;
         NAME = "WOLCustomLobby.wnd:ButtonHeaderPing";
         STATUS = ENABLED;
@@ -1393,8 +1393,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = USER;
-        SCREENRECT = UPPERLEFT: 222 116,
-                     BOTTOMRIGHT: 230 122,
+        SCREENRECT = UPPERLEFT: 194 116,
+                     BOTTOMRIGHT: 202 122,
                      CREATIONRESOLUTION: 800 600;
         NAME = "WOLCustomLobby.wnd:WindowHeaderArrow";
         STATUS = ENABLED+IMAGE+NOINPUT+NOFOCUS;
@@ -1539,7 +1539,7 @@ WINDOW
     WINDOW
       WINDOWTYPE = COMBOBOX;
       SCREENRECT = UPPERLEFT: 558 50,
-                   BOTTOMRIGHT: 764 70,
+                   BOTTOMRIGHT: 735 70,
                    CREATIONRESOLUTION: 800 600;
       NAME = "WOLCustomLobby.wnd:ComboBoxGroupRooms";
       STATUS = ENABLED+IMAGE;
@@ -1779,11 +1779,11 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 37 49,
-                   BOTTOMRIGHT: 57 69,
+      SCREENRECT = UPPERLEFT: 740 48,
+                   BOTTOMRIGHT: 764 72,
                    CREATIONRESOLUTION: 800 600;
       NAME = "WOLCustomLobby.wnd:ButtonRefresh";
-      STATUS = ENABLED+HIDDEN+IMAGE;
+      STATUS = ENABLED+IMAGE;
       STYLE = PUSHBUTTON+MOUSETRACK;
       SYSTEMCALLBACK = "[None]";
       INPUTCALLBACK = "[None]";

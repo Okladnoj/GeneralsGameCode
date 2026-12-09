@@ -636,7 +636,7 @@ static void gameTooltip(GameWindow *window,
 		return;
 	}
 	// GenOnline @feature arcticdolphin 04/12/2026 Columns with a short tooltip of their own hide the game card.
-	if (col == COLUMN_PING || col == COLUMN_NUMPLAYERS || col == COLUMN_PASSWORD || col == COLUMN_GAME || col == COLUMN_ANTICHEAT || col == COLUMN_USE_STATS)
+	if (col == COLUMN_PING || col == COLUMN_NUMPLAYERS || col == COLUMN_PASSWORD || col == COLUMN_GAME || col == COLUMN_ANTICHEAT || col == COLUMN_USE_STATS || col == COLUMN_OBSERVER)
 	{
 		GenOnlineHidePlayerCard();
 	}
@@ -699,6 +699,12 @@ static void gameTooltip(GameWindow *window,
 	{
 		TheMouse->setCursorTooltip( lobbyEntry.game == "generals" ? TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOGameGenerals", L"Generals")
 			: lobbyEntry.game == "zerohour" ? TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOGameZeroHour", L"Zero Hour") : UnicodeString::TheEmptyString, 10, nullptr, 2.0f );
+		return;
+	}
+	// GenOnline @feature arcticdolphin 09/12/2026 The eye column tells that the lobby takes observers.
+	if (col == COLUMN_OBSERVER)
+	{
+		TheMouse->setCursorTooltip( lobbyEntry.allow_observers ? TheGameText->FETCH_OR_SUBSTITUTE("TOOLTIP:GOObserversAllowed", L"Observers allowed") : UnicodeString::TheEmptyString, 10, nullptr, 2.0f );
 		return;
 	}
 	// GenOnline @feature arcticdolphin 22/11/2026 The shield column names the anti-cheat the lobby requires.

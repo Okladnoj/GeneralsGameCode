@@ -1743,6 +1743,13 @@ void GenOnlineLobbyMenuInit( WindowLayout *layout, void *userData )
 	comboLobbyGroupRoomsID = TheNameKeyGenerator->nameToKey("WOLCustomLobby.wnd:ComboBoxGroupRooms");
 	comboLobbyGroupRooms = TheWindowManager->winGetWindowFromId(parent, comboLobbyGroupRoomsID);
 
+	// The lists follow the service live, so the refresh button only keeps the retail button in its place.
+	GameWindow *buttonRefresh = TheWindowManager->winGetWindowFromId(parent, TheNameKeyGenerator->nameToKey("WOLCustomLobby.wnd:ButtonRefresh"));
+	if (buttonRefresh != nullptr)
+	{
+		buttonRefresh->winSetTooltip(UnicodeString(L"Does nothing"));
+	}
+
 	//GadgetListBoxAddEntryText(listboxLobbyChat, UnicodeString(L"Welcome to Generals Online for Zero Hour!"), GameMakeColor(255, 194, 15, 255), -1, -1);
 
 	GadgetTextEntrySetText(textEntryChat, UnicodeString::TheEmptyString);
