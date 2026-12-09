@@ -37,6 +37,7 @@
 #include "GameClient/GenOnlineMiniProfile.h"
 #include "GameClient/GenOnlineLobbyDock.h"
 #include "GameClient/GenOnlineLobbyDockMenu.h"
+#include "GameClient/GenOnlineLobbyFilterMenu.h"
 #include "GameClient/GenOnlineLobbyRoom.h"
 #include "GameNetwork/GenOnline/GenOnlineRealtimeBridge.h"
 #include "GameNetwork/GenOnline/GenOnlineStatsRequests.h"
@@ -599,6 +600,7 @@ static void createSidebarHeaders()
 static void destroySidebarHeaders()
 {
 	GenOnlineLobbyDockDestroy();
+	GenOnlineLobbyFilterDestroy();
 	if (s_headerString != nullptr)
 	{
 		TheDisplayStringManager->freeDisplayString(s_headerString);
@@ -1810,6 +1812,7 @@ void GenOnlineLobbyMenuInit( WindowLayout *layout, void *userData )
 
 	GenOnlineLobbyDockWindows dockWindows;
 	dockWindows.search = textEntrySearch;
+	dockWindows.filters = textEntrySearch != nullptr ? GenOnlineLobbyFilterCreate(textEntrySearch->winGetParent(), []() { GenOnlineRefreshGameList(TRUE); }) : nullptr;
 	dockWindows.gameList = TheWindowManager->winGetWindowFromId(parent, NAMEKEY("WOLCustomLobby.wnd:ParentGameListLarge"));
 	dockWindows.gameListBox = GetGameListBox();
 	dockWindows.players = listboxLobbyPlayers;

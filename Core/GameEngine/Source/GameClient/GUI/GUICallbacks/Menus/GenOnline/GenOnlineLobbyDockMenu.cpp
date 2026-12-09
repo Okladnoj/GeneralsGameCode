@@ -20,6 +20,7 @@ namespace
 constexpr Int HEADER = 14;			///< the title strip over each section, which is also its drag handle
 constexpr Int TEXT_HEIGHT = 12;
 constexpr Int FIELD = 20;			///< the search field
+constexpr Int FILTERS = 76;			///< the Filters button right of the search field
 constexpr Int ENTRY = 25;			///< the chat field and its send button
 constexpr Int GAP = 6;				///< between sections, where the splitters sit, and between the parts of a section
 constexpr Int MIN_SECTION = 100;
@@ -101,7 +102,16 @@ void placeSection(Int section, const GenOnlineLobbyDockRect &rect)
 	switch (section)
 	{
 	case LOBBY_DOCK_GAMES:
-		setScreenRect(s_windows.search, rect.left, y, width, scaled(FIELD));
+		if (s_windows.filters != nullptr)
+		{
+			const Int filtersWidth = (std::min)(scaled(FILTERS), width / 3);
+			setScreenRect(s_windows.search, rect.left, y, width - filtersWidth - gap, scaled(FIELD));
+			setScreenRect(s_windows.filters, rect.right - filtersWidth, y, filtersWidth, scaled(FIELD));
+		}
+		else
+		{
+			setScreenRect(s_windows.search, rect.left, y, width, scaled(FIELD));
+		}
 		y += scaled(FIELD) + gap;
 		setScreenRect(s_windows.gameList, rect.left, y, width, rect.bottom - y);
 		setScreenRect(s_windows.gameListBox, rect.left, y + s_gameListHeaderHeight, width, rect.bottom - y - s_gameListHeaderHeight);

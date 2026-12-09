@@ -86,6 +86,7 @@
 #include "GameNetwork/GenOnline/GenOnlineLobbyInterface.h"
 #include "GameClient/GenOnlineMenus.h"
 #include "GameNetwork/GenOnline/GenOnlineAnticheatKind.h"
+#include "GameNetwork/GenOnline/GenOnlineGameFolder.h"
 #include "GameNetwork/GenOnline/GenOnlineDefines.h"
 #include "GameClient/GenOnlineUIKit.h"
 #include "GameClient/GenOnlineMiniProfile.h"
@@ -408,6 +409,20 @@ static Bool lobbyMatchesSearch(const LobbyEntry& lobby, const std::wstring& lowe
 {
 	return toLowerWide(from_utf8(lobby.name).c_str()).find(lowerSearch) != std::wstring::npos
 		|| toLowerWide(lobbyMapDisplayName(lobby).str()).find(lowerSearch) != std::wstring::npos;
+}
+
+// GenOnline @feature arcticdolphin 09/12/2026 The Filters menu of the lobby hides the games that fail its toggles.
+static Bool lobbyPassesFilter(const LobbyEntry& lobby)
+{
+	GenOnlineLobbyFilterFacts facts;
+	facts.currentPlayers = lobby.current_players;
+	facts.maxPlayers = lobby.max_players;
+	facts.passworded = lobby.passworded;
+	facts.easyAnticheat = ParseAnticheatKind(lobby.anticheat) == EAnticheatKind::Eac;
+	facts.ranked = lobby.track_stats;
+	facts.game = lobby.game;
+	facts.latency = lobby.latency;
+	return GenOnlineLobbyPassesFilter(GenOnlineServicesManager::Settings.Lobby_Filter(), facts, GenOnlineGameFolder::RunningGameKey());
 }
 
 #else
@@ -1949,20 +1964,20 @@ void RefreshGameListBox( GameWindow *win, Bool showMap )
 
 				populateBuddyGames(vecLobbies);
 
-				if (!theLobbySearchText.isEmpty())
+				if (!theLobbySearchText.isEmpty() || GenOnlineServicesManager::Settings.Lobby_Filter().ActiveCount() > 0)
 				{
 					const std::wstring lowerSearch = toLowerWide(theLobbySearchText.str());
 					std::vector<LobbyEntry> matching;
 					matching.reserve(vecLobbies.size());
 					for (const LobbyEntry& lobby : vecLobbies)
 					{
-						if (lobbyMatchesSearch(lobby, lowerSearch))
+						if (lobbyMatchesSearch(lobby, lowerSearch) && lobbyPassesFilter(lobby))
 							matching.push_back(lobby);
 					}
 					vecLobbies = matching;
 					if (vecLobbies.empty())
 					{
-						GenOnlineSetGameListEmptyText(UnicodeString(L"No lobbies match your search"));
+						GenOnlineSetGameListEmptyText(UnicodeString(L"No lobbies match your search and filters"));
 						GadgetListBoxSetSelected(win, -1);
 						clearBuddyGames();
 						return;

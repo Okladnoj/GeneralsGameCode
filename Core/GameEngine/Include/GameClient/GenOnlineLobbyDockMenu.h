@@ -8,6 +8,7 @@ class GameWindow;
 struct GenOnlineLobbyDockWindows
 {
 	GameWindow *search = nullptr;		///< games: the search field over the list
+	GameWindow *filters = nullptr;		///< games: the Filters button right of the search field, optional
 	GameWindow *gameList = nullptr;		///< games: the panel that holds the header cells and the list
 	GameWindow *gameListBox = nullptr;
 	GameWindow *players = nullptr;
