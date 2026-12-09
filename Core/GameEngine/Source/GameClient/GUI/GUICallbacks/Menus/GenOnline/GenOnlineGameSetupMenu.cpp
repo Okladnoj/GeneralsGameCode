@@ -2822,6 +2822,10 @@ void GenOnlineInitGameGadgets()
 			}
 		};
 		setInfo(findInfo("StaticTextMapPreview"), TheGameText->FETCH_OR_SUBSTITUTE("GUI:GenOnlineSetupGame", L"Game"));
+		for (const char *heading : { "StaticTextPlayers", "StaticTextColor", "StaticTextFaction", "StaticTextTeam", "StaticTextMapPreview" })
+		{
+			GenOnlineMakeKitSectionLabel(findInfo(heading));
+		}
 		listboxInfo = findInfo("ListboxInfo");
 		if (listboxInfo != nullptr && GadgetListBoxGetNumEntries(listboxInfo) == 0)
 		{

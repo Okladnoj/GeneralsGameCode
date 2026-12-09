@@ -2768,22 +2768,47 @@ HOST_POPUP_RECTS = {
     "ButtonCreateGame": (239, 379, 397, 411), "ButtonCancel": (403, 379, 561, 411),
 }
 
+def _skirmish_rects():
+    """The Zero Hour skirmish setup on the columns of the online setup screen, by window NAME suffix, TEXT key or current rect."""
+    rects = {
+        "StaticTextPlayers": (47, 85, 247, 109), "StaticTextColor": (247, 85, 305, 109),
+        "StaticTextFaction": (305, 85, 467, 109), "StaticTextTeam": (467, 85, 531, 109),
+        "StaticTextMapPreview": (545, 89, 745, 109), "MapWindow": (572, 113, 718, 259),
+        "TextEntryMapDisplay": (545, 263, 745, 287), "ButtonSelectMap": (545, 290, 745, 314),
+        "GUI:StartingMoney": (545, 320, 643, 336), "ComboBoxStartingCash": (545, 338, 643, 358),
+        "StaticTextBattleHonors1": (647, 320, 745, 336), "SliderGameSpeed": (647, 335, 707, 361),
+        "StaticTextGameSpeed": (709, 338, 745, 358),
+        "CheckboxLimitSuperweapons": (545, 364, 745, 382),
+        # the career stats frame and the battle honors frame keep no name of their own
+        (46, 358, 287, 508): (545, 388, 745, 511), (296, 358, 756, 508): (47, 277, 531, 511),
+        "ListboxInfo": (51, 281, 527, 507),
+        "ButtonStart": (47, 517, 219, 553), "ButtonBack": (581, 517, 753, 553),
+    }
+    for row, stat in enumerate(("BestStreak", "Streak", "Wins", "Losses")):
+        top = 392 + row * 29
+        rects["StaticText" + stat] = (553, top, 693, top + 28)
+        rects["StaticText" + stat + "Value"] = (693, top, 741, top + 28)
+    for i in range(8):
+        top = 111 + i * 20
+        rects["TextEntryPlayerName" if i == 0 else f"ComboBoxPlayer{i}"] = (47, top, 247, top + 20)
+        rects[f"ComboBoxColor{i}"] = (247, top, 305, top + 20)
+        rects[f"ComboBoxPlayerTemplate{i}"] = (305, top, 467, top + 20)
+        rects[f"ComboBoxTeam{i}"] = (467, top, 531, top + 20)
+    return rects
+
+
 # Zero Hour windows that take a final rect after every rule, per layout by window NAME suffix, TEXT key or current rect.
 ZEROHOUR_RECTS = {
-    # The band under the player rows shares one centre line and the column edges of the rows, the panels and the two
-    # buttons end on the outer column edges.
-    "window/menus/skirmishgameoptionsmenu.wnd": {
-        "StaticTextBattleHonors1": (37, 312, 185, 336), "SliderGameSpeed": (189, 310, 276, 337),
-        "GUI:StartingMoney": (366, 312, 462, 336), "ComboBoxStartingCash": (466, 314, 573, 334),
-        "CheckboxLimitSuperweapons": (588, 312, 757, 336),
-        (46, 350, 287, 508): (37, 350, 287, 508), (296, 350, 756, 508): (291, 350, 757, 508), "ListboxInfo": (294, 343, 756, 508),
-        "ButtonStart": (37, 514, 216, 550), "ButtonBack": (581, 514, 757, 550)},
+    # The skirmish setup takes the grid of the online setup in _setup_rects: the player rows on the left with the battle
+    # honors in the place of the chat, the map, the options and the career stats in the column of the Game panel.
+    "window/menus/skirmishgameoptionsmenu.wnd": _skirmish_rects(),
 }
 
 GENERALS_CONTROLS = {
     # The starting cash of a Generals game sits under the Select Map button, the list under it moves down by GENERALS_RECTS.
     "window/menus/skirmishgameoptionsmenu.wnd": ("Menus/SkirmishGameOptionsMenu.wnd", "SubParent", {
-        "ComboBoxStartingCash": (544, 328, 708, 348)}),
+        "GUI:StartingMoney": _skirmish_rects()["GUI:StartingMoney"],
+        "ComboBoxStartingCash": _skirmish_rects()["ComboBoxStartingCash"]}),
     "window/menus/langameoptionsmenu.wnd": ("Menus/LanGameOptionsMenu.wnd", "GadgetParent", {
         "ComboBoxStartingCash": (546, 316, 714, 336)}),
     "window/diplomacy.wnd": ("Diplomacy.wnd", "InGameParent", {
@@ -2809,9 +2834,11 @@ GENERALS_NAMES = {
 # Retail Generals windows the host game popup moves to make room for the title and the friends only box, per layout by window NAME suffix or
 # TEXT key. Children stay where they are.
 GENERALS_RECTS = {
-    # the buttons end on the outer edges of the panels above them, the select map button takes the width of the map preview
-    "window/menus/skirmishgameoptionsmenu.wnd": {"ListboxInfo": (303, 352, 745, 493), "ButtonStart": (56, 509, 230, 545),
-                                                 "ButtonBack": (574, 509, 745, 545), "ButtonSelectMap": (544, 280, 708, 304)},
+    # the skirmish setup takes the grid of the Zero Hour one, the battle honors title and the slower and faster labels have no place in it
+    "window/menus/skirmishgameoptionsmenu.wnd": {
+        **{key: rect for key, rect in _skirmish_rects().items() if not isinstance(key, tuple)},
+        (56, 381, 289, 494): _skirmish_rects()[(46, 358, 287, 508)],
+        "StaticTextBattleHonors": None, "GUI:Slower": None, "GUI:Faster": None},
     "window/menus/langameoptionsmenu.wnd": {"ListboxChatWindowLanGame": (78, 342, 714, 469)},
     "window/diplomacy.wnd": {
         "Parent": (4, 4, 576, 401), "ButtonHide": (476, 370, 568, 397), "SoloParent": (8, 34, 568, 366),
@@ -2826,7 +2853,8 @@ TEXT_KEY_RE = re.compile(r'^[ \t]*TEXT[ \t]*=[ \t]*"(?P<key>[^"]*)"', re.M)
 
 
 def generals_moved_windows(text, retail_name, table=None):
-    """The layout with the windows of GENERALS_RECTS, or of table, moved. An unnamed window with no text of its own is keyed by its rect."""
+    """The layout with the windows of GENERALS_RECTS, or of table, moved, and those with the rect None hidden. An unnamed window with no
+    text of its own is keyed by its rect."""
     rects = (GENERALS_RECTS if table is None else table)[retail_name.lower()]
     names = GENERALS_NAMES.get(retail_name.lower(), {})
     for win in sorted(parse_windows(text).walk(), key=lambda w: w.block[0], reverse=True):
@@ -2837,7 +2865,11 @@ def generals_moved_windows(text, retail_name, table=None):
             key = match.group("key") if match and not win.children else key
         if key not in rects and win.rect in rects:
             key = win.rect
-        if key in rects:
+        if key in rects and rects[key] is None:
+            status = STATUS_LINE_RE.search(text, win.block[0], win.block[1])
+            if status and "HIDDEN" not in status["flags"]:
+                text = text[:status.start("flags")] + "HIDDEN+" + text[status.start("flags"):]
+        elif key in rects:
             text = text[:win.block[0]] + with_rect(text[win.block[0]:], rects[key])
         if key in names and win.name.endswith(":"):
             text = text[:win.block[0]] + text[win.block[0]:].replace(f'NAME = "{win.name}";', f'NAME = "{win.name}{names[key]}";', 1)
@@ -2862,6 +2894,11 @@ def generals_missing_controls(text, retail_name):
     zero_hour_file, parent_name, controls = GENERALS_CONTROLS[retail_name.lower()]
     zero_hour = (ZERO_HOUR_DATA / "Window" / zero_hour_file).read_bytes().decode("latin-1")
     zero_windows = {w.name.split(":")[-1]: w for w in parse_windows(zero_hour).walk()}
+    # an unnamed Zero Hour window is found by its TEXT key
+    for w in parse_windows(zero_hour).walk():
+        match = TEXT_KEY_RE.search(zero_hour, w.block[0], w.block[1])
+        if w.name.endswith(":") and match and not w.children:
+            zero_windows.setdefault(match.group("key"), w)
     root = parse_windows(text)
     parent = next((w for w in root.walk() if w.name.split(":")[-1] == parent_name), None)
     if parent is None or not parent.children:

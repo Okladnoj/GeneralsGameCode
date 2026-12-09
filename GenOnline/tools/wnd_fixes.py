@@ -230,13 +230,6 @@ FIXES = {
         "RCLocalPlayerMenu.wnd:ParentRightClick": (320, 148, 416, 208),
         "RCLocalPlayerMenu.wnd:ButtonReports": (324, 180, 412, 200),
     },
-    # the game speed slider rect reached 10 units below its row, centred on the row, its label and value box follow it
-    "Window/Menus/SkirmishGameOptionsMenu.wnd": {
-        "SkirmishGameOptionsMenu.wnd:SliderGameSpeed": (175, 335, 265, 362),
-        # the select map button lines up with the map preview and its heading
-        "SkirmishGameOptionsMenu.wnd:ButtonSelectMap": (582, 280, 746, 302),
-        "SkirmishGameOptionsMenu.wnd:MapWindow": (582, 112, 746, 248),
-    },
     "Window/Menus/GameSpyGameOptionsMenu.wnd": _setup_rects(),
     "Window/Menus/WOLWelcomeMenu.wnd": _welcome_rects(True),
     "Window/Menus/WOLQuickMatchMenu.wnd": QUICKMATCH_RECTS,
