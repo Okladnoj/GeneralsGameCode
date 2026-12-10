@@ -47,10 +47,11 @@ namespace
 // line the menu frames sit on, the right edge of RULER_BOXES in GenOnline/tools/genonline_wnd_layouts.py.
 #if RTS_GENERALS
 constexpr Int SECTION_RIGHT = 759;
-#else
-constexpr Int SECTION_RIGHT = 770;
-#endif
 constexpr Int SECTION_BOTTOM = 36;
+#else
+constexpr Int SECTION_RIGHT = 773;
+constexpr Int SECTION_BOTTOM = 32;
+#endif
 constexpr Int SECTION_MAX_WIDTH = 190;
 constexpr Int SECTION_HEIGHT = GENONLINE_TOP_BAR_BUTTON_SIZE;
 // The padding at both ends of the user button. The gap between portrait, name and chevron is 3.5 units of display height, about 6 pixels at 1080p.
@@ -562,7 +563,7 @@ void drawStatusPopup(GameWindow *window, WinInstanceData *)
 	window->winSetPosition(left, top);
 	window->winSetSize(width, height);
 
-	TheWindowManager->winFillRect(GameMakeColor(5, 7, 15, 242), 1.0f, left, top, left + width, top + height);
+	TheWindowManager->winFillRect(GOUIColor(GOUICOLOR_POPUP_FILL, GameMakeColor(0, 0, 0, 240)), 1.0f, left, top, left + width, top + height);
 	GadgetListBoxDrawKitFrame(line, left, top, width, height);
 
 	s_popupHits.clear();
@@ -728,7 +729,7 @@ void drawPanel(GameWindow *window, WinInstanceData *)
 	window->winSetPosition(left, top);
 	window->winSetSize(width, height);
 
-	TheWindowManager->winFillRect(GameMakeColor(5, 7, 15, 242), 1.0f, left, top, left + width, top + height);
+	TheWindowManager->winFillRect(GOUIColor(GOUICOLOR_POPUP_FILL, GameMakeColor(0, 0, 0, 240)), 1.0f, left, top, left + width, top + height);
 	GadgetListBoxDrawKitFrame(line, left, top, width, height);
 
 	s_hits.clear();
@@ -1472,14 +1473,17 @@ void drawUserSection(GameWindow *window, WinInstanceData *instData)
 	window->winSetSize(width, height);
 	window->winSetPosition(s_pillRight - width, s_sectionBottom - height);
 	s_sectionLeft = s_pillRight - width;
-	s_communicatorLeft = s_sectionLeft - scaleX(COMMUNICATOR_GAP) - height;
+	// The settings button sits next to the player menu and the communicator left of it.
+	const Int slot = scaleX(COMMUNICATOR_GAP) + height;
+	s_communicatorLeft = s_sectionLeft - slot;
+	if (s_settings != nullptr)
+	{
+		s_settings->winSetPosition(s_communicatorLeft, s_sectionBottom - height);
+		s_communicatorLeft -= slot;
+	}
 	if (s_communicator != nullptr)
 	{
 		s_communicator->winSetPosition(s_communicatorLeft, s_sectionBottom - height);
-	}
-	if (s_settings != nullptr)
-	{
-		s_settings->winSetPosition(s_communicatorLeft - scaleX(COMMUNICATOR_GAP) - height, s_sectionBottom - height);
 	}
 
 	Int x, y;
@@ -1508,7 +1512,7 @@ void drawUserSection(GameWindow *window, WinInstanceData *instData)
 	s_name->draw(nameX, y + (height - nameHeight) / 2, GenOnlineKitTextColor(lit), shadow);
 }
 
-// A speech bubble with the count of unread conversations and friend requests in a red badge on its top right corner.
+// A speech bubble with the count of unread conversations and friend requests in a red badge inside its top right corner.
 void drawCommunicatorButton(GameWindow *window, WinInstanceData *)
 {
 	if (s_marker == nullptr || s_displayName.empty() || s_sectionLeft == 0)
@@ -1532,8 +1536,8 @@ void drawCommunicatorButton(GameWindow *window, WinInstanceData *)
 	s_marker->getSize(&textWidth, &textHeight);
 	const Int badgeHeight = textHeight + scaleY(1);
 	const Int badgeWidth = (std::max)(badgeHeight, textWidth + 2 * scaleX(MARKER_PADDING));
-	const Int badgeX = x + size - badgeWidth / 2 - scaleX(1);
-	const Int badgeY = y - badgeHeight / 3;
+	const Int badgeX = x + size - badgeWidth - scaleX(3);
+	const Int badgeY = y + scaleY(3);
 	const Color red = GameMakeColor(255, 74, 74, 255);
 	TheWindowManager->winFillRect(red, 1.0f, badgeX + 1, badgeY, badgeX + badgeWidth - 1, badgeY + badgeHeight);
 	TheWindowManager->winFillRect(red, 1.0f, badgeX, badgeY + 1, badgeX + badgeWidth, badgeY + badgeHeight - 1);
@@ -1552,7 +1556,8 @@ void drawSettingsButton(GameWindow *window, WinInstanceData *)
 	const Bool lit = s_settingsHovered || GameSpyIsOverlayOpen(GSOVERLAY_OPTIONS);
 	GenOnlineDrawKitButton(x, y, size, height, lit);
 
-	const Int iconSize = (std::min)(size, height) * 3 / 4;
+	// The gear fills its glyph grid where the chat bubble does not, so it draws smaller to match the bubble.
+	const Int iconSize = (std::min)(size, height) * 9 / 16;
 	GenOnlineDrawDockIcon("GODockSettings", lit, x + (size - iconSize) / 2, y + (height - iconSize) / 2, iconSize);
 }
 
@@ -1700,7 +1705,16 @@ void GenOnlineDrawPresenceBadge(const char *status, Int imageRight, Int imageBot
 UnicodeString GenOnlineRolePrefix(int64_t userID)
 {
 	const std::string role = GenOnlineRealtimeBridge::BadgeTag(GenOnlineRealtimeBridge::BadgesOf(userID));
-	return role.empty() ? UnicodeString::TheEmptyString : UnicodeString(from_utf8(GenOnlineRealtime::NameWithTag(role, std::string())).c_str());
+	if (role.empty())
+	{
+		return UnicodeString::TheEmptyString;
+	}
+	// The role draws as the outlined badge of the chat lines, which the name after it follows.
+	GenOnlineChatLineParts parts;
+	parts.role = UnicodeString(from_utf8(GenOnlineRealtime::RoleTagText(role)).c_str());
+	parts.roleColor = GOUIColor(GOUICOLOR_NOTICE, GameMakeColor(255, 194, 15, 255));
+	GenOnlineRoleColor(userID, &parts.roleColor);
+	return GenOnlineChatName(parts);
 }
 
 Bool GenOnlineRoleColor(int64_t userID, Color *color)
@@ -1734,6 +1748,11 @@ void GenOnlineDrawDockIcon(const char *name, Bool lit, Int left, Int top, Int si
 	{
 		TheWindowManager->winDrawImage(image, left, top, left + size, top + size);
 	}
+}
+
+bool GenOnlineDockIsCommunicatorButton(const GameWindow *window)
+{
+	return window != nullptr && window == s_communicator;
 }
 
 bool GenOnlineDockGetCommunicatorAnchor(Int *right, Int *top)
@@ -1790,7 +1809,7 @@ void GenOnlineUserSectionShow(GameWindow *parent)
 	}
 
 	s_name = newString("GOLabelRegular");
-	s_marker = newString("GOLabelSmall");
+	s_marker = newString("GOLabelTiny");
 	s_textRegular = newString("GOLabelRegular");
 	s_textSmall = newString("GOLabelSmall");
 	s_textTiny = newString("GOLabelTiny");
@@ -1819,6 +1838,11 @@ void GenOnlineUserSectionShow(GameWindow *parent)
 		s_settings->winSetInputFunc(inputSettingsButton);
 		s_settings->winSetDrawFunc(drawSettingsButton);
 		s_settings->winSetTooltipFunc(settingsTooltip);
+	}
+	// The badge of the communicator reaches past its right edge, so the communicator draws above its neighbours.
+	if (s_communicator != nullptr)
+	{
+		s_communicator->winBringToTop();
 	}
 
 	// The callbacks only touch the conversation state, so they stay valid when the screen and its windows go.

@@ -365,7 +365,7 @@ static void DrawNoticePanel(GameWindow *window, WinInstanceData *)
 	window->winGetScreenPosition(&x, &y);
 	window->winGetSize(&width, &height);
 	const Color hilite = GOUIColor(GOUICOLOR_LINE_HILITE, GameMakeColor(37, 52, 255, 255));
-	TheWindowManager->winFillRect(GameMakeColor(5, 7, 15, noticeAlpha(240)), 1.0f, x, y, x + width, y + height);
+	TheWindowManager->winFillRect(withAlpha(GOUIColor(GOUICOLOR_POPUP_FILL, GameMakeColor(0, 0, 0, 240)), noticeAlpha(240)), 1.0f, x, y, x + width, y + height);
 	GadgetListBoxDrawKitFrame(withAlpha(GOUIColor(GOUICOLOR_LINE, GameMakeColor(47, 55, 168, 255)), noticeAlpha(255)), x, y, width, height);
 	const Int bar = GameWindowManager::winScaleRounded(3, TheDisplay->getWidth(), 800);
 	TheWindowManager->winFillRect(withAlpha(hilite, noticeAlpha(255)), 1.0f, x + 1, y + 1, x + 1 + bar, y + height - 1);

@@ -14,3 +14,6 @@ bool GenOnlineDockGetCommunicatorAnchor(int *right, int *top);
 
 // Closes the dock menus.
 void GenOnlineDockCloseWindows();
+
+// TRUE for the communicator button of the dock.
+bool GenOnlineDockIsCommunicatorButton(const GameWindow *window);

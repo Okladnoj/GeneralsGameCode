@@ -50,17 +50,17 @@ namespace
 {
 
 // 800x600 layout units.
-constexpr Int CARD_WIDTH = 184;
+constexpr Int CARD_WIDTH = 164;
 // A card with connection lines is wider so a link label, its value and its bars fit on one line.
 constexpr Int CONNECTION_CARD_WIDTH = 252;
 constexpr Int GAME_CARD_WIDTH = 220;
 constexpr Int SECTION_GAP = 6;
-constexpr Int CARD_GAP = 6;
+constexpr Int CARD_GAP = 8;
 // Keeps the card clear of the cursor arrow.
 constexpr Int CURSOR_CLEARANCE = 12;
-constexpr Int PAD = 7;
+constexpr Int PAD = 6;
 constexpr Int PERSONA = 36;
-constexpr Int LINE = 12;
+constexpr Int LINE = 10;
 constexpr Int SHOW_DELAY_MS = 350;
 
 const Color WHITE = GameMakeColor(255, 255, 255, 255);
@@ -220,14 +220,20 @@ UnicodeString winRate(const PSPlayerStats &stats)
 	return text;
 }
 
+// The wins, the losses and the share of games won on one line.
+UnicodeString record(const PSPlayerStats &stats)
+{
+	UnicodeString text;
+	text.format(L"%d W  %d L  %s", sumOf(stats.wins), sumOf(stats.losses), winRate(stats).str());
+	return text;
+}
+
 // The labels the retail string table already has come from it, so they show in every language of the game.
 std::vector<GenOnlineProfileLine> statLines(const PSPlayerStats &stats)
 {
 	return {
 		{ TheGameText->FETCH_OR_SUBSTITUTE("GUI:Games", L"Games"), number(gamesOf(stats)) },
-		{ TheGameText->FETCH_OR_SUBSTITUTE("GUI:Wins", L"Wins"), number(sumOf(stats.wins)) },
-		{ TheGameText->FETCH_OR_SUBSTITUTE("GUI:Loses", L"Losses"), number(sumOf(stats.losses)) },
-		{ TheGameText->FETCH_OR_SUBSTITUTE("GUI:WinPercentLabel", L"Win Percent"), winRate(stats) },
+		{ TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOProfileRecord", L"Record"), record(stats) },
 		{ TheGameText->FETCH_OR_SUBSTITUTE("GUI:WinStreak", L"Win Streak"), streak(stats.winsInARow, stats.maxWinsInARow) },
 		{ TheGameText->FETCH_OR_SUBSTITUTE("GUI:LossStreak", L"Loss Streak"), streak(stats.lossesInARow, stats.maxLossesInARow) },
 		{ TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOProfileDisconnectStreak", L"Disconnect Streak"), streak(stats.disconsInARow, stats.maxDisconsInARow) },
@@ -331,12 +337,17 @@ Int drawCardAt(Int left, Int top, Bool paint, Int fixedWidth = 0, Bool framed = 
 	const Bool hasStats = cachedStats(s_info.user, stats);
 
 	Int y = top + pad + persona + scaleY(6);
+	// A player without ranked games has no ranked numbers to show, so the card leaves the block out.
+	const Bool ranked = hasStats && stats.elo_num_matches > 0;
 	const Int rankedTop = y;
-	y += scaleY(LINE);
-	const Int statsTop = y;
-	y += scaleY(24);
+	const Int statsTop = rankedTop + scaleY(LINE);
+	if (ranked)
+	{
+		// GenOnlineDrawProfileStats draws 26 units under its top.
+		y = statsTop + scaleY(26);
+	}
 	std::vector<GenOnlineProfileLine> lines = hasStats ? statLines(stats) : std::vector<GenOnlineProfileLine>{ { TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOLoading", L"Loading..."), UnicodeString::TheEmptyString } };
-	const Int allGamesTop = y + scaleY(4);
+	const Int allGamesTop = y + scaleY(5);
 	const Int linesTop = allGamesTop + scaleY(LINE);
 	y = linesTop + (Int)lines.size() * scaleY(LINE);
 	const Int extraTop = y + scaleY(4);
@@ -358,7 +369,7 @@ Int drawCardAt(Int left, Int top, Bool paint, Int fixedWidth = 0, Bool framed = 
 	const Color line = GOUIColor(GOUICOLOR_LINE, GameMakeColor(47, 55, 168, 255));
 	if (framed)
 	{
-		TheWindowManager->winFillRect(GameMakeColor(5, 7, 15, 245), 1.0f, left, top, right, top + height);
+		TheWindowManager->winFillRect(GOUIColor(GOUICOLOR_POPUP_FILL, GameMakeColor(0, 0, 0, 240)), 1.0f, left, top, right, top + height);
 		GadgetListBoxDrawKitFrame(line, left, top, width, height);
 	}
 
@@ -403,9 +414,12 @@ Int drawCardAt(Int left, Int top, Bool paint, Int fixedWidth = 0, Bool framed = 
 		drawText(s_textSmall, rankName, textLeft, lineTop, lineTop + row, right - pad, muted());
 	}
 
-	drawText(s_textTiny, rankedHeader(), left + pad, rankedTop, rankedTop + scaleY(LINE), right - pad, muted());
-	GenOnlineDrawProfileStats(hasStats ? &stats : nullptr, s_textName, s_textTiny, left, statsTop, right);
-	TheWindowManager->winDrawLine(line, 1.0f, left, allGamesTop - scaleY(2), right, allGamesTop - scaleY(2));
+	if (ranked)
+	{
+		drawText(s_textTiny, rankedHeader(), left + pad, rankedTop, rankedTop + scaleY(LINE), right - pad, muted());
+		GenOnlineDrawProfileStats(&stats, s_textName, s_textTiny, left, statsTop, right);
+	}
+	TheWindowManager->winDrawLine(line, 1.0f, left, allGamesTop - scaleY(3), right, allGamesTop - scaleY(3));
 	drawText(s_textTiny, allGamesHeader(), left + pad, allGamesTop, linesTop, right - pad, muted());
 	Int linesY = linesTop;
 	drawLines(lines, left + pad, right - pad, linesY);
@@ -439,7 +453,7 @@ Int drawGameCardAt(Int left, Int top, Bool paint)
 	{
 		return height;
 	}
-	TheWindowManager->winFillRect(GameMakeColor(5, 7, 15, 245), 1.0f, left, top, right, top + height);
+	TheWindowManager->winFillRect(GOUIColor(GOUICOLOR_POPUP_FILL, GameMakeColor(0, 0, 0, 240)), 1.0f, left, top, right, top + height);
 	const Color line = GOUIColor(GOUICOLOR_LINE, GameMakeColor(47, 55, 168, 255));
 	GadgetListBoxDrawKitFrame(line, left, top, width, height);
 	const Int textRight = right - pad - (mapSize > 0 ? mapSize + pad : 0);

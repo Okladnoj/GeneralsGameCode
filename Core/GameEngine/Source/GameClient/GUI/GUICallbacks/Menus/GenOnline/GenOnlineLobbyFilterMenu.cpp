@@ -21,9 +21,9 @@
 namespace
 {
 // Layout sizes in 800x600 units.
-constexpr Int ROW = 18;
+constexpr Int ROW = 20;
 constexpr Int PADDING = 8;
-constexpr Int BOX = 9;
+constexpr Int BOX = 8;
 constexpr Int LATENCIES[] = { 0, 150, 250 };
 
 enum RowKind
@@ -238,7 +238,7 @@ void drawPopup(GameWindow *window, WinInstanceData *)
 	window->winSetPosition(left - parentX, top - parentY);
 	window->winSetSize(width, height);
 
-	TheWindowManager->winFillRect(GameMakeColor(5, 7, 15, 242), 1.0f, left, top, left + width, top + height);
+	TheWindowManager->winFillRect(GOUIColor(GOUICOLOR_POPUP_FILL, GameMakeColor(0, 0, 0, 240)), 1.0f, left, top, left + width, top + height);
 	GadgetListBoxDrawKitFrame(line, left, top, width, height);
 
 	Int y = top + scaled(3);

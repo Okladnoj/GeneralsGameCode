@@ -5,10 +5,7 @@
 
 #include "Common/GOUIColors.h"
 #include "GameClient/Display.h"
-#include "GameClient/DisplayString.h"
-#include "GameClient/DisplayStringManager.h"
 #include "GameClient/GameWindowManager.h"
-#include "GameClient/HeaderTemplate.h"
 #include "GameClient/Mouse.h"
 #include "GameNetwork/GameSpy/LobbyUtils.h"
 #include "GameNetwork/GenOnline/GenOnlineInclude.h"
@@ -16,25 +13,22 @@
 
 namespace
 {
-// Layout sizes in 800x600 units.
-constexpr Int HEADER = 14;			///< the title strip over each section, which is also its drag handle
-constexpr Int TEXT_HEIGHT = 12;
+// Layout sizes in 800x600 units, every size and gap a multiple of 4 like the layout grid.
+constexpr Int HANDLE = 16;			///< the drag handle square over the top left corner of each section, shown while the mouse is over that corner
 constexpr Int FIELD = 20;			///< the search field
 constexpr Int FILTERS = 76;			///< the Filters button right of the search field
-constexpr Int ENTRY = 25;			///< the chat field and its send button
-constexpr Int GAP = 6;				///< between sections, where the splitters sit, and between the parts of a section
+constexpr Int ENTRY = FIELD;		///< the chat field and its send button, as tall as every other field
+constexpr Int GAP = 8;				///< between sections, where the splitters sit, and between the parts of a section
 constexpr Int MIN_SECTION = 100;
-constexpr Int OUTER_MARGIN = 14;	///< a drop this close to the border of the dock area spans that whole side
-constexpr Int DRAG_START = 4;		///< screen pixels the mouse moves before a press on a header starts a drag
+constexpr Int OUTER_MARGIN = 16;	///< a drop this close to the border of the dock area spans that whole side
+constexpr Int DRAG_START = 4;		///< screen pixels the mouse moves before a press on a drag handle starts a drag
 constexpr UnsignedInt DOUBLE_CLICK_MS = 400;
 
 GenOnlineLobbyDockWindows s_windows;
-GenOnlineLobbyDockTitleFunc s_title = nullptr;
 GameWindow *s_container = nullptr;
 GameWindow *s_headers[LOBBY_DOCK_SECTION_COUNT] = {};
 GameWindow *s_splitters[LOBBY_DOCK_SECTION_COUNT - 1] = {};
 GameWindow *s_preview = nullptr;
-DisplayString *s_text = nullptr;
 
 GenOnlineLobbyDockNode s_root;
 GenOnlineLobbyDockRect s_area;
@@ -57,6 +51,18 @@ UnsignedInt s_lastClickTime = 0;
 Int scaled(Int units)
 {
 	return GameWindowManager::winScaleLayoutSize(units);
+}
+
+// A splitter position on the 4 unit layout grid, counted from the start of the area it divides.
+Int snapToGrid(Int position, Int start)
+{
+	const Int screen = GameWindowManager::winLayoutScreenHeight();
+	if (screen <= 0)
+	{
+		return position;
+	}
+	const Int units = ((position - start) * 600 + screen * 2) / (screen * 4) * 4;
+	return start + scaled(units);
 }
 
 GenOnlineLobbyDockRect screenRect(GameWindow *window)
@@ -94,11 +100,10 @@ Color withAlpha(Color color, UnsignedByte alpha)
 
 void placeSection(Int section, const GenOnlineLobbyDockRect &rect)
 {
-	const Int header = scaled(HEADER);
 	const Int gap = scaled(GAP);
 	const Int width = rect.width();
-	Int y = rect.top + header;
-	setScreenRect(s_headers[section], rect.left, rect.top, width, header);
+	Int y = rect.top;
+	setScreenRect(s_headers[section], rect.left, rect.top, scaled(HANDLE), scaled(HANDLE));
 	switch (section)
 	{
 	case LOBBY_DOCK_GAMES:
@@ -117,6 +122,12 @@ void placeSection(Int section, const GenOnlineLobbyDockRect &rect)
 		setScreenRect(s_windows.gameListBox, rect.left, y + s_gameListHeaderHeight, width, rect.bottom - y - s_gameListHeaderHeight);
 		break;
 	case LOBBY_DOCK_PLAYERS:
+		// The room picker sets the players under it, so it heads their section on the row of the search field.
+		if (s_windows.rooms != nullptr)
+		{
+			setScreenRect(s_windows.rooms, rect.left, y, width, scaled(FIELD));
+			y += scaled(FIELD) + gap;
+		}
 		setScreenRect(s_windows.players, rect.left, y, width, rect.bottom - y);
 		break;
 	case LOBBY_DOCK_CHAT:
@@ -146,6 +157,9 @@ void relayout()
 		{
 			const GenOnlineLobbyDockRect &rect = s_placement.splitters[i].rect;
 			setScreenRect(s_splitters[i], rect.left, rect.top, rect.width(), rect.height());
+			// The window manager shows the resize cursor its name asks for.
+			s_splitters[i]->winGetInstanceData()->m_decoratedNameString = s_placement.splitters[i].stacked
+				? "GenOnlineLobbyDock:CursorResizeVertical" : "GenOnlineLobbyDock:CursorResizeHorizontal";
 		}
 	}
 	GenOnlineAlignGameListHeaders();
@@ -277,19 +291,33 @@ WindowMsgHandledType headerInput(GameWindow *window, UnsignedInt msg, WindowMsgD
 void headerDraw(GameWindow *window, WinInstanceData *)
 {
 	const Int section = sectionOf(window, s_headers, LOBBY_DOCK_SECTION_COUNT);
-	if (s_text == nullptr || s_title == nullptr || section < 0)
+	if (section < 0)
 	{
 		return;
 	}
-	const GenOnlineLobbyDockRect rect = screenRect(window);
 	const MouseIO *mouse = TheMouse->getMouseStatus();
-	const Bool active = s_dragSection == section || rect.contains(mouse->pos.x, mouse->pos.y);
-	const Color color = active ? GOUIColor(GOUICOLOR_HILITE, GameMakeColor(255, 194, 15, 255))
-		: GOUIColor(GOUICOLOR_MUTED, GameMakeColor(154, 163, 199, 255));
-	Int textWidth, textHeight;
-	s_text->setText(s_title(section));
-	s_text->getSize(&textWidth, &textHeight);
-	s_text->draw(rect.left + scaled(8), rect.top + (scaled(TEXT_HEIGHT) - textHeight) / 2, color, GameMakeColor(0, 0, 0, 255));
+	const GenOnlineLobbyDockRect rect = screenRect(window);
+	const Bool hot = s_dragSection == section || rect.contains(mouse->pos.x, mouse->pos.y);
+	if (!hot)
+	{
+		return;
+	}
+	const Color fill = GameMakeColor(43, 52, 184, 191);
+	const Color edge = GOUIColor(GOUICOLOR_TOOLTIP_BORDER, GameMakeColor(125, 134, 255, 255));
+	const Color grip = GOUIColor(GOUICOLOR_HILITE, GameMakeColor(186, 255, 12, 255));
+	TheDisplay->drawFillRect(rect.left, rect.top, rect.width(), rect.height(), fill);
+	TheDisplay->drawOpenRect(rect.left, rect.top, rect.width(), rect.height(), (Real)(std::max)(1, scaled(1)), edge);
+	const Int dot = (std::max)(1, scaled(2));
+	const Int step = dot * 2;
+	const Int left = rect.left + (rect.width() - step - dot) / 2;
+	const Int top = rect.top + (rect.height() - 2 * step - dot) / 2;
+	for (Int column = 0; column < 2; ++column)
+	{
+		for (Int row = 0; row < 3; ++row)
+		{
+			TheDisplay->drawFillRect(left + column * step, top + row * step, dot, dot, grip);
+		}
+	}
 }
 
 WindowMsgHandledType splitterInput(GameWindow *window, UnsignedInt msg, WindowMsgData, WindowMsgData)
@@ -316,7 +344,8 @@ WindowMsgHandledType splitterInput(GameWindow *window, UnsignedInt msg, WindowMs
 	{
 		// Only the splitter follows the mouse, because resizing the lists on every move makes the drag stutter.
 		GenOnlineLobbyDockDragSplitter(s_dragSplitterRoot, s_dragSplitter, s_dragSplitterArea,
-			s_placement.splitters[s_dragSplitter].stacked ? mouse->pos.y : mouse->pos.x, scaled(MIN_SECTION), scaled(GAP));
+			s_placement.splitters[s_dragSplitter].stacked ? snapToGrid(mouse->pos.y, s_dragSplitterArea.top) : snapToGrid(mouse->pos.x, s_dragSplitterArea.left),
+			scaled(MIN_SECTION), scaled(GAP));
 		GenOnlineLobbyDockPlacement placement;
 		GenOnlineLobbyDockPlace(s_dragSplitterRoot, s_area, scaled(GAP), placement);
 		const GenOnlineLobbyDockRect &rect = placement.splitters[s_dragSplitter].rect;
@@ -348,20 +377,21 @@ void splitterDraw(GameWindow *window, WinInstanceData *)
 	{
 		return;
 	}
-	// A short dim grip marks the splitter at rest and a full line along the gap shows while it is hovered or dragged.
-	const Bool active = s_dragSplitter == splitter || rect.contains(mouse->pos.x, mouse->pos.y);
-	const Color color = active ? GOUIColor(GOUICOLOR_LINE_HILITE, GameMakeColor(74, 108, 230, 255))
-		: GOUIColor(GOUICOLOR_LINE, GameMakeColor(60, 70, 110, 255));
-	const Int thickness = active ? (std::max)(2, scaled(2)) : (std::max)(1, scaled(1));
+	const Bool dragging = s_dragSplitter == splitter;
+	if (!dragging && !rect.contains(mouse->pos.x, mouse->pos.y))
+	{
+		return;
+	}
+	const Color color = dragging ? GOUIColor(GOUICOLOR_TOOLTIP_BORDER, GameMakeColor(125, 134, 255, 255))
+		: GOUIColor(GOUICOLOR_LINE_HILITE, GameMakeColor(84, 95, 255, 255));
+	const Int thickness = (std::max)(2, scaled(2));
 	if (rect.width() > rect.height())
 	{
-		const Int length = active ? rect.width() : (std::min)(rect.width(), scaled(32));
-		TheDisplay->drawFillRect(rect.left + (rect.width() - length) / 2, rect.top + (rect.height() - thickness) / 2, length, thickness, color);
+		TheDisplay->drawFillRect(rect.left, rect.top + (rect.height() - thickness) / 2, rect.width(), thickness, color);
 	}
 	else
 	{
-		const Int length = active ? rect.height() : (std::min)(rect.height(), scaled(32));
-		TheDisplay->drawFillRect(rect.left + (rect.width() - thickness) / 2, rect.top + (rect.height() - length) / 2, thickness, length, color);
+		TheDisplay->drawFillRect(rect.left + (rect.width() - thickness) / 2, rect.top, thickness, rect.height(), color);
 	}
 }
 
@@ -388,7 +418,7 @@ GameWindow *createChild(UnsignedInt status, GameWinInputFunc input, GameWinDrawF
 }
 }
 
-void GenOnlineLobbyDockCreate(const GenOnlineLobbyDockWindows &windows, GenOnlineLobbyDockTitleFunc title)
+void GenOnlineLobbyDockCreate(const GenOnlineLobbyDockWindows &windows)
 {
 	GenOnlineLobbyDockDestroy();
 	GameWindow *const required[] = { windows.search, windows.gameList, windows.gameListBox, windows.players,
@@ -401,10 +431,9 @@ void GenOnlineLobbyDockCreate(const GenOnlineLobbyDockWindows &windows, GenOnlin
 		}
 	}
 	s_windows = windows;
-	s_title = title;
 	s_container = windows.players->winGetParent();
 
-	// The dock area is the space the layout gives the sections, with a header strip above the top row.
+	// The dock area is the space the layout gives the sections.
 	s_area = screenRect(windows.search);
 	for (GameWindow *window : required)
 	{
@@ -414,7 +443,6 @@ void GenOnlineLobbyDockCreate(const GenOnlineLobbyDockWindows &windows, GenOnlin
 		s_area.right = (std::max)(s_area.right, rect.right);
 		s_area.bottom = (std::max)(s_area.bottom, rect.bottom);
 	}
-	s_area.top -= scaled(HEADER);
 	s_gameListHeaderHeight = screenRect(windows.gameListBox).top - screenRect(windows.gameList).top;
 	s_sendWidth = screenRect(windows.chatSend).width();
 
@@ -429,18 +457,14 @@ void GenOnlineLobbyDockCreate(const GenOnlineLobbyDockWindows &windows, GenOnlin
 		}
 	}
 
-	s_text = TheDisplayStringManager->newDisplayString();
-	GameFont *font = TheHeaderTemplateManager->getFontFromTemplate("GOLabelSmall");
-	if (font != nullptr)
-	{
-		s_text->setFont(font);
-	}
-	s_text->setWordWrap(0);
-
-	// Each section header and splitter takes input only over its own strip, so the lists keep every click.
+	// Each drag handle and splitter takes input only over its own square or gap, so the lists keep every other click.
 	for (Int section = 0; section < LOBBY_DOCK_SECTION_COUNT; ++section)
 	{
 		s_headers[section] = createChild(WIN_STATUS_ENABLED | WIN_STATUS_NO_FOCUS, headerInput, headerDraw);
+		if (s_headers[section] != nullptr)
+		{
+			s_headers[section]->winGetInstanceData()->m_decoratedNameString = "GenOnlineLobbyDock:CursorMove";
+		}
 	}
 	for (Int i = 0; i < LOBBY_DOCK_SECTION_COUNT - 1; ++i)
 	{
@@ -452,6 +476,40 @@ void GenOnlineLobbyDockCreate(const GenOnlineLobbyDockWindows &windows, GenOnlin
 		s_preview->winHide(TRUE);
 	}
 	relayout();
+}
+
+void GenOnlineLobbyDockRaiseHandles()
+{
+	if (s_container == nullptr || s_headers[0] == nullptr)
+	{
+		return;
+	}
+	GameWindow *front = s_container->winGetChild();
+	if (front == s_preview)
+	{
+		return;
+	}
+	for (GameWindow *window : s_headers)
+	{
+		if (window == front)
+		{
+			return;
+		}
+	}
+	for (GameWindow *window : s_splitters)
+	{
+		if (window != nullptr)
+		{
+			window->winBringToTop();
+		}
+	}
+	for (GameWindow *window : s_headers)
+	{
+		if (window != nullptr)
+		{
+			window->winBringToTop();
+		}
+	}
 }
 
 void GenOnlineLobbyDockDestroy()
@@ -486,13 +544,7 @@ void GenOnlineLobbyDockDestroy()
 		TheWindowManager->winDestroy(s_preview);
 		s_preview = nullptr;
 	}
-	if (s_text != nullptr)
-	{
-		TheDisplayStringManager->freeDisplayString(s_text);
-		s_text = nullptr;
-	}
 	s_windows = GenOnlineLobbyDockWindows();
-	s_title = nullptr;
 	s_container = nullptr;
 	s_dragSection = -1;
 	s_dragging = FALSE;

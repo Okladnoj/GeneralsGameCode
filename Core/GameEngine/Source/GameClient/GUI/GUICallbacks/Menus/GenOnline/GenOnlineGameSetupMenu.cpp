@@ -86,6 +86,7 @@
 #endif
 #include <format>
 #include <cmath>
+#include <algorithm>
 #include "GameNetwork/GenOnline/GenOnlineInit.h"
 #include "GameNetwork/GenOnline/GenOnlineOpenWindows.h"
 #include "GameNetwork/GenOnline/GenOnlineAnticheatKind.h"
@@ -288,19 +289,22 @@ static IconCellLayout iconCellLayout(const IconCellState &cell, Int x, Int y, In
 	IconCellLayout layout;
 	const Int pad = (std::max)(1, GameWindowManager::winScaleLayoutSize(1));
 	const Int gap = (std::max)(1, GameWindowManager::winScaleLayoutSize(3));
-	layout.box = height - 2 * pad;
-	layout.boxTop = y + pad;
+	// The layout scale makes some rows a unit taller, so the icons size from the 20 unit row and every row packs alike.
+	const Int size = (std::min)(height, GameWindowManager::winScaleLayoutSize(20));
+	const Int top = y + (height - size) / 2;
+	layout.box = size - 2 * pad;
+	layout.boxTop = top + pad;
 	// The shield is lobby wide, so a lobby without one packs the bars against the box on every row.
-	layout.shieldSize = cell.shield ? (Int)(height * 0.7f) : 0;
-	layout.barsSize = (Int)(height * 0.6f);
+	layout.shieldSize = cell.shield ? (Int)(size * 0.7f) : 0;
+	layout.barsSize = (Int)(size * 0.6f);
 	layout.shieldLeft = x + layout.box + gap;
 	layout.barsLeft = cell.shield ? layout.shieldLeft + layout.shieldSize + gap : layout.shieldLeft;
-	layout.barsTop = y + (height - layout.barsSize) / 2;
+	layout.barsTop = top + (size - layout.barsSize) / 2;
 	return layout;
 }
 
 // The icons are square and the cell stretches with the screen width, so the cell shrinks to its icons and the player column takes the rest.
-static void packIconCell(GameWindow *cell, GameWindow *playerCombo, GameWindow *playerText)
+static void packIconCell(GameWindow *cell, GameWindow *playerCombo, GameWindow *playerText, GameWindow *heading)
 {
 	Int width, height;
 	cell->winGetSize(&width, &height);
@@ -311,7 +315,7 @@ static void packIconCell(GameWindow *cell, GameWindow *playerCombo, GameWindow *
 	if (freed <= 0)
 		return;
 	cell->winSetSize(width - freed, height);
-	GameWindow *players[] = { playerCombo, playerText };
+	GameWindow *players[] = { playerCombo, playerText, heading };
 	for (GameWindow *player : players)
 	{
 		if (player == nullptr)
@@ -335,7 +339,7 @@ static void StartButtonTooltip(GameWindow *window, WinInstanceData *instData, Un
 static const Int INFO_COLUMN_LABEL = 0;
 static const Int INFO_COLUMN_ICON = 1;
 static const Int INFO_COLUMN_VALUE = 2;
-static const Int INFO_ICON_EXTENT = 14;
+static const Int INFO_ICON_EXTENT = 16;
 
 // GenOnline @feature arcticdolphin 22/11/2026 The Game panel info rows are a scrollable list that is rewritten in place.
 static void setInfoCell(Int row, Int column, const UnicodeString &text, Color color)
@@ -1021,7 +1025,7 @@ static void showStartingCash(UnsignedInt value)
 		GadgetComboBoxSetText(comboBoxStartingCash, text);
 }
 
-// Reads the digits of the field, so a preset entry such as "$10,000" reads as 10000, and rounds to the nearest 1000.
+// Reads the digits of the field, so a preset entry such as "$10,000" reads as 10000, and rounds to the nearest 5000.
 static UnsignedInt parseStartingCash(const UnicodeString& text)
 {
 	UnsignedInt value = 0;
@@ -1030,7 +1034,7 @@ static UnsignedInt parseStartingCash(const UnicodeString& text)
 		if (*c >= L'0' && *c <= L'9' && value < 100000000)
 			value = value * 10 + (UnsignedInt)(*c - L'0');
 	}
-	return ((value + 500) / 1000) * 1000;
+	return ((value + 2500) / 5000) * 5000;
 }
 
 static void setupStartingCashField()
@@ -1045,15 +1049,28 @@ static void setupStartingCashField()
 	{
 		entry->numericalOnly = TRUE;
 		entry->maxTextLen = 7;
+		GadgetTextEntrySetPrefixText(editBox, UnicodeString(L"$"));
 	}
 
-	GameWindow* arrow = GadgetComboBoxGetDropDownButton(comboBoxStartingCash);
-	if (arrow != nullptr && editBox != nullptr)
+	// The drop-down lists only the INI amounts, the host types any other amount into the field.
+	GadgetComboBoxReset(comboBoxStartingCash);
+	MultiplayerStartingMoneyList amounts = TheMultiplayerSettings->getStartingMoneyList();
+	std::sort(amounts.begin(), amounts.end(), [](const Money &a, const Money &b) { return a.countMoney() < b.countMoney(); });
+	amounts.erase(std::unique(amounts.begin(), amounts.end(), [](const Money &a, const Money &b) { return a.amountEqual(b); }), amounts.end());
+	for (const Money &amount : amounts)
 	{
-		arrow->winHide(TRUE);
-		ICoord2D size;
-		comboBoxStartingCash->winGetSize(&size.x, &size.y);
-		editBox->winSetSize(size.x, size.y);
+		const UnsignedInt value = amount.countMoney();
+		UnicodeString text;
+		if (value >= 1000)
+			text.format(L"$%u,%03u", value / 1000, value % 1000);
+		else
+			text.format(L"$%u", value);
+		const Int index = GadgetComboBoxAddEntry(comboBoxStartingCash, text, comboBoxStartingCash->winGetEnabledTextColor());
+		GadgetComboBoxSetItemData(comboBoxStartingCash, index, (void *)(uintptr_t)value);
+	}
+
+	if (editBox != nullptr)
+	{
 		UnicodeString defaultText;
 		defaultText.format(L"%u", TheMultiplayerSettings->getDefaultStartingMoney().countMoney());
 		GenOnlineTextEntrySetResetButton(editBox, defaultText);
@@ -1950,10 +1967,18 @@ static void initCameraHeight()
 		buttonEditLobby->winSetText(UnicodeString::TheEmptyString);
 		buttonEditLobby->winSetDrawFunc(editLobbyButtonDraw);
 		buttonEditLobby->winSetTooltip(TheGameText->FETCH_OR_SUBSTITUTE("GUI:GenOnlineEditLobbyTooltip", L"Edit the lobby name, access and password"));
+		// Layout units are wider than tall on a wide screen, so the button takes the square pixel size of the top bar buttons on its right edge and centre.
+		Int x, y, width, height;
+		buttonEditLobby->winGetPosition(&x, &y);
+		buttonEditLobby->winGetSize(&width, &height);
+		const Int side = GameWindowManager::winScaleRounded(GENONLINE_TOP_BAR_BUTTON_SIZE, TheDisplay->getHeight(), 600);
+		buttonEditLobby->winSetPosition(x + width - side, y + (height - side) / 2);
+		buttonEditLobby->winSetSize(side, side);
 	}
 	if (cameraHeightLabel != nullptr)
 	{
 		GadgetStaticTextSetText(cameraHeightLabel, TheGameText->FETCH_OR_SUBSTITUTE("GUI:GenOnlineCameraHeight", L"Camera height"));
+		GenOnlineMakeKitSectionLabel(cameraHeightLabel);
 	}
 
 	if (textEntryCameraHeight != nullptr)
@@ -2741,7 +2766,6 @@ void GenOnlineInitGameGadgets()
 
   checkBoxLimitArmies = TheWindowManager->winGetWindowFromId( parentWOLGameSetup, checkBoxLimitArmiesID );
   DEBUG_ASSERTCRASH(windowMap, ("Could not find the GameSpyGameOptionsMenu.wnd:CheckBoxLimitArmies" ));
-  PopulateStartingCashComboBox(comboBoxStartingCash, theGameInfo);
   setupStartingCashField();
   showStartingCash(theGameInfo->getStartingCash().countMoney());
 #if !RTS_ZEROHOUR
@@ -2822,14 +2846,24 @@ void GenOnlineInitGameGadgets()
 			}
 		};
 		setInfo(findInfo("StaticTextMapPreview"), TheGameText->FETCH_OR_SUBSTITUTE("GUI:GenOnlineSetupGame", L"Game"));
-		for (const char *heading : { "StaticTextPlayers", "StaticTextColor", "StaticTextFaction", "StaticTextTeam", "StaticTextMapPreview" })
+		// The field labels take the heading style too, so every label on the screen reads alike.
+		for (const char *heading : { "StaticTextPlayers", "StaticTextColor", "StaticTextFaction", "StaticTextTeam", "StaticTextMapPreview", "StartingCashLabel" })
 		{
 			GenOnlineMakeKitSectionLabel(findInfo(heading));
+		}
+		// The field labels sit over the left edge of their field like the other labels of the panel.
+		for (GameWindow *label : { findInfo("StartingCashLabel"), cameraHeightLabel })
+		{
+			TextData *data = label != nullptr ? (TextData *)label->winGetUserData() : nullptr;
+			if (data != nullptr)
+			{
+				data->centered = FALSE;
+			}
 		}
 		listboxInfo = findInfo("ListboxInfo");
 		if (listboxInfo != nullptr && GadgetListBoxGetNumEntries(listboxInfo) == 0)
 		{
-			const Color labelColor = GameMakeColor(170, 178, 205, 255);
+			const Color labelColor = GOUIColor(GOUICOLOR_MUTED, GameMakeColor(154, 163, 199, 255));
 			const Color valueColor = GameMakeColor(254, 254, 254, 255);
 			GadgetListBoxAddEntryText(listboxInfo, TheGameText->FETCH_OR_SUBSTITUTE("GUI:GenOnlineSetupStats", L"Stats"), labelColor, -1, INFO_COLUMN_LABEL);
 			setStatsInfo(theGameInfo->getUseStats());
@@ -2909,7 +2943,9 @@ void GenOnlineInitGameGadgets()
 		DEBUG_ASSERTCRASH(genericPingWindow[i], ("Could not find the genericPingWindow[%d]",i ));
 		genericPingWindow[i]->winSetTooltipFunc(GenOnlinePingTooltip);
 		genericPingWindow[i]->winSetDrawFunc(WOLConnectionIndicatorDraw);
-		packIconCell(genericPingWindow[i], comboBoxPlayer[i], staticTextPlayer[i]);
+		// The heading of the player column moves with the first row, so its text keeps the inset of the other headings.
+		packIconCell(genericPingWindow[i], comboBoxPlayer[i], staticTextPlayer[i],
+			i == 0 ? TheWindowManager->winGetWindowFromId(parentWOLGameSetup, TheNameKeyGenerator->nameToKey("GameSpyGameOptionsMenu.wnd:StaticTextPlayers")) : nullptr);
 
 		tmpString.format("GameSpyGameOptionsMenu.wnd:ButtonKick%d", i);
 		kickButtonID[i] = TheNameKeyGenerator->nameToKey( tmpString );
@@ -4277,6 +4313,33 @@ WindowMsgHandledType GenOnlineGameSetupMenuSystem( GameWindow *window, UnsignedI
 				if (windowMap)
 					windowMap->winSetUserData(NULL);
 
+				break;
+			}
+		//-------------------------------------------------------------------------------------------------
+		case GLM_DOUBLE_CLICKED:
+			{
+				GameWindow *control = (GameWindow *)mData1;
+				if (control == nullptr || control != GenOnlineListboxGameSetupChat)
+					return MSG_IGNORED;
+				GenOnlineLobbyInterface* pLobbyInterface = GenOnlineServicesManager::GetInterface<GenOnlineLobbyInterface>();
+				if (pLobbyInterface == nullptr || !pLobbyInterface->CanChangeLobbySettings() || (Int)mData2 < 0)
+					break;
+				// The service posts a suggestion as the action "suggests <map name>", so the host takes the map from the line.
+				const std::wstring line = GadgetListBoxGetText(control, (Int)mData2, 0).str();
+				const std::wstring marker = L" suggests ";
+				const size_t at = line.find(marker);
+				if (at == std::wstring::npos)
+					break;
+				std::wstring name = line.substr(at + marker.size());
+				name.erase(std::remove(name.begin(), name.end(), L'\n'), name.end());
+				for (std::map<AsciiString, MapMetaData>::const_iterator it = TheMapCache->begin(); it != TheMapCache->end(); ++it)
+				{
+					if (name == it->second.m_displayName.str())
+					{
+						GenOnlineMapSelectMenuApplyMap(it->first);
+						break;
+					}
+				}
 				break;
 			}
 		//-------------------------------------------------------------------------------------------------

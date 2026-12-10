@@ -58,6 +58,7 @@
 #include "GameClient/AnimateWindowManager.h"
 #include "GameClient/WindowLayout.h"
 #include "GameClient/Gadget.h"
+#include "WW3D2/render2dsentence.h"
 #include "GameClient/GameClient.h"
 #include "GameClient/Shell.h"
 #include "GameClient/ShellHooks.h"
@@ -553,8 +554,7 @@ void GenOnlineSetLobbyAttemptHostJoin(Bool start)
 
 // Sidebar headers -------------------------------------------------------------------------
 static DisplayString *s_headerString = nullptr;
-// The players of the room the IN ROOM header counts, without the group heading rows of the list.
-static Int s_roomPlayerCount = 0;
+static DisplayString *s_measureString = nullptr;
 
 static void drawSidebarHeader(Int x, Int y, Int height, const UnicodeString &text)
 {
@@ -562,23 +562,6 @@ static void drawSidebarHeader(Int x, Int y, Int height, const UnicodeString &tex
 	s_headerString->setText(text);
 	s_headerString->getSize(&textWidth, &textHeight);
 	s_headerString->draw(x, y + (height - textHeight) / 2, GOUIColor(GOUICOLOR_MUTED, GameMakeColor(154, 163, 199, 255)), GameMakeColor(0, 0, 0, 255));
-}
-
-static UnicodeString dockSectionTitle(Int section)
-{
-	switch (section)
-	{
-	case LOBBY_DOCK_GAMES:
-		return TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOHeaderGames", L"GAMES");
-	case LOBBY_DOCK_PLAYERS:
-	{
-		UnicodeString text;
-		text.format(TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOHeaderInRoom", L"IN ROOM (%d)").str(), s_roomPlayerCount);
-		return text;
-	}
-	default:
-		return TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOHeaderChat", L"CHAT");
-	}
 }
 
 // The roster draws its group headings with the header font.
@@ -605,6 +588,11 @@ static void destroySidebarHeaders()
 	{
 		TheDisplayStringManager->freeDisplayString(s_headerString);
 		s_headerString = nullptr;
+	}
+	if (s_measureString != nullptr)
+	{
+		TheDisplayStringManager->freeDisplayString(s_measureString);
+		s_measureString = nullptr;
 	}
 }
 
@@ -663,6 +651,42 @@ static Bool overListScrollBar(GameWindow *window, Int x, Int y)
 	return window->winPointInChild(x, y, TRUE) != window;
 }
 
+// The drawn width of the text in the font of the window.
+static Int measureTextWidth(GameWindow *window, const UnicodeString &text)
+{
+	if (s_measureString == nullptr)
+	{
+		s_measureString = TheDisplayStringManager->newDisplayString();
+	}
+	if (s_measureString->getFont() != window->winGetFont())
+	{
+		s_measureString->setFont(window->winGetFont());
+	}
+	s_measureString->setText(text);
+	Int width = 0;
+	s_measureString->getSize(&width, nullptr);
+	return width;
+}
+
+// True when the point lies on the drawn name of the row, so the rest of the row stays free for clicks without a card.
+static Bool overPlayerName(GameWindow *window, Int x, Int row)
+{
+	ListboxData *data = (ListboxData *)window->winGetUserData();
+	if (data == nullptr || data->columns <= COLUMN_PLAYERNAME)
+	{
+		return FALSE;
+	}
+	Int left, top;
+	window->winGetScreenPosition(&left, &top);
+	for (Int i = 0; i < COLUMN_PLAYERNAME; ++i)
+	{
+		left += data->columnWidth[i];
+	}
+	const Int width = measureTextWidth(window, GenOnlineStripSpans(GadgetListBoxGetText(window, row, COLUMN_PLAYERNAME)));
+	// The role badge draws a little wider than its text, which the slack covers.
+	return x >= left && x <= left + width + GameWindowManager::winScaleLayoutSize(TEXT_WIDTH_OFFSET + 8);
+}
+
 static void playerTooltip(GameWindow *window,
 													WinInstanceData *instData,
 													UnsignedInt mouse)
@@ -672,7 +696,7 @@ static void playerTooltip(GameWindow *window,
 	y = HILONGTOSHORT(mouse);
 
 	GadgetListBoxGetEntryBasedOnXY(window, x, y, row, col);
-	if (overListScrollBar(window, x, y))
+	if (overListScrollBar(window, x, y) || (row >= 0 && !overPlayerName(window, x, row)))
 	{
 		row = -1;
 	}
@@ -1316,13 +1340,42 @@ static void drawRosterOverlay(GameWindow *window, WinInstanceData *instData)
 	}
 }
 
-// The card of the author of the chat line at x and y, also after the author left the room. FALSE for a line without an author.
+// Whether x lies over the author of the chat line in row, which runs from the line start to the colon after the name.
+static Bool overChatLineName(GameWindow *window, Int row, Int x)
+{
+	const UnicodeString text = GadgetListBoxGetText(window, row, 0);
+	const WideChar *chars = text.str();
+	Int end = -1;
+	for (Int i = 0; chars[i] != 0 && chars[i + 1] != 0; ++i)
+	{
+		// The colon after the name has its own colour span, the colons of the time do not.
+		if (chars[i] == L':' && chars[i + 1] == (WideChar)SENTENCE_SPAN_RESET)
+		{
+			end = i;
+			break;
+		}
+	}
+	if (end < 0)
+	{
+		return FALSE;
+	}
+	Int left, top;
+	window->winGetScreenPosition(&left, &top);
+	return x <= left + GameWindowManager::winScaleLayoutSize(TEXT_X_OFFSET) + measureTextWidth(window, UnicodeString(chars, end));
+}
+
+// The card of the author of the chat line at x and y, also after the author left the room,
+// and FALSE for a line without an author or a point beside the author name.
 static Bool chatLineAuthorCard(GameWindow *window, Int x, Int y, GenOnlinePlayerCardInfo &info)
 {
 	Int row = -1;
 	Int column = -1;
 	GadgetListBoxGetEntryBasedOnXY(window, x, y, row, column);
-	const uint32_t key = row >= 0 ? (uint32_t)reinterpret_cast<uintptr_t>(GadgetListBoxGetItemData(window, row, 0)) : 0;
+	if (row < 0 || !overChatLineName(window, row, x))
+	{
+		return FALSE;
+	}
+	const uint32_t key = (uint32_t)reinterpret_cast<uintptr_t>(GadgetListBoxGetItemData(window, row, 0));
 	GenOnlineRoomsInterface* pRoomsInterface = GenOnlineServicesManager::GetInterface<GenOnlineRoomsInterface>();
 	std::string messageID;
 	int64_t authorID = 0;
@@ -1344,33 +1397,39 @@ static Bool chatLineAuthorCard(GameWindow *window, Int x, Int y, GenOnlinePlayer
 	return TRUE;
 }
 
-// The card covers the whole chat list and follows the cursor, so every line under the mouse shows its own author, as the
-// players list does, and a line without an author hides the card that an earlier line opened.
+// The card of the author shows while the mouse is over the name, and staff see the English text of a line in another
+// language while the mouse is over the rest of it.
 static void chatTooltip(GameWindow *window, WinInstanceData *, UnsignedInt mouse)
 {
+	const Int x = LOLONGTOSHORT(mouse);
+	const Int y = HILONGTOSHORT(mouse);
 	GenOnlinePlayerCardInfo info;
-	if (overListScrollBar(window, LOLONGTOSHORT(mouse), HILONGTOSHORT(mouse)) || !chatLineAuthorCard(window, LOLONGTOSHORT(mouse), HILONGTOSHORT(mouse), info))
+	if (overListScrollBar(window, x, y))
 	{
 		GenOnlineHidePlayerCard();
 		return;
 	}
-	// Staff also see the English text of a line in another language, beside the card.
+	if (chatLineAuthorCard(window, x, y, info))
+	{
+		Int left, top, width, height;
+		window->winGetScreenPosition(&left, &top);
+		window->winGetSize(&width, &height);
+		GenOnlineShowPlayerCard(info, left, top, left + width, top + height);
+		return;
+	}
+	GenOnlineHidePlayerCard();
 	Int row = -1;
 	Int column = -1;
-	GadgetListBoxGetEntryBasedOnXY(window, LOLONGTOSHORT(mouse), HILONGTOSHORT(mouse), row, column);
+	GadgetListBoxGetEntryBasedOnXY(window, x, y, row, column);
 	GenOnlineRoomsInterface* pRoomsInterface = GenOnlineServicesManager::GetInterface<GenOnlineRoomsInterface>();
 	std::string messageID;
 	int64_t authorID = 0;
-	if (pRoomsInterface != nullptr && pRoomsInterface->FindChatMessage((uint32_t)reinterpret_cast<uintptr_t>(GadgetListBoxGetItemData(window, row, 0)), messageID, authorID))
+	if (row >= 0 && pRoomsInterface != nullptr && pRoomsInterface->FindChatMessage((uint32_t)reinterpret_cast<uintptr_t>(GadgetListBoxGetItemData(window, row, 0)), messageID, authorID))
 	{
 		const UnicodeString translation = ChatTranslationOfMessage(messageID);
 		if (!translation.isEmpty())
 			TheMouse->setCursorTooltip(translation, -1, nullptr);
 	}
-	Int left, top, width, height;
-	window->winGetScreenPosition(&left, &top);
-	window->winGetSize(&width, &height);
-	GenOnlineShowPlayerCard(info, left, top, left + width, top + height);
 }
 
 // A click on a chat line opens the card of its author at once.
@@ -1379,6 +1438,13 @@ static GameWinInputFunc s_chatBaseInput = nullptr;
 static WindowMsgHandledType roomChatInput(GameWindow *window, UnsignedInt msg, WindowMsgData mData1, WindowMsgData mData2)
 {
 	GenOnlinePlayerCardInfo info;
+	if (msg == GWM_LEFT_DOUBLE_CLICK && chatLineAuthorCard(window, (Int)(mData1 & 0xFFFF), (Int)(mData1 >> 16), info))
+	{
+		GenOnlineHidePlayerCard();
+		GenOnlineSetLookAtPlayer(info.user, info.name);
+		GameSpyOpenOverlay(GSOVERLAY_PLAYERINFO);
+		return MSG_HANDLED;
+	}
 	if (msg == GWM_LEFT_UP && chatLineAuthorCard(window, (Int)(mData1 & 0xFFFF), (Int)(mData1 >> 16), info))
 	{
 		Int left, top, width, height;
@@ -1460,12 +1526,6 @@ static void RebuildLobbyPlayerList(const std::vector<LobbyPlayerRow>& rows)
 		TheWindowManager->winSetLoneWindow(NULL);
 
 	s_lobbyRosterSignature = BuildLobbyRosterSignature(s_lobbyPlayerRows);
-	s_roomPlayerCount = 0;
-	for (const LobbyPlayerRow& row : s_lobbyPlayerRows)
-	{
-		if (row.userID > 0)
-			++s_roomPlayerCount;
-	}
 	s_lastVisibleTop = -1;
 	s_lastVisibleBottom = -1;
 	EnsureVisibleLobbyStats(TRUE);
@@ -1740,16 +1800,15 @@ void GenOnlineLobbyMenuInit( WindowLayout *layout, void *userData )
 	s_chatBaseInput = listboxLobbyChat->winGetInputFunc();
 	listboxLobbyChat->winSetInputFunc(roomChatInput);
 	listboxLobbyChat->winSetTooltipFunc(chatTooltip);
-	s_roomPlayerCount = 0;
 
 	comboLobbyGroupRoomsID = TheNameKeyGenerator->nameToKey("WOLCustomLobby.wnd:ComboBoxGroupRooms");
 	comboLobbyGroupRooms = TheWindowManager->winGetWindowFromId(parent, comboLobbyGroupRoomsID);
 
-	// The lists follow the service live, so the refresh button only keeps the retail button in its place.
 	GameWindow *buttonRefresh = TheWindowManager->winGetWindowFromId(parent, TheNameKeyGenerator->nameToKey("WOLCustomLobby.wnd:ButtonRefresh"));
+	// The lists follow the service live, so the lobby has no refresh button.
 	if (buttonRefresh != nullptr)
 	{
-		buttonRefresh->winSetTooltip(UnicodeString(L"Does nothing"));
+		buttonRefresh->winHide(TRUE);
 	}
 
 	//GadgetListBoxAddEntryText(listboxLobbyChat, UnicodeString(L"Welcome to Generals Online for Zero Hour!"), GameMakeColor(255, 194, 15, 255), -1, -1);
@@ -1815,11 +1874,12 @@ void GenOnlineLobbyMenuInit( WindowLayout *layout, void *userData )
 	dockWindows.filters = textEntrySearch != nullptr ? GenOnlineLobbyFilterCreate(textEntrySearch->winGetParent(), []() { GenOnlineRefreshGameList(TRUE); }) : nullptr;
 	dockWindows.gameList = TheWindowManager->winGetWindowFromId(parent, NAMEKEY("WOLCustomLobby.wnd:ParentGameListLarge"));
 	dockWindows.gameListBox = GetGameListBox();
+	dockWindows.rooms = comboLobbyGroupRooms;
 	dockWindows.players = listboxLobbyPlayers;
 	dockWindows.chat = listboxLobbyChat;
 	dockWindows.chatEntry = textEntryChat;
 	dockWindows.chatSend = buttonChat;
-	GenOnlineLobbyDockCreate(dockWindows, dockSectionTitle);
+	GenOnlineLobbyDockCreate(dockWindows);
 
 	// animate controls
 //	TheShell->registerWithAnimateManager(parent, WIN_ANIMATION_SLIDE_TOP, TRUE);
@@ -2139,6 +2199,8 @@ void GenOnlineLobbyExitState()
 //-------------------------------------------------------------------------------------------------
 void GenOnlineLobbyMenuUpdate( WindowLayout * layout, void *userData)
 {
+	GenOnlineLobbyDockRaiseHandles();
+
 	// need to exit?
 	if (GenOnlineServicesManager::GetInstance() != nullptr && GenOnlineServicesManager::GetInstance()->IsPendingFullTeardown())
 	{
@@ -2527,6 +2589,18 @@ WindowMsgHandledType GenOnlineLobbyMenuSystem( GameWindow *window, UnsignedInt m
 
 				GameWindow *control = (GameWindow *)mData1;
 				Int controlID = control->winGetWindowId();
+				if (controlID == listboxLobbyPlayersID && (Int)mData2 >= 0)
+				{
+					const int64_t userID = (int64_t)(Int)(intptr_t)GadgetListBoxGetItemData(control, (Int)mData2, 0);
+					GenOnlineRoomsInterface* pRoomsInterface = GenOnlineServicesManager::GetInterface<GenOnlineRoomsInterface>();
+					const NetworkRoomMember* member = pRoomsInterface != nullptr && userID > 0 ? pRoomsInterface->GetRoomMemberFromID(userID) : nullptr;
+					if (member != nullptr)
+					{
+						GenOnlineSetLookAtPlayer(userID, UnicodeString(from_utf8(member->display_name).c_str()));
+						GameSpyOpenOverlay(GSOVERLAY_PLAYERINFO);
+					}
+					break;
+				}
 				if (controlID == GetGameListBoxID())
 				{
 					int rowSelected = mData2;

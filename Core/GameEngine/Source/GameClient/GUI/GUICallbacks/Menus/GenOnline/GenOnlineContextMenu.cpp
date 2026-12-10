@@ -21,10 +21,10 @@
 namespace
 {
 // These sizes are layout units of the 800x600 screen.
-const Int MENU_INSET = 3;
-const Int TEXT_PADDING = 6;
+const Int MENU_INSET = 4;
+const Int TEXT_PADDING = 8;
 const Int MENU_MIN_WIDTH = 80;
-const Int SHADOW_OFFSET = 3;
+const Int SHADOW_OFFSET = 4;
 
 Int scaleX(Int units)
 {
@@ -133,7 +133,7 @@ void drawMenuPanel(GameWindow *window, WinInstanceData *instData)
 	window->winGetSize(&width, &height);
 	const Int shadow = scaleX(SHADOW_OFFSET);
 	TheWindowManager->winFillRect(GameMakeColor(0, 0, 0, 128), 1.0f, x + shadow, y + shadow, x + width + shadow, y + height + shadow);
-	TheWindowManager->winFillRect(GameMakeColor(5, 7, 15, 242), 1.0f, x, y, x + width, y + height);
+	TheWindowManager->winFillRect(GOUIColor(GOUICOLOR_POPUP_FILL, GameMakeColor(0, 0, 0, 240)), 1.0f, x, y, x + width, y + height);
 	const Color line = GOUIColor(GOUICOLOR_LINE, GameMakeColor(47, 55, 168, 255));
 	GadgetListBoxDrawKitFrame(line, x, y, width, height);
 
