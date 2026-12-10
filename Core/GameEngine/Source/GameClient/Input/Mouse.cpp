@@ -1445,6 +1445,10 @@ Int Mouse::getCursorIndex(const AsciiString& name)
 		"ParticleUplinkCannon",
 #if defined(GENONLINE)
 		"Hand",
+		"Text",
+		"Move",
+		"ResizeHorizontal",
+		"ResizeVertical",
 #endif
 
 	};
