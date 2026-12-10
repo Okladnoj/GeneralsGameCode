@@ -12,12 +12,11 @@ static GenOnlineLobbyFilterFacts OpenGame()
 	return facts;
 }
 
-TEST(GenOnlineLobbyFilter, NoToggleListsEveryGame)
+TEST(GenOnlineLobbyFilter, NoToggleListsEveryGameOfTheLocalGame)
 {
 	GenOnlineLobbyFilterFacts full = OpenGame();
 	full.currentPlayers = 4;
 	full.passworded = true;
-	full.game = "generals";
 	full.latency = 900;
 	EXPECT_TRUE(GenOnlineLobbyPassesFilter(GenOnlineLobbyFilter(), full, "zerohour"));
 	EXPECT_EQ(GenOnlineLobbyFilter().ActiveCount(), 0);
@@ -86,6 +85,19 @@ TEST(GenOnlineLobbyFilter, TheSettingsKeepEveryToggle)
 	filter.maxLatency = 250;
 	EXPECT_EQ(GenOnlineLobbyFilter::FromJson(filter.ToJson()), filter);
 	EXPECT_EQ(filter.ActiveCount(), 3);
+}
+
+TEST(GenOnlineLobbyFilter, TheDefaultShowsOnlyGamesOfTheLocalGame)
+{
+	GenOnlineLobbyFilter filter;
+	EXPECT_EQ(filter.ActiveCount(), 0);
+	EXPECT_FALSE(GenOnlineLobbyPassesFilter(filter, OpenGame(), "generals"));
+	EXPECT_TRUE(GenOnlineLobbyPassesFilter(filter, OpenGame(), "zerohour"));
+
+	filter.sameGame = false;
+	EXPECT_EQ(filter.ActiveCount(), 1);
+	EXPECT_TRUE(GenOnlineLobbyPassesFilter(filter, OpenGame(), "generals"));
+	EXPECT_EQ(GenOnlineLobbyFilter::FromJson(filter.ToJson()), filter);
 }
 
 TEST(GenOnlineLobbyFilter, AnUnreadableValueKeepsItsDefault)

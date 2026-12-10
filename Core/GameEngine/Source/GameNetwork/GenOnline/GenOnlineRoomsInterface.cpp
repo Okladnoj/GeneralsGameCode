@@ -1,4 +1,6 @@
 #include "GameNetwork/GenOnline/ProxyLogin.h"
+#include "GameNetwork/GenOnline/GenOnlineGameFolder.h"
+#include <algorithm>
 #include <random>
 #include "GameNetwork/GenOnline/ServiceEndpointPolicy.h"
 #include "GameNetwork/GenOnline/GenOnlineRealtimeBridge.h"
@@ -1608,8 +1610,18 @@ void GenOnlineRoomsInterface::SetRealtimeRooms(const std::vector<GenOnlineRealti
 {
 	m_vecRealtimeChannels = rooms;
 	m_vecRealtimeRooms.clear();
+	const char* localGame = GenOnlineGameFolder::RunningGameKey();
+	// A room of the other game stays out of the list with the rooms under it, and a parent comes before its rooms.
+	std::vector<int64_t> hiddenRooms;
 	for (const GenOnlineRealtime::ChannelInfo& room : rooms)
 	{
+		const bool otherGame = room.game.has_value() && *room.game != localGame;
+		const bool underHidden = !room.parent_id.isNull && std::find(hiddenRooms.begin(), hiddenRooms.end(), room.parent_id.value) != hiddenRooms.end();
+		if (otherGame || underHidden)
+		{
+			hiddenRooms.push_back(room.id);
+			continue;
+		}
 		// Channel ids start at 0, so a parent_id of 0 names a real parent room.
 		const int parentRoomID = room.parent_id.isNull || room.parent_id.value < 0 ? -1 : static_cast<int>(room.parent_id.value);
 		m_vecRealtimeRooms.emplace_back(static_cast<int>(room.id), room.name, parentRoomID);

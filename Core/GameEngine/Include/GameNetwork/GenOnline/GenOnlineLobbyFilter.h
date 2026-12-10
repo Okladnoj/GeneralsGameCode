@@ -12,14 +12,17 @@ struct GenOnlineLobbyFilter
 	bool hidePassworded = false;
 	bool anticheatOnly = false;
 	bool rankedOnly = false;
-	bool sameGame = false;
+	// Each game lists only its own games by default, because a join from the other game is refused.
+	bool sameGame = true;
 	// The highest connection in milliseconds a listed game may have, 0 for any.
 	int maxLatency = 0;
 
 	int ActiveCount() const
 	{
-		return (openSlots ? 1 : 0) + (hidePassworded ? 1 : 0) + (anticheatOnly ? 1 : 0) + (rankedOnly ? 1 : 0) + (sameGame ? 1 : 0)
-			+ (maxLatency > 0 ? 1 : 0);
+		const GenOnlineLobbyFilter defaults;
+		return (openSlots != defaults.openSlots ? 1 : 0) + (hidePassworded != defaults.hidePassworded ? 1 : 0)
+			+ (anticheatOnly != defaults.anticheatOnly ? 1 : 0) + (rankedOnly != defaults.rankedOnly ? 1 : 0)
+			+ (sameGame != defaults.sameGame ? 1 : 0) + (maxLatency != defaults.maxLatency ? 1 : 0);
 	}
 
 	bool operator==(const GenOnlineLobbyFilter &other) const

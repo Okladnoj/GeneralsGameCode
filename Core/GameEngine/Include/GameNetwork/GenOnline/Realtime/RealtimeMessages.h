@@ -1534,6 +1534,8 @@ struct ChannelInfo : WireObject
 	std::optional<int64_t> slow_mode_s;
 	// True while only staff may post. Absent while the room is open.
 	std::optional<bool> locked;
+	// "generals" or "zerohour" for a room of one game, absent for a room of both.
+	std::optional<std::string> game;
 
 	template <class V> void Fields(V& v)
 	{
@@ -1543,6 +1545,7 @@ struct ChannelInfo : WireObject
 		v("show_all_matches", show_all_matches);
 		v("slow_mode_s", slow_mode_s);
 		v("locked", locked);
+		v("game", game);
 	}
 };
 
