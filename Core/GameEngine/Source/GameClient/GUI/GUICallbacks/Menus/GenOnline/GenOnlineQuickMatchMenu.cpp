@@ -999,6 +999,9 @@ void GenOnlineQuickMatchMenuInit( WindowLayout *layout, void *userData )
 	if (buttonStart) buttonStart->winHide( FALSE );
 	if (GenOnlineQuickMatchTextWindow) GadgetListBoxReset(GenOnlineQuickMatchTextWindow);
 	enableOptionsGadgets(TRUE);
+	// The player info and the setup share one screen, so both show and the button that swapped them stays hidden.
+	hideInfoGadgets(FALSE);
+	hideOptionsGadgets(FALSE);
 
 	// Show Menu
 	layout->hide( FALSE );

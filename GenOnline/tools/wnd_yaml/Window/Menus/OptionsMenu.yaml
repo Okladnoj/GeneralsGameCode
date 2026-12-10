@@ -8,31 +8,32 @@
 layout_block: {init: OptionsMenuInit, update: OptionsMenuUpdate, shutdown: OptionsMenuShutdown}
 
 tokens:
+  # every size and gap is a multiple of 4, the layout grid, apart from 1 unit lines and the shared check box size
   frame_inset: 12     # frame edge to its content
-  frame_header: 32    # band above the tab row holding the screen title
-  body_top: 12        # tab row to the first page: a frame inset
+  frame_header: 28    # band above the tab row holding the screen title
+  body_top: 8         # tab row to the first page
   section_gap: 8      # between sections and above the button row
   column_gap: 16      # between the pages and the info column
   button_gap: 4       # between the buttons
-  header_h: 24        # section title band above its line
-  text_inset: 5       # labels and titles from the edge of their cell
+  header_h: 23        # section title band above its line, the 1 unit line completes it to 24
+  text_inset: 4       # labels and titles from the edge of their cell
   control_inset: 12   # controls from the edge of their cell, for the components that default to it
   label_w: 144
   label_h: 20
   control_h: 24
   slider_h: 12
-  row_h: 26           # one label and its control
+  row_h: 28           # one label and its control
   label_wide: 176     # the label column of a row
   value_w: 44         # the value shown after a slider
   info_w: 168         # the info column beside the pages
-  info_text_h: 429    # page_h less the info title, its line and a gap
+  info_text_h: 448    # page_h less the info title, its line and a gap
   check_size: 18      # the check box size of the game setup screens, so every menu shows one size
   friend_w: 52        # one check box column of the friend notifications
   friend_left: 17     # friend_w less the check box, halved
-  page_h: 458         # the frame height less its header, tab row, insets and button row
-  button_w: 122
+  page_h: 480         # the frame height less its header, tab row, insets and button row
+  button_w: 120
   button_h: 32
-  tab_w: 98           # six tabs side by side, the line after them takes the rest of the row
+  tab_w: 96           # six tabs side by side, the line after them takes the rest of the row
   tab_h: 24           # the full tab row, the bottom line of a closed tab is the line under the row
   tab_line_top: 23    # the 1 unit line at the bottom of the tab row
 
@@ -82,14 +83,14 @@ windows:
         children:
           - component: frame
             name: OptionsMenuParentOld
-            rect: [90, 10, 709, 589]
+            rect: [88, 4, 712, 596]
             # a denser fill than the other frames keeps the menu behind it from showing through the settings
             params: {fill: "2 2 2 230"}
             column:
               items:
                 - row:
                     h: frame_header
-                    pad: [2, 0, 0, frame_inset]
+                    pad: [0, 0, 0, frame_inset]
                     items:
                       - {component: title, id: options_title, text: "GUI:Options", left: text_inset, w: 264}
                 - row:
@@ -253,6 +254,8 @@ windows:
                                                   items:
                                                     - {component: row_label, name: DetailLabel, text: "GUI:Detail"}
                                                     - {component: row_combo, name: ComboBoxDetail, span: 2}
+                                                    - {component: row_label, name: ComboBoxAntiAliasingLabel}
+                                                    - {component: row_combo, name: ComboBoxAntiAliasing, span: 2}
                                                     - {component: row_label, name: LowResSliderLabel, text: "GUI:LowResSlider"}
                                                     - {component: row_slider, name: LowResSlider, tooltip: "TOOLTIP:LowResSlider", params: {min: 0, max: 2}}
                                                     - {component: row_value, name: LowResSliderValue}
@@ -457,8 +460,6 @@ windows:
                 params: {font: Times New Roman, font_size: 14, header: "[NONE]", text_color: "254 254 254 255", centered: 1}
               - {component: button, name: ButtonKeyboardOptions, rect: [747, 127, 923, 167], text: "GUI:KeyboardOptions",
                  params: {font: Times New Roman, font_size: 14, header: "[NONE]"}}
-              # anti-aliasing stays out of the game, see GENONLINE_DISABLE_TEXTURE_FILTERING_AND_AA
-              - {component: combo, name: ComboBoxAntiAliasing, rect: [199, 230, 339, 258]}
               - component: minor_title
                 id: anti_aliasing_label
                 rect: [179, 201, 343, 229]
