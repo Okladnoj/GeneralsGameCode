@@ -94,12 +94,6 @@ static void drawVerticalThreePieceImage( const Image *top, const Image *center, 
 	TheWindowManager->winDrawImage( bottom, x, y + height - bottomHeight, x + width, y + height );
 }
 
-static void getKitChannel( Int columnX, Int columnWidth, Int &channelX, Int &channelWidth )
-{
-	// GenOnline @bugfix arcticdolphin 08/11/2026 The channel takes the column line the arrow chevrons share.
-	GadgetListBoxGetKitScrollSpan( KIT_SCROLL_SPAN_PILL, columnX, columnWidth, &channelX, &channelWidth );
-}
-
 #endif
 ///////////////////////////////////////////////////////////////////////////////
 // PUBLIC FUNCTIONS ///////////////////////////////////////////////////////////
@@ -353,22 +347,9 @@ void W3DGadgetVerticalSliderImageDraw( GameWindow *window,
 
 #if defined(GENONLINE)
 //=============================================================================
-// GenOnline @feature arcticdolphin 08/11/2026 Draw the list scroll track as a rounded channel when the GO kit scroll images exist.
+// GenOnline @tweak arcticdolphin 09/12/2026 The kit scroll column draws no track because the arrow cells bound the thumb.
 void W3DGadgetVerticalSliderKitTrackDraw( GameWindow *window, WinInstanceData *instData )
 {
-	if( GadgetListBoxKitScrollHasTravel( window ) == FALSE )
-		return;
-
-	ICoord2D origin, size;
-	window->winGetScreenPosition( &origin.x, &origin.y );
-	window->winGetSize( &size.x, &size.y );
-
-	Int channelX, channelWidth;
-	getKitChannel( origin.x, size.x, channelX, channelWidth );
-	drawVerticalThreePieceImage( GadgetListBoxGetKitScrollImage( KIT_SCROLL_TRACK_TOP ),
-															 GadgetListBoxGetKitScrollImage( KIT_SCROLL_TRACK_CENTER ),
-															 GadgetListBoxGetKitScrollImage( KIT_SCROLL_TRACK_BOTTOM ),
-															 channelX, origin.y, channelWidth, size.y );
 }
 
 //=============================================================================

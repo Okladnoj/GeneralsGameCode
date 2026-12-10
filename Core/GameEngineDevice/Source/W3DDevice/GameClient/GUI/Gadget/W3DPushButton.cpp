@@ -375,7 +375,10 @@ void W3DGadgetPushButtonKitScrollArrowDraw( GameWindow *window,
 	GadgetListBoxGetKitScrollSpan( KIT_SCROLL_SPAN_CONTENT, start.x, size.x, &cellX, &cellSide );
 	if( cellSide > size.y )
 		cellSide = size.y;
-	Int cellY = start.y + (size.y - cellSide) / 2;
+	// GenOnline @tweak arcticdolphin 09/12/2026 The cell sits on the thumb side of its button, so the free rows face the list frame.
+	Int cellY = start.y;
+	if( arrow < KIT_SCROLL_DOWN )
+		cellY += size.y - cellSide;
 	TheWindowManager->winDrawImage( cell, cellX, cellY, cellX + cellSide, cellY + cellSide );
 
 	// GenOnline @bugfix arcticdolphin 08/11/2026 The chevron centres on the column line the scroll thumb shares.
@@ -386,7 +389,7 @@ void W3DGadgetPushButtonKitScrollArrowDraw( GameWindow *window,
 		chevronHeight = (image->getImageHeight() * chevronWidth + image->getImageWidth() / 2) / image->getImageWidth();
 	if( chevronHeight > size.y )
 		chevronHeight = size.y;
-	Int chevronY = start.y + (size.y - chevronHeight) / 2;
+	Int chevronY = cellY + (cellSide - chevronHeight) / 2;
 	TheWindowManager->winDrawImage( image, chevronX, chevronY, chevronX + chevronWidth, chevronY + chevronHeight );
 }
 
@@ -435,13 +438,21 @@ void W3DGadgetPushButtonImageDrawOne( GameWindow *window,
 
 		// GenOnline @tweak arcticdolphin 08/11/2026 A kit combo arrow lights with its whole field, never on its own.
 		GameWindow *combo = window->winGetParent();
-		if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) && GadgetComboBoxIsKitField( combo ) &&
-				GadgetComboBoxGetDropDownButton( combo ) == window )
+		if( GadgetComboBoxIsKitField( combo ) && GadgetComboBoxGetDropDownButton( combo ) == window )
 		{
-			if( GadgetComboBoxIsKitFieldLit( combo ) && GadgetButtonGetHiliteImage( window ) != nullptr )
-				image = GadgetButtonGetHiliteImage( window );
-			else
-				image = GadgetButtonGetEnabledImage( window );
+			const Bool enabled = BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED );
+			const Bool lit = enabled && GadgetComboBoxIsKitFieldLit( combo );
+			if( enabled )
+			{
+				if( lit && GadgetButtonGetHiliteImage( window ) != nullptr )
+					image = GadgetButtonGetHiliteImage( window );
+				else
+					image = GadgetButtonGetEnabledImage( window );
+			}
+			// GenOnline @tweak arcticdolphin 09/12/2026 A kit drop-down arrow takes the ComboFieldArrow art of its state, which closes the field edge.
+			const Image *kitArrow = TheMappedImageCollection->findImageByName( !enabled ? "ComboFieldArrowDisabled" : lit ? "ComboFieldArrowHilite" : "ComboFieldArrowEnabled" );
+			if( kitArrow != nullptr )
+				image = kitArrow;
 		}
 #endif
 	}

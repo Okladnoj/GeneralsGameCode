@@ -73,34 +73,34 @@
 namespace
 {
 
-// 800x600 layout units. The window keeps its right edge on the communicator button and its top under the dock.
+// 800x600 layout units, every size and gap a multiple of 4 like the layout grid, with the window keeping its right edge on the communicator button and its top under the dock.
 constexpr Int WINDOW_WIDTH = 320;
 constexpr Int LIST_WIDTH = 136;
-constexpr Int CONVERSATION_HEADER = 26;
-constexpr Int NEW_CHAT_ROW = 22;
+constexpr Int CONVERSATION_HEADER = 28;
+constexpr Int NEW_CHAT_ROW = 24;
 constexpr Int CLAN_HEADER = 32;
-constexpr Int INVITE_CARD = 38;
+constexpr Int INVITE_CARD = 40;
 // A display this narrow shows the list or the conversation, never both.
 constexpr Int NARROW_DISPLAY_WIDTH = 1024;
 constexpr Int WINDOW_HEIGHT = 340;
 constexpr Int WINDOW_MIN_BOTTOM_GAP = 8;
 constexpr Int DOCK_GAP = 4;
-constexpr Int PAD = 6;
-constexpr Int HEADER = 26;
-constexpr Int TABS = 18;
+constexpr Int PAD = 8;
+constexpr Int HEADER = 28;
+constexpr Int TABS = 20;
 constexpr Int SEARCH = 16;
 constexpr Int TAG_WIDTH = 44;
 constexpr Int BUTTON_GAP = 4;
-constexpr Int GROUP = 14;
+constexpr Int GROUP = 16;
 constexpr Int ROW = 24;
-constexpr Int FOOTER = 13;
-constexpr Int BUTTON_HEIGHT = 14;
-constexpr Int EMBLEM = 18;
-constexpr Int HEADER_EMBLEM = 18;
+constexpr Int FOOTER = 16;
+constexpr Int BUTTON_HEIGHT = 16;
+constexpr Int EMBLEM = 16;
+constexpr Int HEADER_EMBLEM = 16;
 constexpr Int REFRESH_MS = 500;
 constexpr Int CARD_MATCHES = 3;
-constexpr Int MENU_ROW = 15;
-constexpr Int SCROLL_COLUMN = 14;
+constexpr Int MENU_ROW = 16;
+constexpr Int SCROLL_COLUMN = 21; ///< in screen pixels like the kit list scroll bar
 
 enum HitKind
 {
@@ -382,8 +382,11 @@ Color lineColor()
 	return GOUIColor(GOUICOLOR_LINE, GameMakeColor(47, 55, 168, 255));
 }
 
-// The WINDOW_FILL of odd/design/DECISION.md that the other Hairline popups use, so the lobby shows through the window.
-const Color WINDOW_FILL = GameMakeColor(7, 10, 24, 232);
+// The lobby shows through the window.
+static Color windowFill()
+{
+	return GOUIColor(GOUICOLOR_WINDOW_FILL, GameMakeColor(0, 0, 0, 230));
+}
 
 Color stripFill()
 {
@@ -2312,40 +2315,42 @@ void drawKitPill(KitScrollImage first, Int x, Int top, Int width, Int bottom)
 	}
 }
 
-// The scroll column of the lobby lists: a frame line, the arrow chevrons and the track with its thumb.
+// The scroll column of the lobby lists: a frame line, then the arrow cells and the thumb box between them, like the kit list scroll bar.
 void drawScrollColumn(Int view, Int left, Int top, Int bottom, Int first, Int visible, Int total, Int mouseX, Int mouseY)
 {
-	const Int width = GameWindowManager::winScaleLayoutSize(SCROLL_COLUMN);
+	const Int width = SCROLL_COLUMN;
 	const Int line = GadgetListBoxGetKitScrollLineWidth();
 	GadgetListBoxDrawKitLines(left - line, top, line, bottom - top, TRUE, FALSE, FALSE, FALSE);
 	const Rect up = { left, top, left + width, top + width };
 	const Rect down = { left, bottom - width, left + width, bottom };
 	s_hits.push_back({ up, HIT_SCROLL_UP, -1, 0 });
 	s_hits.push_back({ down, HIT_SCROLL_DOWN, -1, 0 });
+	Int cellX, cellWidth;
+	GadgetListBoxGetKitScrollSpan(KIT_SCROLL_SPAN_CONTENT, left, width, &cellX, &cellWidth);
 	Int chevronX, chevronWidth;
 	GadgetListBoxGetKitScrollSpan(KIT_SCROLL_SPAN_CHEVRON, left, width, &chevronX, &chevronWidth);
 	const Rect arrows[2] = { up, down };
 	for (Int i = 0; i < 2; ++i)
 	{
 		const Bool atEnd = i == 0 ? first <= 0 : first + visible >= total;
-		const Int base = i == 0 ? KIT_SCROLL_UP : KIT_SCROLL_DOWN;
 		const Int state = atEnd ? 3 : arrows[i].contains(mouseX, mouseY) ? 1 : 0;
+		// The cell sits on the thumb side of its button like the list scroll bar cells.
+		const Int cellTop = i == 0 ? up.bottom - cellWidth : down.top;
+		TheWindowManager->winDrawImage(GadgetListBoxGetKitScrollImage(static_cast<KitScrollImage>(KIT_SCROLL_CELL + state)), cellX, cellTop, cellX + cellWidth, cellTop + cellWidth);
+		const Int base = i == 0 ? KIT_SCROLL_UP : KIT_SCROLL_DOWN;
 		const Image *image = GadgetListBoxGetKitScrollImage(static_cast<KitScrollImage>(base + state));
-		const Int chevronHeight = image->getImageWidth() > 0 ? (std::min)(width, (image->getImageHeight() * chevronWidth + image->getImageWidth() / 2) / image->getImageWidth()) : chevronWidth;
-		const Int chevronY = arrows[i].top + (width - chevronHeight) / 2;
+		const Int chevronHeight = image->getImageWidth() > 0 ? (std::min)(cellWidth, (image->getImageHeight() * chevronWidth + image->getImageWidth() / 2) / image->getImageWidth()) : chevronWidth;
+		const Int chevronY = cellTop + (cellWidth - chevronHeight) / 2;
 		TheWindowManager->winDrawImage(image, chevronX, chevronY, chevronX + chevronWidth, chevronY + chevronHeight);
 	}
-	Int pillX, pillWidth;
-	GadgetListBoxGetKitScrollSpan(KIT_SCROLL_SPAN_PILL, left, width, &pillX, &pillWidth);
-	const Int trackTop = up.bottom + GameWindowManager::winScaleLayoutSize(2);
-	const Int trackBottom = down.top - GameWindowManager::winScaleLayoutSize(2);
+	const Int trackTop = up.bottom + 1;
+	const Int trackBottom = down.top - 1;
 	if (trackBottom <= trackTop)
 	{
 		return;
 	}
-	drawKitPill(KIT_SCROLL_TRACK_TOP, pillX, trackTop, pillWidth, trackBottom);
 	const Int track = trackBottom - trackTop;
-	const Int thumbHeight = (std::max)(pillWidth * 2, track * visible / total);
+	const Int thumbHeight = (std::min)(track, (std::max)(cellWidth, track * visible / total));
 	const Int travel = track - thumbHeight;
 	const Int hidden = total - visible;
 	const Int thumbTop = trackTop + (hidden > 0 ? travel * first / hidden : 0);
@@ -2408,7 +2413,7 @@ void drawList(const Rect &listArea, Int view, Int mouseX, Int mouseY)
 	const Bool scrolls = maxFirst > 0 && GadgetListBoxHasKitScrollBar();
 	if (scrolls)
 	{
-		area.right -= GameWindowManager::winScaleLayoutSize(SCROLL_COLUMN);
+		area.right -= SCROLL_COLUMN;
 	}
 
 	Int y = top + scaleY(2);
@@ -2797,7 +2802,7 @@ void drawPopupMenu(ButtonAction anchorAction, const std::vector<PopupItem> &entr
 	const Int height = (Int)entries.size() * row + 2 * frameInset();
 	const Int left = (std::max)(0, anchor.right - width);
 	const Int top = anchor.bottom + scaleY(2);
-	TheWindowManager->winFillRect(GameMakeColor(5, 7, 15, 250), 1.0f, left, top, left + width, top + height);
+	TheWindowManager->winFillRect(GOUIColor(GOUICOLOR_POPUP_FILL, GameMakeColor(0, 0, 0, 240)), 1.0f, left, top, left + width, top + height);
 	GadgetListBoxDrawKitFrame(lineColor(), left, top, width, height);
 	for (Int i = 0; i < (Int)entries.size(); ++i)
 	{
@@ -2910,7 +2915,7 @@ void drawCommunicator(GameWindow *window, WinInstanceData *)
 	const MouseIO *mouse = TheMouse->getMouseStatus();
 	s_hits.clear();
 	s_filterShown = FALSE;
-	TheWindowManager->winFillRect(WINDOW_FILL, 1.0f, rect.left, rect.top, rect.right, rect.bottom);
+	TheWindowManager->winFillRect(windowFill(), 1.0f, rect.left, rect.top, rect.right, rect.bottom);
 	GadgetListBoxDrawKitFrame(lineColor(), rect.left, rect.top, rect.right - rect.left, rect.bottom - rect.top);
 	// The status menu and the player menu lie over the tabs and rows, so nothing under them lights while one is open.
 	const Bool menuOpen = s_menuUser > 0 || s_manageOpen;
@@ -3051,7 +3056,7 @@ void drawPlayerMenu(Int mouseX, Int mouseY)
 	// The menu opens at the click and stays on screen.
 	const Int left = std::clamp<Int>(s_menuX, 0, (std::max)(0, (Int)TheDisplay->getWidth() - width));
 	const Int top = std::clamp<Int>(s_menuY, 0, (std::max)(0, (Int)TheDisplay->getHeight() - height));
-	TheWindowManager->winFillRect(GameMakeColor(5, 7, 15, 250), 1.0f, left, top, left + width, top + height);
+	TheWindowManager->winFillRect(GOUIColor(GOUICOLOR_POPUP_FILL, GameMakeColor(0, 0, 0, 240)), 1.0f, left, top, left + width, top + height);
 	GadgetListBoxDrawKitFrame(lineColor(), left, top, width, height);
 	GenOnlineDrawPlayerCardHeader(card, left + frameInset(), top + frameInset(), width - 2 * frameInset(), TRUE);
 	TheWindowManager->winFillRect(lineColor(), 1.0f, left + frameInset(), top + cardHeight, left + width - frameInset(), top + cardHeight + frameInset());
@@ -3668,6 +3673,22 @@ WindowMsgHandledType GenOnlineBuddyOverlaySystem(GameWindow *window, UnsignedInt
 Bool GenOnlineCommunicatorMenuOpen()
 {
 	return s_menuUser > 0 || s_manageOpen;
+}
+
+Bool GenOnlineCommunicatorOwnsWindow(GameWindow *window)
+{
+	if (GenOnlineDockIsCommunicatorButton(window))
+	{
+		return TRUE;
+	}
+	for (; window != nullptr && s_parent != nullptr; window = window->winGetParent())
+	{
+		if (window == s_parent)
+		{
+			return TRUE;
+		}
+	}
+	return FALSE;
 }
 
 bool GenOnlineCommunicatorCardOpen()

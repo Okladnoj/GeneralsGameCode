@@ -104,9 +104,8 @@ enum KitScrollImage
 enum KitScrollSpan
 {
 	KIT_SCROLL_SPAN_CONTENT, ///< the column left of the list frame line
-	KIT_SCROLL_SPAN_PILL, ///< the track channel
 	KIT_SCROLL_SPAN_CHEVRON, ///< the arrow chevrons
-	KIT_SCROLL_SPAN_THUMB ///< the thumb, nearly as wide as the column
+	KIT_SCROLL_SPAN_THUMB ///< the thumb box, as wide as the arrow cells
 };
 
 #endif
@@ -130,6 +129,7 @@ extern Int GadgetListBoxGetTextInset( GameWindow *listbox ); ///< height the lis
 extern Int GadgetListBoxGetKitScrollLineWidth( void ); ///< kit scroll column separator thickness, 0 without the kit
 extern void GadgetListBoxGetKitScrollSpan( KitScrollSpan which, Int columnX, Int columnWidth, Int *spanX, Int *spanWidth ); ///< a kit scroll column span, centred on the column line
 extern Bool GadgetListBoxKitScrollHasTravel( GameWindow *slider ); ///< FALSE when the kit thumb fills its track because the whole list fits
+extern Bool GadgetListBoxIsIdleKitScrollPart( GameWindow *button ); ///< TRUE for the hidden thumb and the grey arrows of a kit list that fits
 extern void GadgetListBoxDrawKitLines( Int x, Int y, Int width, Int height,
 																			 Bool left, Bool top, Bool right, Bool bottom ); ///< kit line edges inside a rect
 extern void GadgetListBoxDrawHeaderCell( GameWindow *cell, WinInstanceData *instData, Int labelInset, Int sort,

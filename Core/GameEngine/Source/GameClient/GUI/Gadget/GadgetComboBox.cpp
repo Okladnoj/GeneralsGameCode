@@ -406,11 +406,14 @@ void HideListBox(GameWindow * window)
 #if defined(GENONLINE)
 		// The open list can be wider than the field, so the closed size comes from the field and its button.
 		ComboBoxData *comboData = (ComboBoxData *)window->winGetUserData();
+		// GenOnline @bugfix arcticdolphin 09/12/2026 A hidden drop-down button adds no width, so an editable field keeps its size when its list closes.
 		if( comboData && comboData->dropDownButton )
 		{
 			ICoord2D buttonSize;
 			comboData->dropDownButton->winGetSize( &buttonSize.x, &buttonSize.y );
-			newSize.x = winSize.x + buttonSize.x;
+			newSize.x = winSize.x;
+			if( !comboData->dropDownButton->winIsHidden() )
+				newSize.x += buttonSize.x;
 		}
 #endif
 		window->winSetSize(newSize.x, winSize.y );
@@ -1282,6 +1285,10 @@ Bool GadgetComboBoxIsKitFieldLit( GameWindow *comboBox )
 
 	// GenOnline @tweak arcticdolphin 08/11/2026 A read-only edit box takes no mouse input, so also light the field when the mouse is inside the edit box and arrow.
 	if( TheMouse == nullptr || comboBox->winIsHidden() )
+		return FALSE;
+	// A field under a modal dialog or another window does not take the mouse, so it stays unlit.
+	GameWindow *region = TheWindowManager->winGetMouseRegion();
+	if( region != comboBox && !comboBox->winIsChild( region ) )
 		return FALSE;
 	const MouseIO *mouse = TheMouse->getMouseStatus();
 	Int left, top, right, bottom;
