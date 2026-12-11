@@ -145,8 +145,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 57 40,
-                   BOTTOMRIGHT: 166 73,
+      SCREENRECT = UPPERLEFT: 58 40,
+                   BOTTOMRIGHT: 172 73,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextPlayerName";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -194,8 +194,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 166 40,
-                   BOTTOMRIGHT: 236 73,
+      SCREENRECT = UPPERLEFT: 172 40,
+                   BOTTOMRIGHT: 246 73,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsBuilt";
       STATUS = ENABLED+WRAP_CENTERED;
@@ -243,8 +243,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 236 40,
-                   BOTTOMRIGHT: 306 73,
+      SCREENRECT = UPPERLEFT: 246 40,
+                   BOTTOMRIGHT: 319 73,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsLost";
       STATUS = ENABLED+WRAP_CENTERED;
@@ -292,8 +292,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 306 40,
-                   BOTTOMRIGHT: 376 73,
+      SCREENRECT = UPPERLEFT: 319 40,
+                   BOTTOMRIGHT: 393 73,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsDestroyed";
       STATUS = ENABLED+WRAP_CENTERED;
@@ -341,8 +341,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 376 40,
-                   BOTTOMRIGHT: 446 73,
+      SCREENRECT = UPPERLEFT: 393 40,
+                   BOTTOMRIGHT: 466 73,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsConstructed";
       STATUS = ENABLED+WRAP_CENTERED;
@@ -390,8 +390,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 446 40,
-                   BOTTOMRIGHT: 516 73,
+      SCREENRECT = UPPERLEFT: 466 40,
+                   BOTTOMRIGHT: 539 73,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsLost";
       STATUS = ENABLED+WRAP_CENTERED;
@@ -439,8 +439,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 586 40,
-                   BOTTOMRIGHT: 656 73,
+      SCREENRECT = UPPERLEFT: 613 40,
+                   BOTTOMRIGHT: 686 73,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextSuppliesCollected";
       STATUS = ENABLED+WRAP_CENTERED;
@@ -488,8 +488,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 516 40,
-                   BOTTOMRIGHT: 586 73,
+      SCREENRECT = UPPERLEFT: 539 40,
+                   BOTTOMRIGHT: 613 73,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsDestroyed";
       STATUS = ENABLED+WRAP_CENTERED;
@@ -537,8 +537,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = ENTRYFIELD;
-      SCREENRECT = UPPERLEFT: 57 486,
-                   BOTTOMRIGHT: 701 508,
+      SCREENRECT = UPPERLEFT: 33 489,
+                   BOTTOMRIGHT: 732 511,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:TextEntryChat";
       STATUS = ENABLED+IMAGE;
@@ -590,8 +590,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 705 486,
-                   BOTTOMRIGHT: 743 508,
+      SCREENRECT = UPPERLEFT: 736 489,
+                   BOTTOMRIGHT: 767 511,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:ButtonEmote";
       STATUS = ENABLED+IMAGE+NOFOCUS;
@@ -637,8 +637,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = SCROLLLISTBOX;
-      SCREENRECT = UPPERLEFT: 61 427,
-                   BOTTOMRIGHT: 742 480,
+      SCREENRECT = UPPERLEFT: 33 427,
+                   BOTTOMRIGHT: 767 480,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:ListboxChatWindowScoreScreen";
       STATUS = ENABLED+NOFOCUS;
@@ -800,8 +800,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = SCROLLLISTBOX;
-      SCREENRECT = UPPERLEFT: 61 427,
-                   BOTTOMRIGHT: 742 480,
+      SCREENRECT = UPPERLEFT: 33 427,
+                   BOTTOMRIGHT: 767 480,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:ListboxWarschoolAdvice";
       STATUS = ENABLED+IMAGE+NOINPUT;
@@ -902,8 +902,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = USER;
-      SCREENRECT = UPPERLEFT: 170 80,
-                   BOTTOMRIGHT: 231 129,
+      SCREENRECT = UPPERLEFT: 179 80,
+                   BOTTOMRIGHT: 240 129,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:CameoUnitsCreated";
       STATUS = ENABLED+IMAGE;
@@ -949,8 +949,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = USER;
-      SCREENRECT = UPPERLEFT: 240 80,
-                   BOTTOMRIGHT: 301 129,
+      SCREENRECT = UPPERLEFT: 252 80,
+                   BOTTOMRIGHT: 313 129,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:CameoUnitsLost";
       STATUS = ENABLED+IMAGE;
@@ -996,8 +996,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = USER;
-      SCREENRECT = UPPERLEFT: 310 80,
-                   BOTTOMRIGHT: 371 129,
+      SCREENRECT = UPPERLEFT: 325 80,
+                   BOTTOMRIGHT: 386 129,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:CameoUnitsDestroyed";
       STATUS = ENABLED+IMAGE;
@@ -1043,8 +1043,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = USER;
-      SCREENRECT = UPPERLEFT: 380 80,
-                   BOTTOMRIGHT: 441 129,
+      SCREENRECT = UPPERLEFT: 399 80,
+                   BOTTOMRIGHT: 460 129,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:CameoBuildingCreated";
       STATUS = ENABLED+IMAGE;
@@ -1090,8 +1090,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = USER;
-      SCREENRECT = UPPERLEFT: 450 80,
-                   BOTTOMRIGHT: 511 129,
+      SCREENRECT = UPPERLEFT: 472 80,
+                   BOTTOMRIGHT: 533 129,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:CameoBuildingLost";
       STATUS = ENABLED+IMAGE;
@@ -1137,8 +1137,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = USER;
-      SCREENRECT = UPPERLEFT: 520 80,
-                   BOTTOMRIGHT: 581 129,
+      SCREENRECT = UPPERLEFT: 546 80,
+                   BOTTOMRIGHT: 607 129,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:CameoBuildingDestroyed";
       STATUS = ENABLED+IMAGE;
@@ -1184,8 +1184,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = USER;
-      SCREENRECT = UPPERLEFT: 590 80,
-                   BOTTOMRIGHT: 651 129,
+      SCREENRECT = UPPERLEFT: 619 80,
+                   BOTTOMRIGHT: 680 129,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:CameoSuppliesCollected";
       STATUS = ENABLED+IMAGE;
@@ -1231,8 +1231,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 73 402,
-                   BOTTOMRIGHT: 735 426,
+      SCREENRECT = UPPERLEFT: 33 402,
+                   BOTTOMRIGHT: 767 426,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextWarSchool";
       STATUS = ENABLED+WRAP_CENTERED;
@@ -1282,8 +1282,8 @@ WINDOW
   CHILD
   WINDOW
     WINDOWTYPE = PUSHBUTTON;
-    SCREENRECT = UPPERLEFT: 623 516,
-                 BOTTOMRIGHT: 753 553,
+    SCREENRECT = UPPERLEFT: 588 519,
+                 BOTTOMRIGHT: 767 556,
                  CREATIONRESOLUTION: 800 600;
     NAME = "ScoreScreen.wnd:ButtonOk";
     STATUS = ENABLED+IMAGE;
@@ -1330,8 +1330,8 @@ WINDOW
   CHILD
   WINDOW
     WINDOWTYPE = PUSHBUTTON;
-    SCREENRECT = UPPERLEFT: 247 516,
-                 BOTTOMRIGHT: 424 553,
+    SCREENRECT = UPPERLEFT: 218 519,
+                 BOTTOMRIGHT: 397 556,
                  CREATIONRESOLUTION: 800 600;
     NAME = "ScoreScreen.wnd:ButtonBuddy";
     STATUS = ENABLED+HIDDEN+IMAGE;
@@ -1378,8 +1378,8 @@ WINDOW
   CHILD
   WINDOW
     WINDOWTYPE = PUSHBUTTON;
-    SCREENRECT = UPPERLEFT: 435 516,
-                 BOTTOMRIGHT: 612 553,
+    SCREENRECT = UPPERLEFT: 403 519,
+                 BOTTOMRIGHT: 582 556,
                  CREATIONRESOLUTION: 800 600;
     NAME = "ScoreScreen.wnd:ButtonContinue";
     STATUS = ENABLED+IMAGE;
@@ -1426,8 +1426,8 @@ WINDOW
   CHILD
   WINDOW
     WINDOWTYPE = PUSHBUTTON;
-    SCREENRECT = UPPERLEFT: 59 516,
-                 BOTTOMRIGHT: 236 553,
+    SCREENRECT = UPPERLEFT: 33 519,
+                 BOTTOMRIGHT: 212 556,
                  CREATIONRESOLUTION: 800 600;
     NAME = "ScoreScreen.wnd:ButtonSaveReplay";
     STATUS = ENABLED+IMAGE;
@@ -1520,8 +1520,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 375 156,
-                   BOTTOMRIGHT: 445 178,
+      SCREENRECT = UPPERLEFT: 392 156,
+                   BOTTOMRIGHT: 465 178,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsBuilt1";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -1569,8 +1569,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 56 155,
-                   BOTTOMRIGHT: 165 177,
+      SCREENRECT = UPPERLEFT: 57 155,
+                   BOTTOMRIGHT: 171 177,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextPlayer1";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -1618,8 +1618,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 165 156,
-                   BOTTOMRIGHT: 235 178,
+      SCREENRECT = UPPERLEFT: 171 156,
+                   BOTTOMRIGHT: 245 178,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsBuilt1";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -1667,8 +1667,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 235 156,
-                   BOTTOMRIGHT: 305 178,
+      SCREENRECT = UPPERLEFT: 245 156,
+                   BOTTOMRIGHT: 318 178,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsLost1";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -1716,8 +1716,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 305 156,
-                   BOTTOMRIGHT: 375 178,
+      SCREENRECT = UPPERLEFT: 318 156,
+                   BOTTOMRIGHT: 392 178,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsDestroyed1";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -1765,8 +1765,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 515 156,
-                   BOTTOMRIGHT: 585 178,
+      SCREENRECT = UPPERLEFT: 538 156,
+                   BOTTOMRIGHT: 612 178,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsDestroyed1";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -1814,8 +1814,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 445 156,
-                   BOTTOMRIGHT: 515 178,
+      SCREENRECT = UPPERLEFT: 465 156,
+                   BOTTOMRIGHT: 538 178,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsLost1";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -1863,8 +1863,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 585 156,
-                   BOTTOMRIGHT: 655 178,
+      SCREENRECT = UPPERLEFT: 612 156,
+                   BOTTOMRIGHT: 685 178,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextResources1";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -1912,8 +1912,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 235 178,
-                   BOTTOMRIGHT: 305 200,
+      SCREENRECT = UPPERLEFT: 245 178,
+                   BOTTOMRIGHT: 318 200,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsLost2";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -1961,8 +1961,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 165 178,
-                   BOTTOMRIGHT: 235 200,
+      SCREENRECT = UPPERLEFT: 171 178,
+                   BOTTOMRIGHT: 245 200,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsBuilt2";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -2010,8 +2010,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 56 177,
-                   BOTTOMRIGHT: 165 199,
+      SCREENRECT = UPPERLEFT: 57 177,
+                   BOTTOMRIGHT: 171 199,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextPlayer2";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -2059,8 +2059,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 305 178,
-                   BOTTOMRIGHT: 375 200,
+      SCREENRECT = UPPERLEFT: 318 178,
+                   BOTTOMRIGHT: 392 200,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsDestroyed2";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -2108,8 +2108,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 445 178,
-                   BOTTOMRIGHT: 515 200,
+      SCREENRECT = UPPERLEFT: 465 178,
+                   BOTTOMRIGHT: 538 200,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsLost2";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -2157,8 +2157,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 515 178,
-                   BOTTOMRIGHT: 585 200,
+      SCREENRECT = UPPERLEFT: 538 178,
+                   BOTTOMRIGHT: 612 200,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsDestroyed2";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -2206,8 +2206,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 585 178,
-                   BOTTOMRIGHT: 655 200,
+      SCREENRECT = UPPERLEFT: 612 178,
+                   BOTTOMRIGHT: 685 200,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextResources2";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -2255,8 +2255,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 375 178,
-                   BOTTOMRIGHT: 445 200,
+      SCREENRECT = UPPERLEFT: 392 178,
+                   BOTTOMRIGHT: 465 200,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsBuilt2";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -2304,8 +2304,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 375 200,
-                   BOTTOMRIGHT: 445 223,
+      SCREENRECT = UPPERLEFT: 392 200,
+                   BOTTOMRIGHT: 465 223,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsBuilt3";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -2353,8 +2353,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 56 199,
-                   BOTTOMRIGHT: 165 221,
+      SCREENRECT = UPPERLEFT: 57 199,
+                   BOTTOMRIGHT: 171 221,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextPlayer3";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -2402,8 +2402,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 165 200,
-                   BOTTOMRIGHT: 235 223,
+      SCREENRECT = UPPERLEFT: 171 200,
+                   BOTTOMRIGHT: 245 223,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsBuilt3";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -2451,8 +2451,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 235 200,
-                   BOTTOMRIGHT: 305 223,
+      SCREENRECT = UPPERLEFT: 245 200,
+                   BOTTOMRIGHT: 318 223,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsLost3";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -2500,8 +2500,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 305 200,
-                   BOTTOMRIGHT: 375 223,
+      SCREENRECT = UPPERLEFT: 318 200,
+                   BOTTOMRIGHT: 392 223,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsDestroyed3";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -2549,8 +2549,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 515 200,
-                   BOTTOMRIGHT: 585 223,
+      SCREENRECT = UPPERLEFT: 538 200,
+                   BOTTOMRIGHT: 612 223,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsDestroyed3";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -2598,8 +2598,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 445 200,
-                   BOTTOMRIGHT: 515 223,
+      SCREENRECT = UPPERLEFT: 465 200,
+                   BOTTOMRIGHT: 538 223,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsLost3";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -2647,8 +2647,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 585 200,
-                   BOTTOMRIGHT: 655 223,
+      SCREENRECT = UPPERLEFT: 612 200,
+                   BOTTOMRIGHT: 685 223,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextResources3";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -2696,8 +2696,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 375 223,
-                   BOTTOMRIGHT: 445 245,
+      SCREENRECT = UPPERLEFT: 392 223,
+                   BOTTOMRIGHT: 465 245,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsBuilt4";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -2745,8 +2745,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 56 221,
-                   BOTTOMRIGHT: 165 243,
+      SCREENRECT = UPPERLEFT: 57 221,
+                   BOTTOMRIGHT: 171 243,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextPlayer4";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -2794,8 +2794,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 165 223,
-                   BOTTOMRIGHT: 235 245,
+      SCREENRECT = UPPERLEFT: 171 223,
+                   BOTTOMRIGHT: 245 245,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsBuilt4";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -2843,8 +2843,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 235 223,
-                   BOTTOMRIGHT: 305 245,
+      SCREENRECT = UPPERLEFT: 245 223,
+                   BOTTOMRIGHT: 318 245,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsLost4";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -2892,8 +2892,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 305 223,
-                   BOTTOMRIGHT: 375 245,
+      SCREENRECT = UPPERLEFT: 318 223,
+                   BOTTOMRIGHT: 392 245,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsDestroyed4";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -2941,8 +2941,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 515 223,
-                   BOTTOMRIGHT: 585 245,
+      SCREENRECT = UPPERLEFT: 538 223,
+                   BOTTOMRIGHT: 612 245,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsDestroyed4";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -2990,8 +2990,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 445 223,
-                   BOTTOMRIGHT: 515 245,
+      SCREENRECT = UPPERLEFT: 465 223,
+                   BOTTOMRIGHT: 538 245,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsLost4";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -3039,8 +3039,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 585 223,
-                   BOTTOMRIGHT: 655 245,
+      SCREENRECT = UPPERLEFT: 612 223,
+                   BOTTOMRIGHT: 685 245,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextResources4";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -3088,8 +3088,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 375 245,
-                   BOTTOMRIGHT: 445 268,
+      SCREENRECT = UPPERLEFT: 392 245,
+                   BOTTOMRIGHT: 465 268,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsBuilt5";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -3137,8 +3137,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 165 245,
-                   BOTTOMRIGHT: 235 268,
+      SCREENRECT = UPPERLEFT: 171 245,
+                   BOTTOMRIGHT: 245 268,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsBuilt5";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -3186,8 +3186,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 56 243,
-                   BOTTOMRIGHT: 165 265,
+      SCREENRECT = UPPERLEFT: 57 243,
+                   BOTTOMRIGHT: 171 265,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextPlayer5";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -3235,8 +3235,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 235 245,
-                   BOTTOMRIGHT: 305 268,
+      SCREENRECT = UPPERLEFT: 245 245,
+                   BOTTOMRIGHT: 318 268,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsLost5";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -3284,8 +3284,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 305 245,
-                   BOTTOMRIGHT: 375 268,
+      SCREENRECT = UPPERLEFT: 318 245,
+                   BOTTOMRIGHT: 392 268,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsDestroyed5";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -3333,8 +3333,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 515 245,
-                   BOTTOMRIGHT: 585 268,
+      SCREENRECT = UPPERLEFT: 538 245,
+                   BOTTOMRIGHT: 612 268,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsDestroyed5";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -3382,8 +3382,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 445 245,
-                   BOTTOMRIGHT: 515 268,
+      SCREENRECT = UPPERLEFT: 465 245,
+                   BOTTOMRIGHT: 538 268,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsLost5";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -3431,8 +3431,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 585 245,
-                   BOTTOMRIGHT: 655 268,
+      SCREENRECT = UPPERLEFT: 612 245,
+                   BOTTOMRIGHT: 685 268,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextResources5";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -3480,8 +3480,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 375 267,
-                   BOTTOMRIGHT: 445 289,
+      SCREENRECT = UPPERLEFT: 392 267,
+                   BOTTOMRIGHT: 465 289,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsBuilt6";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -3529,8 +3529,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 56 265,
-                   BOTTOMRIGHT: 165 287,
+      SCREENRECT = UPPERLEFT: 57 265,
+                   BOTTOMRIGHT: 171 287,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextPlayer6";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -3578,8 +3578,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 165 267,
-                   BOTTOMRIGHT: 235 289,
+      SCREENRECT = UPPERLEFT: 171 267,
+                   BOTTOMRIGHT: 245 289,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsBuilt6";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -3627,8 +3627,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 235 267,
-                   BOTTOMRIGHT: 305 289,
+      SCREENRECT = UPPERLEFT: 245 267,
+                   BOTTOMRIGHT: 318 289,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsLost6";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -3676,8 +3676,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 305 267,
-                   BOTTOMRIGHT: 375 289,
+      SCREENRECT = UPPERLEFT: 318 267,
+                   BOTTOMRIGHT: 392 289,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsDestroyed6";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -3725,8 +3725,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 515 267,
-                   BOTTOMRIGHT: 585 289,
+      SCREENRECT = UPPERLEFT: 538 267,
+                   BOTTOMRIGHT: 612 289,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsDestroyed6";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -3774,8 +3774,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 445 267,
-                   BOTTOMRIGHT: 515 289,
+      SCREENRECT = UPPERLEFT: 465 267,
+                   BOTTOMRIGHT: 538 289,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsLost6";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -3823,8 +3823,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 585 267,
-                   BOTTOMRIGHT: 655 289,
+      SCREENRECT = UPPERLEFT: 612 267,
+                   BOTTOMRIGHT: 685 289,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextResources6";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -3872,8 +3872,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 375 377,
-                   BOTTOMRIGHT: 445 400,
+      SCREENRECT = UPPERLEFT: 392 377,
+                   BOTTOMRIGHT: 465 400,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsBuilt11";
       STATUS = HIDDEN+ENABLED+NOINPUT+NOFOCUS;
@@ -3921,8 +3921,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 375 355,
-                   BOTTOMRIGHT: 445 378,
+      SCREENRECT = UPPERLEFT: 392 355,
+                   BOTTOMRIGHT: 465 378,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsBuilt10";
       STATUS = HIDDEN+ENABLED+NOINPUT+NOFOCUS;
@@ -3970,8 +3970,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 375 333,
-                   BOTTOMRIGHT: 445 356,
+      SCREENRECT = UPPERLEFT: 392 333,
+                   BOTTOMRIGHT: 465 356,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsBuilt9";
       STATUS = HIDDEN+ENABLED+NOINPUT+NOFOCUS;
@@ -4019,8 +4019,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 375 311,
-                   BOTTOMRIGHT: 445 334,
+      SCREENRECT = UPPERLEFT: 392 311,
+                   BOTTOMRIGHT: 465 334,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsBuilt8";
       STATUS = HIDDEN+ENABLED+NOINPUT+NOFOCUS;
@@ -4068,8 +4068,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 375 289,
-                   BOTTOMRIGHT: 445 312,
+      SCREENRECT = UPPERLEFT: 392 289,
+                   BOTTOMRIGHT: 465 312,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsBuilt7";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -4117,8 +4117,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 56 375,
-                   BOTTOMRIGHT: 165 397,
+      SCREENRECT = UPPERLEFT: 57 375,
+                   BOTTOMRIGHT: 171 397,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextPlayer11";
       STATUS = HIDDEN+ENABLED+NOINPUT+NOFOCUS;
@@ -4166,8 +4166,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 56 353,
-                   BOTTOMRIGHT: 165 375,
+      SCREENRECT = UPPERLEFT: 57 353,
+                   BOTTOMRIGHT: 171 375,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextPlayer10";
       STATUS = HIDDEN+ENABLED+NOINPUT+NOFOCUS;
@@ -4215,8 +4215,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 56 331,
-                   BOTTOMRIGHT: 165 353,
+      SCREENRECT = UPPERLEFT: 57 331,
+                   BOTTOMRIGHT: 171 353,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextPlayer9";
       STATUS = HIDDEN+ENABLED+NOINPUT+NOFOCUS;
@@ -4264,8 +4264,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 56 309,
-                   BOTTOMRIGHT: 165 331,
+      SCREENRECT = UPPERLEFT: 57 309,
+                   BOTTOMRIGHT: 171 331,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextPlayer8";
       STATUS = HIDDEN+ENABLED+NOINPUT+NOFOCUS;
@@ -4313,8 +4313,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 56 287,
-                   BOTTOMRIGHT: 165 309,
+      SCREENRECT = UPPERLEFT: 57 287,
+                   BOTTOMRIGHT: 171 309,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextPlayer7";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -4362,8 +4362,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 165 377,
-                   BOTTOMRIGHT: 235 400,
+      SCREENRECT = UPPERLEFT: 171 377,
+                   BOTTOMRIGHT: 245 400,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsBuilt11";
       STATUS = HIDDEN+ENABLED+NOINPUT+NOFOCUS;
@@ -4411,8 +4411,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 165 355,
-                   BOTTOMRIGHT: 235 378,
+      SCREENRECT = UPPERLEFT: 171 355,
+                   BOTTOMRIGHT: 245 378,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsBuilt10";
       STATUS = HIDDEN+ENABLED+NOINPUT+NOFOCUS;
@@ -4460,8 +4460,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 165 333,
-                   BOTTOMRIGHT: 235 356,
+      SCREENRECT = UPPERLEFT: 171 333,
+                   BOTTOMRIGHT: 245 356,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsBuilt9";
       STATUS = HIDDEN+ENABLED+NOINPUT+NOFOCUS;
@@ -4509,8 +4509,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 165 311,
-                   BOTTOMRIGHT: 235 334,
+      SCREENRECT = UPPERLEFT: 171 311,
+                   BOTTOMRIGHT: 245 334,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsBuilt8";
       STATUS = HIDDEN+ENABLED+NOINPUT+NOFOCUS;
@@ -4558,8 +4558,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 165 289,
-                   BOTTOMRIGHT: 235 312,
+      SCREENRECT = UPPERLEFT: 171 289,
+                   BOTTOMRIGHT: 245 312,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsBuilt7";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -4607,8 +4607,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 235 377,
-                   BOTTOMRIGHT: 305 400,
+      SCREENRECT = UPPERLEFT: 245 377,
+                   BOTTOMRIGHT: 318 400,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsLost11";
       STATUS = HIDDEN+ENABLED+NOINPUT+NOFOCUS;
@@ -4656,8 +4656,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 235 355,
-                   BOTTOMRIGHT: 305 378,
+      SCREENRECT = UPPERLEFT: 245 355,
+                   BOTTOMRIGHT: 318 378,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsLost10";
       STATUS = HIDDEN+ENABLED+NOINPUT+NOFOCUS;
@@ -4705,8 +4705,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 235 333,
-                   BOTTOMRIGHT: 305 356,
+      SCREENRECT = UPPERLEFT: 245 333,
+                   BOTTOMRIGHT: 318 356,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsLost9";
       STATUS = HIDDEN+ENABLED+NOINPUT+NOFOCUS;
@@ -4754,8 +4754,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 235 311,
-                   BOTTOMRIGHT: 305 334,
+      SCREENRECT = UPPERLEFT: 245 311,
+                   BOTTOMRIGHT: 318 334,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsLost8";
       STATUS = HIDDEN+ENABLED+NOINPUT+NOFOCUS;
@@ -4803,8 +4803,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 235 289,
-                   BOTTOMRIGHT: 305 312,
+      SCREENRECT = UPPERLEFT: 245 289,
+                   BOTTOMRIGHT: 318 312,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsLost7";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -4852,8 +4852,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 305 377,
-                   BOTTOMRIGHT: 375 400,
+      SCREENRECT = UPPERLEFT: 318 377,
+                   BOTTOMRIGHT: 392 400,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsDestroyed11";
       STATUS = HIDDEN+ENABLED+NOINPUT+NOFOCUS;
@@ -4901,8 +4901,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 305 355,
-                   BOTTOMRIGHT: 375 378,
+      SCREENRECT = UPPERLEFT: 318 355,
+                   BOTTOMRIGHT: 392 378,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsDestroyed10";
       STATUS = HIDDEN+ENABLED+NOINPUT+NOFOCUS;
@@ -4950,8 +4950,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 305 333,
-                   BOTTOMRIGHT: 375 356,
+      SCREENRECT = UPPERLEFT: 318 333,
+                   BOTTOMRIGHT: 392 356,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsDestroyed9";
       STATUS = HIDDEN+ENABLED+NOINPUT+NOFOCUS;
@@ -4999,8 +4999,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 305 311,
-                   BOTTOMRIGHT: 375 334,
+      SCREENRECT = UPPERLEFT: 318 311,
+                   BOTTOMRIGHT: 392 334,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsDestroyed8";
       STATUS = HIDDEN+ENABLED+NOINPUT+NOFOCUS;
@@ -5048,8 +5048,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 305 289,
-                   BOTTOMRIGHT: 375 312,
+      SCREENRECT = UPPERLEFT: 318 289,
+                   BOTTOMRIGHT: 392 312,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsDestroyed7";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -5097,8 +5097,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 515 377,
-                   BOTTOMRIGHT: 585 400,
+      SCREENRECT = UPPERLEFT: 538 377,
+                   BOTTOMRIGHT: 612 400,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsDestroyed11";
       STATUS = HIDDEN+ENABLED+NOINPUT+NOFOCUS;
@@ -5146,8 +5146,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 515 355,
-                   BOTTOMRIGHT: 585 378,
+      SCREENRECT = UPPERLEFT: 538 355,
+                   BOTTOMRIGHT: 612 378,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsDestroyed10";
       STATUS = HIDDEN+ENABLED+NOINPUT+NOFOCUS;
@@ -5195,8 +5195,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 515 333,
-                   BOTTOMRIGHT: 585 356,
+      SCREENRECT = UPPERLEFT: 538 333,
+                   BOTTOMRIGHT: 612 356,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsDestroyed9";
       STATUS = HIDDEN+ENABLED+NOINPUT+NOFOCUS;
@@ -5244,8 +5244,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 515 311,
-                   BOTTOMRIGHT: 585 334,
+      SCREENRECT = UPPERLEFT: 538 311,
+                   BOTTOMRIGHT: 612 334,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsDestroyed8";
       STATUS = HIDDEN+ENABLED+NOINPUT+NOFOCUS;
@@ -5293,8 +5293,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 515 289,
-                   BOTTOMRIGHT: 585 312,
+      SCREENRECT = UPPERLEFT: 538 289,
+                   BOTTOMRIGHT: 612 312,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsDestroyed7";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -5342,8 +5342,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 445 377,
-                   BOTTOMRIGHT: 515 400,
+      SCREENRECT = UPPERLEFT: 465 377,
+                   BOTTOMRIGHT: 538 400,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsLost11";
       STATUS = HIDDEN+ENABLED+NOINPUT+NOFOCUS;
@@ -5391,8 +5391,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 445 355,
-                   BOTTOMRIGHT: 515 378,
+      SCREENRECT = UPPERLEFT: 465 355,
+                   BOTTOMRIGHT: 538 378,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsLost10";
       STATUS = HIDDEN+ENABLED+NOINPUT+NOFOCUS;
@@ -5440,8 +5440,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 445 333,
-                   BOTTOMRIGHT: 515 356,
+      SCREENRECT = UPPERLEFT: 465 333,
+                   BOTTOMRIGHT: 538 356,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsLost9";
       STATUS = HIDDEN+ENABLED+NOINPUT+NOFOCUS;
@@ -5489,8 +5489,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 445 311,
-                   BOTTOMRIGHT: 515 334,
+      SCREENRECT = UPPERLEFT: 465 311,
+                   BOTTOMRIGHT: 538 334,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsLost8";
       STATUS = HIDDEN+ENABLED+NOINPUT+NOFOCUS;
@@ -5538,8 +5538,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 445 289,
-                   BOTTOMRIGHT: 515 312,
+      SCREENRECT = UPPERLEFT: 465 289,
+                   BOTTOMRIGHT: 538 312,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsLost7";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -5587,8 +5587,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 585 377,
-                   BOTTOMRIGHT: 655 400,
+      SCREENRECT = UPPERLEFT: 612 377,
+                   BOTTOMRIGHT: 685 400,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextResources11";
       STATUS = HIDDEN+ENABLED+NOINPUT+NOFOCUS;
@@ -5636,8 +5636,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 585 355,
-                   BOTTOMRIGHT: 655 378,
+      SCREENRECT = UPPERLEFT: 612 355,
+                   BOTTOMRIGHT: 685 378,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextResources10";
       STATUS = HIDDEN+ENABLED+NOINPUT+NOFOCUS;
@@ -5685,8 +5685,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 585 333,
-                   BOTTOMRIGHT: 655 356,
+      SCREENRECT = UPPERLEFT: 612 333,
+                   BOTTOMRIGHT: 685 356,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextResources9";
       STATUS = HIDDEN+ENABLED+NOINPUT+NOFOCUS;
@@ -5734,8 +5734,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 585 311,
-                   BOTTOMRIGHT: 655 334,
+      SCREENRECT = UPPERLEFT: 612 311,
+                   BOTTOMRIGHT: 685 334,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextResources8";
       STATUS = HIDDEN+ENABLED+NOINPUT+NOFOCUS;
@@ -5783,8 +5783,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 585 289,
-                   BOTTOMRIGHT: 655 312,
+      SCREENRECT = UPPERLEFT: 612 289,
+                   BOTTOMRIGHT: 685 312,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextResources7";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -5832,8 +5832,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 445 133,
-                   BOTTOMRIGHT: 515 156,
+      SCREENRECT = UPPERLEFT: 465 133,
+                   BOTTOMRIGHT: 538 156,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsLost0";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -5881,8 +5881,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 56 133,
-                   BOTTOMRIGHT: 165 155,
+      SCREENRECT = UPPERLEFT: 57 133,
+                   BOTTOMRIGHT: 171 155,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextPlayer0";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -5930,8 +5930,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 165 133,
-                   BOTTOMRIGHT: 235 156,
+      SCREENRECT = UPPERLEFT: 171 133,
+                   BOTTOMRIGHT: 245 156,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsBuilt0";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -5979,8 +5979,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 235 133,
-                   BOTTOMRIGHT: 305 156,
+      SCREENRECT = UPPERLEFT: 245 133,
+                   BOTTOMRIGHT: 318 156,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsLost0";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -6028,8 +6028,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 305 133,
-                   BOTTOMRIGHT: 375 156,
+      SCREENRECT = UPPERLEFT: 318 133,
+                   BOTTOMRIGHT: 392 156,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextUnitsDestroyed0";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -6077,8 +6077,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 515 133,
-                   BOTTOMRIGHT: 585 156,
+      SCREENRECT = UPPERLEFT: 538 133,
+                   BOTTOMRIGHT: 612 156,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsDestroyed0";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -6126,8 +6126,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 585 133,
-                   BOTTOMRIGHT: 655 156,
+      SCREENRECT = UPPERLEFT: 612 133,
+                   BOTTOMRIGHT: 685 156,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextResources0";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -6175,8 +6175,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 375 133,
-                   BOTTOMRIGHT: 445 156,
+      SCREENRECT = UPPERLEFT: 392 133,
+                   BOTTOMRIGHT: 465 156,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextBuildingsBuilt0";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -6224,8 +6224,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 169 133,
-                   BOTTOMRIGHT: 653 156,
+      SCREENRECT = UPPERLEFT: 176 133,
+                   BOTTOMRIGHT: 683 156,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextObserver0";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -6273,8 +6273,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 169 156,
-                   BOTTOMRIGHT: 653 178,
+      SCREENRECT = UPPERLEFT: 176 156,
+                   BOTTOMRIGHT: 683 178,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextObserver1";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -6322,8 +6322,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 169 178,
-                   BOTTOMRIGHT: 653 200,
+      SCREENRECT = UPPERLEFT: 176 178,
+                   BOTTOMRIGHT: 683 200,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextObserver2";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -6371,8 +6371,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 169 200,
-                   BOTTOMRIGHT: 653 223,
+      SCREENRECT = UPPERLEFT: 176 200,
+                   BOTTOMRIGHT: 683 223,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextObserver3";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -6420,8 +6420,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 169 223,
-                   BOTTOMRIGHT: 653 245,
+      SCREENRECT = UPPERLEFT: 176 223,
+                   BOTTOMRIGHT: 683 245,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextObserver4";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -6469,8 +6469,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 169 245,
-                   BOTTOMRIGHT: 653 268,
+      SCREENRECT = UPPERLEFT: 176 245,
+                   BOTTOMRIGHT: 683 268,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextObserver5";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -6518,8 +6518,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 169 267,
-                   BOTTOMRIGHT: 653 289,
+      SCREENRECT = UPPERLEFT: 176 267,
+                   BOTTOMRIGHT: 683 289,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextObserver6";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -6567,8 +6567,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 169 377,
-                   BOTTOMRIGHT: 653 400,
+      SCREENRECT = UPPERLEFT: 176 377,
+                   BOTTOMRIGHT: 683 400,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextObserver11";
       STATUS = HIDDEN+ENABLED+NOINPUT+NOFOCUS;
@@ -6616,8 +6616,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 169 355,
-                   BOTTOMRIGHT: 653 378,
+      SCREENRECT = UPPERLEFT: 176 355,
+                   BOTTOMRIGHT: 683 378,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextObserver10";
       STATUS = HIDDEN+ENABLED+NOINPUT+NOFOCUS;
@@ -6665,8 +6665,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 169 333,
-                   BOTTOMRIGHT: 653 356,
+      SCREENRECT = UPPERLEFT: 176 333,
+                   BOTTOMRIGHT: 683 356,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextObserver9";
       STATUS = HIDDEN+ENABLED+NOINPUT+NOFOCUS;
@@ -6714,8 +6714,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 169 311,
-                   BOTTOMRIGHT: 653 334,
+      SCREENRECT = UPPERLEFT: 176 311,
+                   BOTTOMRIGHT: 683 334,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextObserver8";
       STATUS = HIDDEN+ENABLED+NOINPUT+NOFOCUS;
@@ -6763,8 +6763,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 169 289,
-                   BOTTOMRIGHT: 653 312,
+      SCREENRECT = UPPERLEFT: 176 289,
+                   BOTTOMRIGHT: 683 312,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:StaticTextObserver7";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -6812,8 +6812,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 689 136,
-                   BOTTOMRIGHT: 705 152,
+      SCREENRECT = UPPERLEFT: 721 136,
+                   BOTTOMRIGHT: 737 152,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:ButtonReport0";
       STATUS = ENABLED+IMAGE+HIDDEN;
@@ -6859,8 +6859,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 714 136,
-                   BOTTOMRIGHT: 730 152,
+      SCREENRECT = UPPERLEFT: 747 136,
+                   BOTTOMRIGHT: 763 152,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:ButtonBlock0";
       STATUS = ENABLED+IMAGE+HIDDEN;
@@ -6906,8 +6906,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 689 158,
-                   BOTTOMRIGHT: 705 174,
+      SCREENRECT = UPPERLEFT: 721 158,
+                   BOTTOMRIGHT: 737 174,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:ButtonReport1";
       STATUS = ENABLED+IMAGE+HIDDEN;
@@ -6953,8 +6953,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 714 158,
-                   BOTTOMRIGHT: 730 174,
+      SCREENRECT = UPPERLEFT: 747 158,
+                   BOTTOMRIGHT: 763 174,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:ButtonBlock1";
       STATUS = ENABLED+IMAGE+HIDDEN;
@@ -7000,8 +7000,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 689 180,
-                   BOTTOMRIGHT: 705 196,
+      SCREENRECT = UPPERLEFT: 721 180,
+                   BOTTOMRIGHT: 737 196,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:ButtonReport2";
       STATUS = ENABLED+IMAGE+HIDDEN;
@@ -7047,8 +7047,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 714 180,
-                   BOTTOMRIGHT: 730 196,
+      SCREENRECT = UPPERLEFT: 747 180,
+                   BOTTOMRIGHT: 763 196,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:ButtonBlock2";
       STATUS = ENABLED+IMAGE+HIDDEN;
@@ -7094,8 +7094,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 689 202,
-                   BOTTOMRIGHT: 705 218,
+      SCREENRECT = UPPERLEFT: 721 202,
+                   BOTTOMRIGHT: 737 218,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:ButtonReport3";
       STATUS = ENABLED+IMAGE+HIDDEN;
@@ -7141,8 +7141,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 714 202,
-                   BOTTOMRIGHT: 730 218,
+      SCREENRECT = UPPERLEFT: 747 202,
+                   BOTTOMRIGHT: 763 218,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:ButtonBlock3";
       STATUS = ENABLED+IMAGE+HIDDEN;
@@ -7188,8 +7188,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 689 224,
-                   BOTTOMRIGHT: 705 240,
+      SCREENRECT = UPPERLEFT: 721 224,
+                   BOTTOMRIGHT: 737 240,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:ButtonReport4";
       STATUS = ENABLED+IMAGE+HIDDEN;
@@ -7235,8 +7235,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 714 224,
-                   BOTTOMRIGHT: 730 240,
+      SCREENRECT = UPPERLEFT: 747 224,
+                   BOTTOMRIGHT: 763 240,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:ButtonBlock4";
       STATUS = ENABLED+IMAGE+HIDDEN;
@@ -7282,8 +7282,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 689 246,
-                   BOTTOMRIGHT: 705 262,
+      SCREENRECT = UPPERLEFT: 721 246,
+                   BOTTOMRIGHT: 737 262,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:ButtonReport5";
       STATUS = ENABLED+IMAGE+HIDDEN;
@@ -7329,8 +7329,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 714 246,
-                   BOTTOMRIGHT: 730 262,
+      SCREENRECT = UPPERLEFT: 747 246,
+                   BOTTOMRIGHT: 763 262,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:ButtonBlock5";
       STATUS = ENABLED+IMAGE+HIDDEN;
@@ -7376,8 +7376,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 689 268,
-                   BOTTOMRIGHT: 705 284,
+      SCREENRECT = UPPERLEFT: 721 268,
+                   BOTTOMRIGHT: 737 284,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:ButtonReport6";
       STATUS = ENABLED+IMAGE+HIDDEN;
@@ -7423,8 +7423,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 714 268,
-                   BOTTOMRIGHT: 730 284,
+      SCREENRECT = UPPERLEFT: 747 268,
+                   BOTTOMRIGHT: 763 284,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:ButtonBlock6";
       STATUS = ENABLED+IMAGE+HIDDEN;
@@ -7470,8 +7470,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 689 378,
-                   BOTTOMRIGHT: 705 394,
+      SCREENRECT = UPPERLEFT: 721 378,
+                   BOTTOMRIGHT: 737 394,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:ButtonReport11";
       STATUS = ENABLED+IMAGE+HIDDEN;
@@ -7517,8 +7517,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 689 356,
-                   BOTTOMRIGHT: 705 372,
+      SCREENRECT = UPPERLEFT: 721 356,
+                   BOTTOMRIGHT: 737 372,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:ButtonReport10";
       STATUS = ENABLED+IMAGE+HIDDEN;
@@ -7564,8 +7564,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 689 334,
-                   BOTTOMRIGHT: 705 350,
+      SCREENRECT = UPPERLEFT: 721 334,
+                   BOTTOMRIGHT: 737 350,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:ButtonReport9";
       STATUS = ENABLED+IMAGE+HIDDEN;
@@ -7611,8 +7611,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 689 312,
-                   BOTTOMRIGHT: 705 328,
+      SCREENRECT = UPPERLEFT: 721 312,
+                   BOTTOMRIGHT: 737 328,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:ButtonReport8";
       STATUS = ENABLED+IMAGE+HIDDEN;
@@ -7658,8 +7658,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 689 290,
-                   BOTTOMRIGHT: 705 306,
+      SCREENRECT = UPPERLEFT: 721 290,
+                   BOTTOMRIGHT: 737 306,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:ButtonReport7";
       STATUS = ENABLED+IMAGE+HIDDEN;
@@ -7705,8 +7705,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 714 378,
-                   BOTTOMRIGHT: 730 394,
+      SCREENRECT = UPPERLEFT: 747 378,
+                   BOTTOMRIGHT: 763 394,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:ButtonBlock11";
       STATUS = ENABLED+IMAGE+HIDDEN;
@@ -7752,8 +7752,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 714 356,
-                   BOTTOMRIGHT: 730 372,
+      SCREENRECT = UPPERLEFT: 747 356,
+                   BOTTOMRIGHT: 763 372,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:ButtonBlock10";
       STATUS = ENABLED+IMAGE+HIDDEN;
@@ -7799,8 +7799,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 714 334,
-                   BOTTOMRIGHT: 730 350,
+      SCREENRECT = UPPERLEFT: 747 334,
+                   BOTTOMRIGHT: 763 350,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:ButtonBlock9";
       STATUS = ENABLED+IMAGE+HIDDEN;
@@ -7846,8 +7846,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 714 312,
-                   BOTTOMRIGHT: 730 328,
+      SCREENRECT = UPPERLEFT: 747 312,
+                   BOTTOMRIGHT: 763 328,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:ButtonBlock8";
       STATUS = ENABLED+IMAGE+HIDDEN;
@@ -7893,8 +7893,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 714 290,
-                   BOTTOMRIGHT: 730 306,
+      SCREENRECT = UPPERLEFT: 747 290,
+                   BOTTOMRIGHT: 763 306,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ScoreScreen.wnd:ButtonBlock7";
       STATUS = ENABLED+IMAGE+HIDDEN;

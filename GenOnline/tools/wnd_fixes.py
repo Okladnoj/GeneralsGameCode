@@ -278,6 +278,8 @@ FIXES = {
     "Window/Menus/SkirmishMapSelectMenu.wnd": _map_source_tabs("SkirmishMapSelectMenu"),
     # the logo centres on the button column (540 to 748), the logo image centres its wordmark
     "Window/Menus/MainMenu.wnd": {"MainMenu.wnd:Logo": (500, 16, 788, 110)},
+    # the score screen's four bottom buttons share one width, so Save Replay and Exit match when the middle two hide
+    "Window/Menus/ScoreScreen.wnd": {"ScoreScreen.wnd:ButtonSaveReplay": (70, 516, 227, 553), "ScoreScreen.wnd:ButtonBuddy": (238, 516, 395, 553), "ScoreScreen.wnd:ButtonContinue": (406, 516, 563, 553), "ScoreScreen.wnd:ButtonOk": (574, 516, 731, 553)},
     # the LAN lobby takes the grid of the online lobby: the games on the left, the players and the game info on the right, the
     # chat under both and the four buttons at the online button width
     "Window/Menus/LanLobbyMenu.wnd": {
@@ -344,10 +346,10 @@ GENERALS_FIXES = {
         "ScoreScreen.wnd:ListboxChatWindowScoreScreen": (69, 387, 735, 480),
         "ScoreScreen.wnd:TextEntryChat": (68, 488, 696, 513),
         "ScoreScreen.wnd:ButtonEmote": (700, 488, 736, 512),
-        "ScoreScreen.wnd:ButtonSaveReplay": (68, 518, 241, 554),
-        "ScoreScreen.wnd:ButtonBuddy": (252, 518, 425, 554),
-        "ScoreScreen.wnd:ButtonContinue": (436, 518, 609, 554),
-        "ScoreScreen.wnd:ButtonOk": (620, 518, 748, 554),
+        "ScoreScreen.wnd:ButtonSaveReplay": (68, 518, 230, 554),
+        "ScoreScreen.wnd:ButtonBuddy": (240, 518, 402, 554),
+        "ScoreScreen.wnd:ButtonContinue": (413, 518, 575, 554),
+        "ScoreScreen.wnd:ButtonOk": (586, 518, 748, 554),
     },
 }
 
