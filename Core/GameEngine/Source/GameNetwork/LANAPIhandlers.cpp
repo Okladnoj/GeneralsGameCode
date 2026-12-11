@@ -39,6 +39,7 @@
 #include "GameNetwork/LANAPI.h"
 #include "GameNetwork/LANAPICallbacks.h"
 #include "GameClient/MapUtil.h"
+#include <algorithm>
 
 void LANAPI::handleRequestLocations( LANMessage *msg, UnsignedInt senderIP )
 {
@@ -282,6 +283,18 @@ void LANAPI::handleRequestJoin( LANMessage *msg, UnsignedInt senderIP )
 		{
 			int player;
 			Bool canJoin = true;
+#if defined(GENONLINE)
+			// shortcut: a kept out player reads that the game is full, give it a reason of its own once no older client joins LAN games
+			if (std::find(m_keptOut.begin(), m_keptOut.end(), senderIP) != m_keptOut.end())
+			{
+				reply.messageType = LANMessage::MSG_JOIN_DENY;
+				lanWideStrCopy(reply.GameNotJoined.gameName, m_currentGame->getName().str(), ARRAY_SIZE(reply.GameNotJoined.gameName));
+				reply.GameNotJoined.reason = LANAPIInterface::RET_GAME_FULL;
+				reply.GameNotJoined.gameIP = m_localIP;
+				reply.GameNotJoined.playerIP = senderIP;
+				canJoin = false;
+			}
+#endif
 
 			// see if the CRCs match
 #if defined(RTS_DEBUG)

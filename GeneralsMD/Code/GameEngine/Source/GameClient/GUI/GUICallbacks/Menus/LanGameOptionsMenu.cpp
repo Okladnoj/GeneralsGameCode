@@ -29,6 +29,9 @@
 ///////////////////////////////////////////////////////////////////////////////////////
 #include "PreRTS.h"	// This must go first in EVERY cpp file in the GameEngine
 
+#include <algorithm>
+#include <string>
+
 
 #include "Common/PlayerTemplate.h"
 #include "Common/GameEngine.h"
@@ -60,6 +63,7 @@
 #include "GameClient/GameText.h"
 #include "GameNetwork/GUIUtil.h"
 #if defined(GENONLINE)
+#include "GameClient/GenOnlineLanLobby.h"
 #include "Common/PlayerTemplate.h"
 #include "GameClient/GenOnlineStartingCash.h"
 #include "GameNetwork/GenOnline/GenOnlineDefines.h"
@@ -791,12 +795,104 @@ static void handleLimitSuperweaponsClick()
   }
 }
 
+#if defined(GENONLINE)
+// GenOnline @feature arcticdolphin 11/12/2026 The host removes a player, keeps one out or hands the game over from the player's drop-down.
+enum { LAN_PLAYER_MENU_KICK = 1, LAN_PLAYER_MENU_KEEP_OUT, LAN_PLAYER_MENU_MAKE_HOST };
+static Bool s_playerMenuHuman[MAX_SLOTS];	///< whether the drop-down of a slot holds the entries for a human
+static UnicodeString s_hostStartText;			///< the text of the start button for the host, as the layout has it
+static UnicodeString s_hostMapText;				///< the text of the map button for the host, as the layout has it
+
+// The host picks the map with the map button, a player suggests one with it.
+static void applyMapButton()
+{
+	if (buttonSelectMap == nullptr || TheLAN == nullptr)
+		return;
+	buttonSelectMap->winEnable(TRUE);
+	buttonSelectMap->winSetText(TheLAN->AmIHost() ? s_hostMapText : TheGameText->FETCH_OR_SUBSTITUTE("GUI:GenOnlineSuggestMap", L"Suggest map"));
+}
+
+static void populatePlayerMenu(Int i, Bool human)
+{
+	GadgetComboBoxReset(comboBoxPlayer[i]);
+	s_playerMenuHuman[i] = human;
+	LANGameInfo *game = TheLAN->GetMyGame();
+	if (game == nullptr || i == game->getLocalSlotNum())
+		return;
+	static const char *const states[] = { "GUI:Open", "GUI:Closed", "GUI:EasyAI", "GUI:MediumAI", "GUI:HardAI" };
+	for (const char *state : states)
+		GadgetComboBoxAddEntry(comboBoxPlayer[i], TheGameText->fetch(state), white);
+	if (human)
+	{
+		GadgetComboBoxSetItemData(comboBoxPlayer[i], GadgetComboBoxAddEntry(comboBoxPlayer[i], TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOSetupRemove", L"Remove"), white), (void *)LAN_PLAYER_MENU_KICK);
+		GadgetComboBoxSetItemData(comboBoxPlayer[i], GadgetComboBoxAddEntry(comboBoxPlayer[i], TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOSetupRemoveKeepOut", L"Remove and keep out"), white), (void *)LAN_PLAYER_MENU_KEEP_OUT);
+		GadgetComboBoxSetItemData(comboBoxPlayer[i], GadgetComboBoxAddEntry(comboBoxPlayer[i], TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOSetupMakeHost", L"Make host"), white), (void *)LAN_PLAYER_MENU_MAKE_HOST);
+	}
+	GadgetComboBoxSetSelectedPos(comboBoxPlayer[i], 0);
+}
+
+// The drop-downs follow who sits in a slot. Outside the handler of a selection, which may be the one of the drop-down that changes.
+static void updatePlayerMenus()
+{
+	LANGameInfo *game = TheLAN != nullptr ? TheLAN->GetMyGame() : nullptr;
+	if (game == nullptr || !game->isInGame() || buttonStart == nullptr || !TheLAN->AmIHost())
+		return;
+	Bool changed = FALSE;
+	for (Int i = 0; i < lanSlots(); ++i)
+	{
+		const Bool human = i != game->getLocalSlotNum() && game->getLANSlot(i)->isHuman();
+		if (comboBoxPlayer[i] != nullptr && human != s_playerMenuHuman[i])
+		{
+			populatePlayerMenu(i, human);
+			changed = TRUE;
+		}
+	}
+	if (changed)
+		lanUpdateSlotList();
+}
+
+void lanApplyRole()
+{
+	LANGameInfo *game = TheLAN != nullptr ? TheLAN->GetMyGame() : nullptr;
+	if (game == nullptr || buttonStart == nullptr)
+		return;
+	const Bool host = TheLAN->AmIHost();
+	buttonStart->winSetText(host ? s_hostStartText : TheGameText->fetch("GUI:Accept"));
+	applyMapButton();
+	checkboxLimitSuperweapons->winEnable(host);
+	if (checkBoxLimitArmies != nullptr)
+		checkBoxLimitArmies->winEnable(host);
+	comboBoxStartingCash->winEnable(host);
+	if (textEntryCameraHeight != nullptr)
+		textEntryCameraHeight->winEnable(host);
+	if (checkBoxAllowObservers != nullptr)
+		checkBoxAllowObservers->winEnable(host);
+	for (Int i = 0; i < lanSlots(); ++i)
+	{
+		populatePlayerMenu(i, FALSE);
+		comboBoxPlayer[i]->winEnable(host && i != game->getLocalSlotNum());
+	}
+	lanUpdateSlotList();
+	updateGameOptions();
+}
+#endif
+
 void lanUpdateSlotList()
 {
 	if(!AreSlotListUpdatesEnabled() || s_isIniting)
 		return;
 	UpdateSlotList( TheLAN->GetMyGame(), comboBoxPlayer, comboBoxColor,
 		comboBoxPlayerTemplate, comboBoxTeam, buttonAccept, buttonStart, buttonMapStartPosition);
+#if defined(GENONLINE)
+	// GenOnline @feature arcticdolphin 11/12/2026 A player who accepted keeps the button, which takes the accept back.
+	LANGameInfo *game = TheLAN->GetMyGame();
+	if (game != nullptr && buttonStart != nullptr && game->isInGame() && !game->amIHost() && game->getLocalSlotNum() >= 0)
+	{
+		const Bool accepted = game->getLANSlot(game->getLocalSlotNum())->isAccepted();
+		if (accepted)
+			buttonStart->winEnable(TRUE);
+		buttonStart->winSetText(accepted ? TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOUnaccept", L"UNACCEPT") : TheGameText->fetch("GUI:Accept"));
+	}
+#endif
 
 	updateMapStartSpots(TheLAN->GetMyGame(), buttonMapStartPosition);
 }
@@ -825,8 +921,15 @@ void InitLanGameGadgets()
 	buttonChat = TheWindowManager->winGetWindowFromId( parentLanGameOptions,buttonChatID  );
 	DEBUG_ASSERTCRASH(buttonChat, ("Could not find the buttonChat"));
 	buttonSelectMap = TheWindowManager->winGetWindowFromId( parentLanGameOptions,buttonSelectMapID  );
+#if defined(GENONLINE)
+	s_hostMapText = buttonSelectMap->winGetText();
+#endif
 	DEBUG_ASSERTCRASH(buttonSelectMap, ("Could not find the buttonSelectMap"));
 	buttonStart = TheWindowManager->winGetWindowFromId( parentLanGameOptions,buttonStartID  );
+#if defined(GENONLINE)
+	s_hostStartText = buttonStart->winGetText();
+	memset(s_playerMenuHuman, 0, sizeof(s_playerMenuHuman));
+#endif
 	DEBUG_ASSERTCRASH(buttonStart, ("Could not find the buttonStart"));
 	buttonBack = TheWindowManager->winGetWindowFromId( parentLanGameOptions,  buttonBackID);
 	DEBUG_ASSERTCRASH(buttonBack, ("Could not find the buttonBack"));
@@ -937,6 +1040,9 @@ void InitLanGameGadgets()
 	}
 	if( buttonAccept[0] )
 		GadgetButtonSetEnabledColor(buttonAccept[0], acceptTrueColor );
+#if defined(GENONLINE)
+	GenOnlineLanReadyBoxes(buttonAccept, lanSlots());
+#endif
 
 }
 
@@ -1101,6 +1207,9 @@ void LanGameOptionsMenuInit( WindowLayout *layout, void *userData )
 	TheWindowManager->winSetFocus( parentLanGameOptions );
 
 	s_isIniting = FALSE;
+#if defined(GENONLINE)
+	applyMapButton();
+#endif
 
 	if (TheLAN->AmIHost())
 	{
@@ -1278,6 +1387,7 @@ void LanGameOptionsMenuUpdate( WindowLayout * layout, void *userData)
 		handleStartingCashSelection();
 	if (GenOnlineFieldLeft(textEntryCameraHeight, s_cameraHeightFocused))
 		handleCameraHeightEntry();
+	updatePlayerMenus();
 #endif
 	if(LANisShuttingDown && TheShell->isAnimFinished() && TheTransitionHandler->isFinished())
 		shutdownComplete(layout);
@@ -1357,6 +1467,31 @@ WindowMsgHandledType LanGameOptionsMenuSystem( GameWindow *window, UnsignedInt m
 				return MSG_HANDLED;
 			}
 		//-------------------------------------------------------------------------------------------------
+#if defined(GENONLINE)
+		// GenOnline @feature arcticdolphin 11/12/2026 The host takes a suggested map with a double click on its chat line.
+		case GLM_DOUBLE_CLICKED:
+			{
+				GameWindow *control = (GameWindow *)mData1;
+				if (control == nullptr || control != listboxChatWindowLanGame || !TheLAN->AmIHost() || (Int)mData2 < 0)
+					break;
+				const std::wstring line = GadgetListBoxGetText(control, (Int)mData2, 0).str();
+				const std::wstring marker = L" suggests ";
+				const size_t at = line.find(marker);
+				if (at == std::wstring::npos)
+					break;
+				std::wstring name = line.substr(at + marker.size());
+				name.erase(std::remove(name.begin(), name.end(), L'\n'), name.end());
+				for (std::map<AsciiString, MapMetaData>::const_iterator it = TheMapCache->begin(); it != TheMapCache->end(); ++it)
+				{
+					if (name == it->second.m_displayName.str())
+					{
+						LanMapSelectMenuApplyMap(it->first);
+						break;
+					}
+				}
+				break;
+			}
+#endif
 		case GCM_SELECTED:
 			{
 				if (LANbuttonPushed)
@@ -1393,6 +1528,23 @@ WindowMsgHandledType LanGameOptionsMenuSystem( GameWindow *window, UnsignedInt m
 						  // Get
 						  Int pos = -1;
 						  GadgetComboBoxGetSelectedPos(comboBoxPlayer[i], &pos);
+#if defined(GENONLINE)
+						  const Int choice = pos >= 0 ? (Int)(intptr_t)GadgetComboBoxGetItemData(comboBoxPlayer[i], pos) : 0;
+						  if (choice != 0)
+						  {
+						  	if (choice == LAN_PLAYER_MENU_MAKE_HOST || !myGame->getLANSlot(i)->isHuman())
+						  	{
+						  		if (myGame->getLANSlot(i)->isHuman())
+						  			TheLAN->MakeHost(i);
+						  		else
+						  			lanUpdateSlotList();
+						  		break;
+						  	}
+						  	if (choice == LAN_PLAYER_MENU_KEEP_OUT)
+						  		TheLAN->KeepOut(myGame->getIP(i));
+						  	pos = SLOT_OPEN;
+						  }
+#endif
 						  if( pos != SLOT_PLAYER && pos >= 0)
 						  {
 							  if( myGame->getLANSlot(i)->getState() == SLOT_PLAYER )
@@ -1641,6 +1793,11 @@ void PostToLanGameOptions( PostToLanGameType post )
 			//-------------------------------------------------------------------------------------------------
 		case SEND_GAME_OPTS:
 		{
+#if defined(GENONLINE)
+			// a player who suggested a map changed nothing of the game
+			if (!TheLAN->AmIHost())
+				break;
+#endif
 			LANGameInfo *game = TheLAN->GetMyGame();
 			game->resetAccepted();
 			updateGameOptions();

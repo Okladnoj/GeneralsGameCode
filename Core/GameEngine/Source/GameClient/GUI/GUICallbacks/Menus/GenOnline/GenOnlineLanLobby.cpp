@@ -2,6 +2,8 @@
 
 #include "GameClient/GenOnlineLanLobby.h"
 
+#include <algorithm>
+
 #include "GameClient/GadgetListBox.h"
 #include "GameClient/GameText.h"
 #include "GameClient/GameWindow.h"
@@ -10,6 +12,7 @@
 #include "GameClient/GenOnlineLobbyDockMenu.h"
 #include "GameClient/GenOnlineMiniProfile.h"
 #include "GameClient/GenOnlineTextEntryEdit.h"
+#include "GameClient/GenOnlineUIKit.h"
 #include "GameClient/MapUtil.h"
 #include "GameClient/Mouse.h"
 #include "GameNetwork/LANAPICallbacks.h"
@@ -128,6 +131,45 @@ void GenOnlineLanLobbyInit(GameWindow *nameEntry, GameWindow *games, GameWindow 
 	dock.chatEntry = chatEntry;
 	dock.chatSend = chatSend;
 	GenOnlineLobbyDockCreate(dock);
+}
+
+namespace
+{
+GameWindow *const *s_readyBoxes = nullptr;
+Int s_readyBoxCount = 0;
+
+// The accept button of a LAN setup row draws the ready box of the online setup: a crown for the host, a tick once ready.
+void drawReadyBox(GameWindow *window, WinInstanceData *)
+{
+	LANGameInfo *game = TheLAN != nullptr ? TheLAN->GetMyGame() : nullptr;
+	for (Int i = 0; game != nullptr && i < s_readyBoxCount; ++i)
+	{
+		const GameSlot *slot = game->getConstSlot(i);
+		if (s_readyBoxes[i] != window || slot == nullptr || !slot->isHuman())
+		{
+			continue;
+		}
+		Int left, top, width, height;
+		window->winGetScreenPosition(&left, &top);
+		window->winGetSize(&width, &height);
+		const Int box = (std::min)(width, height);
+		GenOnlineDrawReadyBox(left, top + (height - box) / 2, box, i == 0, slot->isAccepted());
+		return;
+	}
+}
+}
+
+void GenOnlineLanReadyBoxes(GameWindow *const *buttons, Int count)
+{
+	s_readyBoxes = buttons;
+	s_readyBoxCount = count;
+	for (Int i = 0; i < count; ++i)
+	{
+		if (buttons[i] != nullptr)
+		{
+			buttons[i]->winSetDrawFunc(drawReadyBox);
+		}
+	}
 }
 
 void GenOnlineLanLobbyShutdown()

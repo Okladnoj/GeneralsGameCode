@@ -293,6 +293,19 @@ WindowMsgHandledType LanMapSelectMenuInput( GameWindow *window, UnsignedInt msg,
 // The effect of the OK path on the lobby: the map, its checksum and size, and the start spots and slots adjusting to it.
 static void applySelectedMap( AsciiString asciiMap )
 {
+	// GenOnline @feature arcticdolphin 11/12/2026 A player suggests the map in the chat, where the host takes it with a double click.
+	if (!TheLAN->AmIHost())
+	{
+		asciiMap.toLower();
+		std::map<AsciiString, MapMetaData>::iterator suggested = TheMapCache->find(asciiMap);
+		if (suggested != TheMapCache->end())
+		{
+			UnicodeString text;
+			text.format(L"suggests %ls", suggested->second.m_displayName.str());
+			TheLAN->RequestChat(text, LANAPIInterface::LANCHAT_EMOTE);
+		}
+		return;
+	}
 	TheLAN->GetMyGame()->setMap( asciiMap );
 	asciiMap.toLower();
 	std::map<AsciiString, MapMetaData>::iterator it = TheMapCache->find(asciiMap);

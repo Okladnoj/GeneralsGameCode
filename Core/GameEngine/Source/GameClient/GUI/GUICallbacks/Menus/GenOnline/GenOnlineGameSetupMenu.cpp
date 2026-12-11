@@ -2146,23 +2146,7 @@ static void WOLConnectionIndicatorDraw(GameWindow *window, WinInstanceData *inst
     const Int box = layout.box;
     const Int boxLeft = x;
     const Int boxTop = layout.boxTop;
-    // GenOnline @tweak arcticdolphin 02/12/2026 The accept box is a thin kit frame with the kit tick and crown art, tinted from the theme, and a faint success tint for a ready player.
-    if (cell.ready && !cell.host)
-    {
-        UnsignedByte red, green, blue, alpha;
-        GameGetColorComponents(GOUIColor(GOUICOLOR_SUCCESS, GameMakeColor(56, 224, 122, 255)), &red, &green, &blue, &alpha);
-        TheWindowManager->winFillRect(GameMakeColor(red, green, blue, 48), 1.0f, boxLeft, boxTop, boxLeft + box, boxTop + box);
-    }
-    GadgetListBoxDrawKitFrame(GOUIColor(GOUICOLOR_LINE, GameMakeColor(47, 55, 168, 255)), boxLeft, boxTop, box, box);
-
-    const char *glyphName = cell.host ? "GOSetupCrown" : cell.ready ? "GOSetupTick" : nullptr;
-    const Image *glyph = glyphName != nullptr ? TheMappedImageCollection->findImageByName(glyphName) : nullptr;
-    if (glyph != nullptr)
-    {
-        const Color tint = cell.host ? GOUIColor(GOUICOLOR_NOTICE, GameMakeColor(255, 194, 15, 255)) : GOUIColor(GOUICOLOR_SUCCESS, GameMakeColor(56, 224, 122, 255));
-        const Int inset = (std::max)(1, box / 8);
-        TheDisplay->drawImage(glyph, boxLeft + inset, boxTop + inset, boxLeft + box - inset, boxTop + box - inset, tint);
-    }
+    GenOnlineDrawReadyBox(boxLeft, boxTop, box, cell.host, cell.ready);
 
     if (cell.shield)
     {

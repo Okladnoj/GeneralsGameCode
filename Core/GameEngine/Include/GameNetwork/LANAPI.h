@@ -34,6 +34,7 @@
 #include "GameNetwork/LANPlayer.h"
 #include "GameNetwork/LANGameInfo.h"
 #include <cwchar>
+#include <vector>
 #include "Common/UnicodeString.h"
 
 //static const Int g_lanPlayerNameLength = 20;
@@ -369,6 +370,11 @@ public:
 	virtual Bool SetLocalIP( UnsignedInt localIP ) override;																		///< For multiple NIC machines
 	virtual void SetLocalIP( AsciiString localIP ) override;																		///< For multiple NIC machines
 	virtual Bool AmIHost() override;																											///< Am I hosting a game?
+#if defined(GENONLINE)
+	// GenOnline @feature arcticdolphin 11/12/2026 The host of a LAN game keeps a player out and hands the game to another player.
+	void KeepOut( UnsignedInt ip );	///< the host refuses this address for as long as it hosts this game
+	void MakeHost( Int slot );			///< the host trades slots with the human in a slot, who hosts from then on
+#endif
 	virtual UnicodeString GetMyName() override { return m_name; }                 ///< What's my name?
 	virtual LANGameInfo* GetMyGame() override { return m_currentGame; }					      ///< What's my Game?
 	virtual UnsignedInt GetLocalIP() { return m_localIP; }								///< What's my IP?
@@ -393,6 +399,9 @@ protected:
 	AsciiString					m_userName;						///< login name
 	AsciiString					m_hostName;						///< machine name
 	UnsignedInt					m_gameStartTime;
+#if defined(GENONLINE)
+	std::vector<UnsignedInt>	m_keptOut;	///< the addresses the host of this game refuses
+#endif
 	Int									m_gameStartSeconds;
 
 	PendingActionType		m_pendingAction;	///< What action are we performing?
