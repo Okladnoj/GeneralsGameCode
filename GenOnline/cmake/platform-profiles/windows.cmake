@@ -1,2 +1,4 @@
+genonline_platform_use(GenOnlineFolderAnchors KnownFolders)
+genonline_platform_use(GenOnlineFileApiPath CodePage)
 genonline_platform_use(GenOnlinePluginPlatform Win32)
 genonline_platform_use(GenOnlineCRuntimeFailureHandlers Win32)

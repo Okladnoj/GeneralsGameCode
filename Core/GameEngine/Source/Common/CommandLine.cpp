@@ -526,16 +526,10 @@ Int parseSetCwd(char *args[], int num)
 }
 
 #if defined(GENONLINE)
-static std::vector<std::string> s_settingsOverlays;
-
+// The values are read by getSettingsOverlays, the parse only consumes them.
 Int parseSettings(char *args[], int num)
 {
-	if (num > 1)
-	{
-		s_settingsOverlays.push_back(args[1]);
-		return 2;
-	}
-	return 1;
+	return num > 1 ? 2 : 1;
 }
 
 #endif
@@ -1571,9 +1565,26 @@ void CommandLine::parseCommandLineForStartup()
 }
 
 #if defined(GENONLINE)
+static std::vector<std::string> readSettingsOverlays()
+{
+	std::vector<std::string> overlays;
+	for (int arg = 1; arg + 1 < __argc; ++arg)
+	{
+		if (stricmp(__argv[arg], "-settings") == 0)
+		{
+			overlays.push_back(__argv[arg + 1]);
+			++arg;
+		}
+	}
+	return overlays;
+}
+
+// GenOnline @feature Okladnoj 11/12/2026 Read from the command line itself, because the folder anchors in the overlays are needed
+// before the startup parse: GlobalData builds the user data folder in its constructor.
 const std::vector<std::string>& CommandLine::getSettingsOverlays()
 {
-	return s_settingsOverlays;
+	static const std::vector<std::string> overlays = readSettingsOverlays();
+	return overlays;
 }
 
 #endif
