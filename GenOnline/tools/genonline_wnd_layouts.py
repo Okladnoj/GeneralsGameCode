@@ -264,6 +264,8 @@ SETUP_LAYOUTS = {
 }
 # layouts whose player rows, chat and sidebar take their rects from wnd_fixes.py FIXES, so setup_rows only applies the row fonts
 SETUP_FIXED_LAYOUTS = {"Window/Menus/GameSpyGameOptionsMenu.wnd"}
+# layouts with no settings row under the player rows, the Generals skirmish and LAN screens; main fills it for Generals
+SETUP_NO_SETTINGS_ROW = set()
 ENGINE_SLOTS = SLOTS       # slots of the games the layout is for; the menus only look up rows below the slot count
 SLOT_ROWS = SLOTS          # player rows the layouts lay out, 8 for the retail named layouts and 12 for the 12 row variants
 SHOW_EXTRA_ROWS = False    # rows past ENGINE_SLOTS ship hidden until the engine has more slots; their space stays
@@ -351,9 +353,13 @@ PLAYER_ROWS = {} if SLOTS <= 8 else {
 TWELVE_SLOT_LAYOUTS = {
     "Window/Menus/GenOnlineGameOptionsMenu.wnd", "Window/Menus/GenOnlineMapSelectMenu.wnd", "Window/Menus/ScoreScreen.wnd",
     "Window/Diplomacy.wnd", "Window/Menus/DisconnectScreen.wnd", "Window/Menus/MapTransferScreen.wnd",
+    *(f"Window/Menus/{mode}{screen}.wnd" for mode in ("Skirmish", "Lan") for screen in ("GameOptionsMenu", "MapSelectMenu")),
 }
 # the Generals build has these variants only, its retail score, diplomacy, disconnect and map transfer rows keep 8 rows
-GENERALS_TWELVE_SLOT_LAYOUTS = {"Window/Menus/GenOnlineGameOptionsMenu.wnd"}
+GENERALS_TWELVE_SLOT_LAYOUTS = {
+    "Window/Menus/GenOnlineGameOptionsMenu.wnd",
+    *(f"Window/Menus/{mode}{screen}.wnd" for mode in ("Skirmish", "Lan") for screen in ("GameOptionsMenu", "MapSelectMenu")),
+}
 
 
 def twelve_slot_name(name):
@@ -2231,6 +2237,23 @@ def setup_rows(text, name):
     below = [w for w in frame.children if id(w) not in rows and w.rect[1] > old_bottom]
     above = [w for w in frame.children if id(w) not in rows and w.rect[1] <= old_bottom]
     bands = _bands(below)
+    if name in SETUP_NO_SETTINGS_ROW:
+        rows_bottom = max([tops[-1] + height] + [w.rect[3] for w in above])
+        band_top, band_bottom, first = bands[0]
+        dy = rows_bottom + SECTION_GAP - band_top
+        for win in first:
+            x0, y0, x1, y1 = win.rect
+            # a panel that reaches the bottom of the band keeps its bottom, so the band under it stays where it is
+            keep = y1 == band_bottom
+            _place(win, (x0, y0 + dy, x1, y1 if keep else y1 + dy), edits)
+            for w in win.walk():
+                if w is not win:
+                    _place(w, _moved(w.rect, 0, dy), edits)
+            if keep:
+                _fit_child_rows(win, edits)
+        for (start, end), value in sorted(edits, reverse=True):
+            text = text[:start] + value + text[end:]
+        return _setup_fonts(text, name)
     if len(bands) < 3:
         raise ValueError(f"{name}: expected a settings band, a panel band and a fixed band under the player rows")
     (top, bottom, settings), (stretch_top, stretch_bottom, stretch), (fixed_top, _, _) = bands[:3]
@@ -3321,11 +3344,18 @@ def main():
         FIXES.update(GENERALS_FIXES)
         HEADINGS.clear()
         LIST_HEADERS.clear()
-        SETUP_LAYOUTS.clear()
+        # the Generals skirmish and LAN setup screens keep their retail rows and get player rows in their 12 row variants only
+        SETUP_LAYOUTS.intersection_update(GENERALS_TWELVE_SLOT_LAYOUTS if SLOTS > 8 else ())
+        SETUP_NO_SETTINGS_ROW.update(SETUP_LAYOUTS)
+        if SLOTS > 8:
+            # the 12 player rows already push the list under them below the starting cash
+            for name in SETUP_LAYOUTS:
+                GENERALS_RECTS.pop(name.lower(), None)
         HIDDEN_WINDOWS.update(GENERALS_HIDDEN_WINDOWS)
         # the Generals edit game dialog has other unnamed windows and no rects to place them
         WINDOW_NAMES.pop("Window/Menus/PopupHostGame.wnd", None)
-        PLAYER_ROWS.clear()
+        for name in [n for n in PLAYER_ROWS if SLOTS <= 8 or n not in GENERALS_TWELVE_SLOT_LAYOUTS]:
+            del PLAYER_ROWS[name]
     if SLOTS <= 8 and not args.report:
         # the 12 row variants are a second run with 12 slots, they share no table with this one
         variants = subprocess.run([sys.executable, __file__, *sys.argv[1:]], env={**os.environ, "GENONLINE_WND_SLOTS": "12"})
