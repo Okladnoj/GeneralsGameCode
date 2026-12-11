@@ -287,12 +287,14 @@ static void drawKitCellText( DisplayString *string, Bool ellipsis, IRegion2D reg
 	}
 
 	const Int cut = x + string->getWidth( fit );
+	// A column too narrow for the dots, such as a hidden one, draws nothing, because the dots are not clipped to it.
+	const Bool dotsFit = cut + dot * 6 <= region.hi.x;
 	region.hi.x = (std::min)( region.hi.x, cut );
 	string->setClipRegion( &region );
 	string->draw( x, y, color, dropColor );
 
 	const Int dotY = y + textHeight * 3 / 4 - dot;
-	if( dotY < region.lo.y || dotY + dot > region.hi.y )
+	if( !dotsFit || dotY < region.lo.y || dotY + dot > region.hi.y )
 	{
 		return;
 	}
