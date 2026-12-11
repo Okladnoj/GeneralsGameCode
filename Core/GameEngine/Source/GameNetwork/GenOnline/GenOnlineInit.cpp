@@ -35,6 +35,7 @@
 #include "GameNetwork/GenOnline/GenOnlineModeration.h"
 #include "GenOnlineCrashReportConfig.h"
 #include "GameNetwork/GenOnline/GenOnlineClientFile.h"
+#include "GameNetwork/GenOnline/GenOnlineExecutableCrc.h"
 #include "GameNetwork/GenOnline/Realtime/RealtimeRest.h"
 #include "gitinfo.h"
 
@@ -1439,11 +1440,11 @@ void GenOnlineServicesManager::StartVersionCheckOnSelectedRoute(std::function<vo
 			{
 			case GenOnlineRealtime::CompatibilityVerdict::UpToDate:
 				NetworkLog(ELogVerbosity::LOG_RELEASE, "VERSION CHECK: Up To Date");
-				fnCallback(true, false);
+				GenOnlineExecutableCrc::FetchReleaseProgramCrc([fnCallback]() { fnCallback(true, false); });
 				break;
 			case GenOnlineRealtime::CompatibilityVerdict::NeedsUpdate:
 				NetworkLog(ELogVerbosity::LOG_RELEASE, "VERSION CHECK: Needs Update");
-				fnCallback(true, true);
+				GenOnlineExecutableCrc::FetchReleaseProgramCrc([fnCallback]() { fnCallback(true, true); });
 				break;
 			default:
 				NetworkLog(ELogVerbosity::LOG_RELEASE, "VERSION CHECK: Failed");
