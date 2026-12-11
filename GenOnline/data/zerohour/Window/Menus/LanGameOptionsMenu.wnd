@@ -458,8 +458,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 134 302,
-                   BOTTOMRIGHT: 234 327,
+      SCREENRECT = UPPERLEFT: 542 449,
+                   BOTTOMRIGHT: 640 469,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:";
       STATUS = ENABLED+IMAGE;
@@ -508,8 +508,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 234 303,
-                   BOTTOMRIGHT: 343 325,
+      SCREENRECT = UPPERLEFT: 644 449,
+                   BOTTOMRIGHT: 767 469,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxStartingCash";
       STATUS = ENABLED+IMAGE;
@@ -798,8 +798,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 584 269,
-                   BOTTOMRIGHT: 759 296,
+      SCREENRECT = UPPERLEFT: 542 421,
+                   BOTTOMRIGHT: 767 445,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ButtonSelectMap";
       STATUS = ENABLED+IMAGE+NOFOCUS;
@@ -846,8 +846,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 577 247,
-                   BOTTOMRIGHT: 769 275,
+      SCREENRECT = UPPERLEFT: 542 397,
+                   BOTTOMRIGHT: 767 417,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:TextEntryMapDisplay";
       STATUS = ENABLED;

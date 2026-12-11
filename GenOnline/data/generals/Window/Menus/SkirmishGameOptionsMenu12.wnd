@@ -743,8 +743,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = HORZSLIDER;
-      SCREENRECT = UPPERLEFT: 113 374,
-                   BOTTOMRIGHT: 203 401,
+      SCREENRECT = UPPERLEFT: 636 405,
+                   BOTTOMRIGHT: 716 424,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:SliderGameSpeed";
       STATUS = ENABLED+IMAGE+TABSTOP;
@@ -819,8 +819,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 214 368,
-                   BOTTOMRIGHT: 246 389,
+      SCREENRECT = UPPERLEFT: 720 405,
+                   BOTTOMRIGHT: 754 424,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:StaticTextGameSpeed";
       STATUS = ENABLED;
@@ -867,8 +867,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 56 349,
-                   BOTTOMRIGHT: 212 373,
+      SCREENRECT = UPPERLEFT: 537 405,
+                   BOTTOMRIGHT: 632 424,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:StaticTextBattleHonors1";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -1063,8 +1063,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 543 272,
-                   BOTTOMRIGHT: 709 296,
+      SCREENRECT = UPPERLEFT: 537 419,
+                   BOTTOMRIGHT: 754 443,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ButtonSelectMap";
       STATUS = ENABLED+IMAGE+NOFOCUS;
@@ -1111,8 +1111,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 530 243,
-                   BOTTOMRIGHT: 714 271,
+      SCREENRECT = UPPERLEFT: 537 396,
+                   BOTTOMRIGHT: 754 416,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:TextEntryMapDisplay";
       STATUS = ENABLED;

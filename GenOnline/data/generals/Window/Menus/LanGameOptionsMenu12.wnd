@@ -457,8 +457,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 547 273,
-                   BOTTOMRIGHT: 716 299,
+      SCREENRECT = UPPERLEFT: 537 419,
+                   BOTTOMRIGHT: 754 443,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ButtonSelectMap";
       STATUS = ENABLED+IMAGE+NOFOCUS;
@@ -505,8 +505,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 540 247,
-                   BOTTOMRIGHT: 725 275,
+      SCREENRECT = UPPERLEFT: 537 396,
+                   BOTTOMRIGHT: 754 416,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:TextEntryMapDisplay";
       STATUS = ENABLED;

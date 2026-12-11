@@ -2108,12 +2108,8 @@ void populateSkirmishBattleHonors()
 #endif
 
 	// NEXT ROW OF HONORS
-#if defined(GENONLINE)
-	// GenOnline @bugfix arcticdolphin 01/12/2026 The four honors of the second row start at the second column, so they centre under the six of the first.
-	row = 3; column = 1;
-#else
+	// GenOnline @bugfix arcticdolphin 11/12/2026 The second row holds six honors like the first, so it starts at the first column as in retail.
 	row = 3; column = 0;
-#endif
 
 	// TEST FOR ENDURANCE HONOR (GOLD, SILVER, BRONZE or GREYED OUT)
 	MapCache::const_iterator it;
