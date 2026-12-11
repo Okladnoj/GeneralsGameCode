@@ -28,6 +28,7 @@ set(COREI_GOOGLETEST_SRC
     GameEngine/GameNetwork/GenOnline/GenOnlineSlotValidationTest.cpp
     GameEngine/GameNetwork/GenOnline/GenOnlineLocalApiPipeTest.cpp
     GameEngine/GameNetwork/GenOnline/GenOnlineFailureTextTest.cpp
+    GameEngine/GameNetwork/GenOnline/GenOnlinePermissionTicketTest.cpp
     GameEngine/GameNetwork/GenOnline/GenOnlinePluginRolesTest.cpp
     GameEngine/GameNetwork/GenOnline/GenOnlineProbeRequestTest.cpp
     GameEngine/GameNetwork/GenOnline/GenOnlineProxyFallbackTest.cpp

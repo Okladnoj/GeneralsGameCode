@@ -149,6 +149,8 @@ list(APPEND GAMEENGINE_SRC
     Include/GameNetwork/GenOnline/ConnectionRating.h
     Include/GameNetwork/GenOnline/LinkHealth.h
     Include/GameNetwork/GenOnline/MatchKeys.h
+    Include/GameNetwork/GenOnline/GenOnlinePermissionTicket.h
+    Include/GameNetwork/GenOnline/GenOnlinePermissionTicketKeys.h
     Include/GameNetwork/GenOnline/NetworkMesh.h
     Include/GameNetwork/GenOnline/NetBytes.h
     Include/GameNetwork/GenOnline/PacketFeedback.h
@@ -222,6 +224,7 @@ list(APPEND GAMEENGINE_SRC
     Source/GameNetwork/GenOnline/ConnectionRating.cpp
     Source/GameNetwork/GenOnline/LinkHealth.cpp
     Source/GameNetwork/GenOnline/MatchKeys.cpp
+    Source/GameNetwork/GenOnline/GenOnlinePermissionTicket.cpp
     Source/GameNetwork/GenOnline/NetworkMesh.cpp
     Source/GameNetwork/GenOnline/PacketFeedback.cpp
     Source/GameNetwork/GenOnline/GenOnlineInit.cpp

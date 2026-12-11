@@ -426,4 +426,26 @@ bool DeleteRefreshToken(const std::string& serverKey)
 {
 	return serverKey.empty() || Remove("tokens", serverKey);
 }
+
+bool SavePermissionTicket(const std::string& serverKey, const std::string& ticket)
+{
+	if (serverKey.empty() || ticket.empty())
+		return false;
+	const Json value = ticket;
+	return Change("tickets", serverKey, &value);
+}
+
+bool LoadPermissionTicket(const std::string& serverKey, std::string& ticket)
+{
+	Json value;
+	if (serverKey.empty() || !Find("tickets", serverKey, value) || !value.is_string())
+		return false;
+	ticket = value.get<std::string>();
+	return !ticket.empty();
+}
+
+bool DeletePermissionTicket(const std::string& serverKey)
+{
+	return serverKey.empty() || Remove("tickets", serverKey);
+}
 }

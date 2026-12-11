@@ -356,6 +356,7 @@ void GenOnlineAuthInterface::DeleteSavedCredentials()
 		return;
 	}
 	ServiceConnection::DeleteRefreshToken(CredentialServerKey());
+	GenOnlineRealtimeBridge::ForgetPermissionTicket();
 }
 
 void GenOnlineAuthInterface::LoginAsSecondaryDevAccount()
