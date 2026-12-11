@@ -413,17 +413,6 @@ static void drawListBoxText( GameWindow *window, WinInstanceData *instData,
 		}
 
 		// this item is selected, draw the selection color or image
-#if defined(GENONLINE)
-		// GenOnline @tweak arcticdolphin 11/12/2026 An open drop-down outlines its lit row like the retail list instead of filling it.
-		if( selected && GadgetListBoxGetKitComboFrame( window ) > 0 )
-		{
-			const Int rowBottom = (std::min)( rowDrawY + listLineHeight, (Int)clipRegion.hi.y );
-			const Int rowTop = (std::max)( rowDrawY, (Int)clipRegion.lo.y );
-			if( rowBottom > rowTop )
-				TheWindowManager->winOpenRect( GameMakeColor( 200, 205, 220, 255 ), WIN_DRAW_LINE_WIDTH, x + 2, rowTop, x + width - 2, rowBottom );
-		}
-		else
-#endif
 		if( selected )
 		{
 
