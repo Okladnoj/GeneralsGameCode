@@ -6,9 +6,11 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
+#include <chrono>
 #include <fstream>
 #include <iterator>
 #include <string>
+#include <thread>
 
 namespace
 {
@@ -58,8 +60,109 @@ protected:
 		SetReadOnly(false);
 		DeleteFileA(TestPath().c_str());
 		DeleteFileA((TestPath() + ".tmp").c_str());
+		DeleteFileA((TestPath() + ".lock").c_str());
+	}
+
+	// another process's lock, LockFileEx locks belong to a handle so a second handle in this process stands in for it
+	static HANDLE HoldLock()
+	{
+		HANDLE handle = CreateFileA((TestPath() + ".lock").c_str(), GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+			nullptr, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+		OVERLAPPED overlapped{};
+		EXPECT_TRUE(LockFileEx(handle, LOCKFILE_EXCLUSIVE_LOCK | LOCKFILE_FAIL_IMMEDIATELY, 0, 1, 0, &overlapped));
+		return handle;
 	}
 };
+}
+
+TEST_F(CredentialStoreTest, TheLegacyLoginMovesToTheFirstGameThatClaimsIt)
+{
+	ASSERT_TRUE(ServiceConnection::SaveRefreshToken("go", "shared-token"));
+	ASSERT_TRUE(ServiceConnection::SavePermissionTicket("go", "shared-ticket"));
+
+	EXPECT_TRUE(ServiceConnection::ClaimLegacyLogin("go", "go|genonline_zerohour"));
+
+	std::string value;
+	ASSERT_TRUE(ServiceConnection::LoadRefreshToken("go|genonline_zerohour", value));
+	EXPECT_EQ(value, "shared-token");
+	ASSERT_TRUE(ServiceConnection::LoadPermissionTicket("go|genonline_zerohour", value));
+	EXPECT_EQ(value, "shared-ticket");
+	EXPECT_FALSE(ServiceConnection::LoadRefreshToken("go", value));
+	EXPECT_FALSE(ServiceConnection::LoadPermissionTicket("go", value));
+
+	EXPECT_FALSE(ServiceConnection::ClaimLegacyLogin("go", "go|genonline_generals"));
+	EXPECT_FALSE(ServiceConnection::LoadRefreshToken("go|genonline_generals", value));
+}
+
+TEST_F(CredentialStoreTest, AGameThatHasItsOwnLoginLeavesTheLegacyLoginToTheOther)
+{
+	ASSERT_TRUE(ServiceConnection::SaveRefreshToken("go", "shared-token"));
+	ASSERT_TRUE(ServiceConnection::SaveRefreshToken("go|genonline_zerohour", "own-token"));
+
+	EXPECT_FALSE(ServiceConnection::ClaimLegacyLogin("go", "go|genonline_zerohour"));
+
+	std::string value;
+	ASSERT_TRUE(ServiceConnection::LoadRefreshToken("go|genonline_zerohour", value));
+	EXPECT_EQ(value, "own-token");
+	ASSERT_TRUE(ServiceConnection::LoadRefreshToken("go", value));
+	EXPECT_EQ(value, "shared-token");
+}
+
+TEST_F(CredentialStoreTest, AClaimThatCannotBeWrittenStillHoldsForThisSession)
+{
+	ASSERT_TRUE(ServiceConnection::SaveRefreshToken("go", "shared-token"));
+	SetReadOnly(true);
+
+	EXPECT_TRUE(ServiceConnection::ClaimLegacyLogin("go", "go|genonline_zerohour"));
+
+	std::string value;
+	ASSERT_TRUE(ServiceConnection::LoadRefreshToken("go|genonline_zerohour", value));
+	EXPECT_EQ(value, "shared-token");
+	EXPECT_FALSE(ServiceConnection::LoadRefreshToken("go", value));
+}
+
+TEST_F(CredentialStoreTest, AFileWithoutTicketsLoadsNoTicket)
+{
+	ASSERT_TRUE(ServiceConnection::SaveRefreshToken("go", "token"));
+	{
+		std::ofstream file(TestPath(), std::ios::binary | std::ios::trunc);
+		file << R"({"tokens":{"go":"token"}})";
+	}
+
+	std::string ticket;
+	EXPECT_FALSE(ServiceConnection::LoadPermissionTicket("go", ticket));
+}
+
+TEST_F(CredentialStoreTest, ALockHeldByAnotherProcessDelaysTheSaveButDoesNotStopIt)
+{
+	HANDLE lock = HoldLock();
+
+	EXPECT_TRUE(ServiceConnection::SaveRefreshToken("go|genonline_zerohour", "token"));
+
+	CloseHandle(lock);
+	std::string value;
+	ASSERT_TRUE(ServiceConnection::LoadRefreshToken("go|genonline_zerohour", value));
+	EXPECT_EQ(value, "token");
+}
+
+TEST_F(CredentialStoreTest, AReplaceRefusedForAMomentIsRetried)
+{
+	ASSERT_TRUE(ServiceConnection::SaveRefreshToken("go|genonline_zerohour", "old-token"));
+	// an open handle without FILE_SHARE_DELETE makes the replace fail with a sharing violation until it closes
+	HANDLE reader = CreateFileA(TestPath().c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+	ASSERT_NE(reader, INVALID_HANDLE_VALUE);
+	std::thread release([reader]() {
+		std::this_thread::sleep_for(std::chrono::milliseconds(15));
+		CloseHandle(reader);
+	});
+
+	const bool saved = ServiceConnection::SaveRefreshToken("go|genonline_zerohour", "new-token");
+	release.join();
+
+	EXPECT_TRUE(saved);
+	std::string value;
+	ASSERT_TRUE(ServiceConnection::LoadRefreshToken("go|genonline_zerohour", value));
+	EXPECT_EQ(value, "new-token");
 }
 
 TEST_F(CredentialStoreTest, ADeleteThatCannotBeWrittenStillHidesTheSavedToken)

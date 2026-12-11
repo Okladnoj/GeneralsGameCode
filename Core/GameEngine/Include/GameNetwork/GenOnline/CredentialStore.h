@@ -24,4 +24,7 @@ bool DeleteRefreshToken(const std::string& serverKey);
 bool SavePermissionTicket(const std::string& serverKey, const std::string& ticket);
 bool LoadPermissionTicket(const std::string& serverKey, std::string& ticket);
 bool DeletePermissionTicket(const std::string& serverKey);
+
+// moves the token and ticket under legacyKey to serverKey in one write when serverKey has no token, true when serverKey holds the moved token at least for this session
+bool ClaimLegacyLogin(const std::string& legacyKey, const std::string& serverKey);
 }

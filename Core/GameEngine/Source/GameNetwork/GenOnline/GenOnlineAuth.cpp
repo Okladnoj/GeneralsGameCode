@@ -12,6 +12,7 @@
 #include <windows.h>
 #include "GameNetwork/GenOnline/CredentialStore.h"
 #include "GameNetwork/GenOnline/GenOnlineClientFile.h"
+#include "GameNetwork/GenOnline/GenOnlineDefines.h"
 #include <filesystem>
 #include "GameNetwork/GameSpyOverlay.h"
 #include "Common/GameEngine.h"
@@ -374,17 +375,25 @@ bool GenOnlineAuthInterface::GetCredentials()
 	return false;
 #endif
 	std::string strToken;
-	if (!ServiceConnection::LoadRefreshToken(CredentialServerKey(), strToken))
+	const std::string serverKey = CredentialServerKey();
+	if (!ServiceConnection::LoadRefreshToken(serverKey, strToken))
 	{
-		return false;
+		// A login saved before each game kept its own goes to the first game that asks, and the service refuses it to the other game.
+		const std::string legacyKey = ServiceConnection::CredentialServerKey(GenOnlineServicesManager::Settings.Network_GetConnectionSettings());
+		if (!ServiceConnection::ClaimLegacyLogin(legacyKey, serverKey) || !ServiceConnection::LoadRefreshToken(serverKey, strToken))
+		{
+			return false;
+		}
 	}
 	m_strRefreshToken = strToken;
 	return true;
 }
 
+// Generals and Zero Hour sign in as different OAuth clients and share the credentials file, so each keeps its own login.
 std::string GenOnlineAuthInterface::CredentialServerKey()
 {
-	return ServiceConnection::CredentialServerKey(GenOnlineServicesManager::Settings.Network_GetConnectionSettings());
+	const std::string serverKey = ServiceConnection::CredentialServerKey(GenOnlineServicesManager::Settings.Network_GetConnectionSettings());
+	return serverKey.empty() ? serverKey : serverKey + "|" + GENONLINE_CLIENT_ID;
 }
 
 // The test and the live services keep their logins in separate files
