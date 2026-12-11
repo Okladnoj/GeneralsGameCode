@@ -1437,11 +1437,11 @@ UnsignedInt GlobalData::generateExeCRC()
 
 #else
 #if defined(GENONLINE)
-	UnsignedInt pinnedExeCRC = 0;
-	if (GenOnlineExecutableCrc::GetPinned(pinnedExeCRC))
+	UnsignedInt releaseProgramCRC = 0;
+	if (GenOnlineExecutableCrc::GetReleaseProgramCrc(releaseProgramCRC))
 	{
-		exeCRC.set(pinnedExeCRC);
-		DEBUG_LOG(("Pinned EXE CRC is 0x%8.8X", exeCRC.get()));
+		exeCRC.set(releaseProgramCRC);
+		DEBUG_LOG(("Release program EXE CRC is 0x%8.8X", exeCRC.get()));
 	}
 	else
 #endif

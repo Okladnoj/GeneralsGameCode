@@ -107,6 +107,8 @@ public:
 	void parseCustomDefinition();
 #if defined(GENONLINE)
 	void applyGenOnlineClientSettings();
+	// Computes the exe CRC again once the service names the CRC of the release program.
+	void refreshExeCRC() { m_exeCRC = generateExeCRC(); }
 #endif
 
 	//-----------------------------------------------------------------------------------------------
