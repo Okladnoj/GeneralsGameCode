@@ -748,7 +748,7 @@ WindowMsgHandledType LanLobbyMenuSystem( GameWindow *window, UnsignedInt msg,
 
 					if (rowSelected >= 0)
 					{
-						LANGameInfo * theGame = TheLAN->LookupGameByListOffset(rowSelected);
+						LANGameInfo * theGame = GenOnlineLanGameAtRow(listboxGames, rowSelected);
 						if (theGame)
 						{
 							TheLAN->RequestGameJoin(theGame);
@@ -771,7 +771,7 @@ WindowMsgHandledType LanLobbyMenuSystem( GameWindow *window, UnsignedInt msg,
 						HideGameInfoWindow(TRUE);
 						break;
 					}
-					LANGameInfo * theGame = TheLAN->LookupGameByListOffset(rowSelected);
+					LANGameInfo * theGame = GenOnlineLanGameAtRow(listboxGames, rowSelected);
 					if (theGame)
 						RefreshGameInfoWindow(theGame, theGame->getName());
 					else
@@ -822,7 +822,7 @@ WindowMsgHandledType LanLobbyMenuSystem( GameWindow *window, UnsignedInt msg,
 
 					if (rowSelected >= 0)
 					{
-						LANGameInfo * theGame = TheLAN->LookupGameByListOffset(rowSelected);
+						LANGameInfo * theGame = GenOnlineLanGameAtRow(listboxGames, rowSelected);
 						if (theGame)
 						{
 							TheLAN->RequestGameJoin(theGame);

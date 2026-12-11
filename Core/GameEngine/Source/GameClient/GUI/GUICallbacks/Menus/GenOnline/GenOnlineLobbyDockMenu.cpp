@@ -34,6 +34,7 @@ GenOnlineLobbyDockNode s_root;
 GenOnlineLobbyDockRect s_area;
 GenOnlineLobbyDockPlacement s_placement;
 Int s_gameListHeaderHeight = 0;
+Int s_gameListHeadHeight = 0;
 Int s_sendWidth = 0;
 
 Int s_dragSection = -1;
@@ -124,6 +125,11 @@ void placeSection(Int section, const GenOnlineLobbyDockRect &rect)
 		if (s_windows.search != nullptr)
 		{
 			y += scaled(FIELD) + gap;
+		}
+		if (s_windows.gameListHead != nullptr)
+		{
+			setScreenRect(s_windows.gameListHead, rect.left, y, width, s_gameListHeadHeight);
+			y += s_gameListHeadHeight;
 		}
 		setScreenRect(s_windows.gameList, rect.left, y, width, rect.bottom - y);
 		setScreenRect(s_windows.gameListBox, rect.left, y + s_gameListHeaderHeight, width, rect.bottom - y - s_gameListHeaderHeight);
@@ -451,6 +457,7 @@ void GenOnlineLobbyDockCreate(const GenOnlineLobbyDockWindows &windows)
 		s_area.bottom = (std::max)(s_area.bottom, rect.bottom);
 	}
 	s_gameListHeaderHeight = screenRect(windows.gameListBox).top - screenRect(windows.gameList).top;
+	s_gameListHeadHeight = windows.gameListHead != nullptr ? screenRect(windows.gameListHead).height() : 0;
 	s_sendWidth = screenRect(windows.chatSend).width();
 
 	s_root = GenOnlineLobbyDockDefault();

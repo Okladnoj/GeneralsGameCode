@@ -1789,16 +1789,27 @@ def compact_heading(text, name):
 
 
 HONOR_COLUMNS = 10  # battle honors per row of the persona popup, its list fits ten medals across
+# COLUMNSWIDTH percentages of lists that get other columns than the retail layout gives them
+LIST_COLUMNS = {
+    "Window/Menus/PopupPlayerInfo.wnd": ("PopupPlayerInfo.wnd:ListboxInfo", [100 // HONOR_COLUMNS] * HONOR_COLUMNS),
+    # the LAN games list shows game, map and players like the online one, the menu code fills them
+    "Window/Menus/LanLobbyMenu.wnd": ("LanLobbyMenu.wnd:ListboxGames", [44, 40, 16]),
+    # replays and saved games both show name, map and date, the menu code fills them
+    "Window/Menus/ReplayMenu.wnd": ("ReplayMenu.wnd:ListboxReplayFiles", [44, 36, 20]),
+    "Window/Menus/SaveLoad.wnd": ("SaveLoad.wnd:ListboxGames", [44, 36, 20]),
+    "Window/Menus/PopupSaveLoad.wnd": ("PopupSaveLoad.wnd:ListboxGames", [44, 36, 20]),
+}
 
 
 def honor_columns(text, name):
-    """The persona popup with HONOR_COLUMNS equal columns in its battle honor list."""
-    if name != "Window/Menus/PopupPlayerInfo.wnd":
+    """The layout with the LIST_COLUMNS columns in its list."""
+    if name not in LIST_COLUMNS:
         return text
-    pattern = re.compile(r"(?P<indent>[ \t]*)COLUMNS: \d+,(?P<nl>\r?\n)(?:[ \t]*COLUMNSWIDTH: \d+,\r?\n)+")
-    m = pattern.search(text, text.index('PopupPlayerInfo.wnd:ListboxInfo"'))
+    window, widths = LIST_COLUMNS[name]
+    pattern = re.compile(r"(?P<indent>[ \t]*)COLUMNS: \d+,(?P<nl>\r?\n)(?:[ \t]*COLUMNSWIDTH: \d+,\r?\n)*")
+    m = pattern.search(text, text.index(window + '"'))
     indent, newline = m["indent"], m["nl"]
-    value = f"{indent}COLUMNS: {HONOR_COLUMNS},{newline}" + f"{indent}COLUMNSWIDTH: {100 // HONOR_COLUMNS},{newline}" * HONOR_COLUMNS
+    value = f"{indent}COLUMNS: {len(widths)},{newline}" + "".join(f"{indent}COLUMNSWIDTH: {w},{newline}" for w in widths)
     return text[:m.start()] + value + text[m.end():]
 
 

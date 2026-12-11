@@ -33,6 +33,7 @@ list(APPEND GAMEENGINE_SRC
     Include/GameClient/GenOnlineLobbyDock.h
     Include/GameClient/GenOnlineLobbyDockMenu.h
     Include/GameClient/GenOnlineLanLobby.h
+    Include/GameClient/GenOnlineListView.h
     Include/GameClient/GenOnlineStartingCash.h
     Include/GameClient/GenOnlineLobbyFilterMenu.h
     Include/GameNetwork/GenOnline/GenOnlineStatsRequests.h
@@ -100,6 +101,7 @@ list(APPEND GAMEENGINE_SRC
     Source/GameClient/GUI/GUICallbacks/Menus/GenOnline/GenOnlineLobbyMenu.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/GenOnline/GenOnlineLobbyDockMenu.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/GenOnline/GenOnlineLanLobby.cpp
+    Source/GameClient/GUI/GUICallbacks/Menus/GenOnline/GenOnlineListView.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/GenOnline/GenOnlineStartingCash.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/GenOnline/GenOnlineLobbyFilterMenu.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/GenOnline/GenOnlineLoginMenu.cpp

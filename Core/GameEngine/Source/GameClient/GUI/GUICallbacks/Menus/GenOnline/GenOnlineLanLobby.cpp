@@ -9,6 +9,7 @@
 #include "GameClient/GameWindow.h"
 #include "GameClient/GameWindowManager.h"
 #include "Common/NameKeyGenerator.h"
+#include "GameClient/GenOnlineListView.h"
 #include "GameClient/GenOnlineLobbyDockMenu.h"
 #include "GameClient/GenOnlineMiniProfile.h"
 #include "GameClient/GenOnlineTextEntryEdit.h"
@@ -25,7 +26,7 @@ void gameTooltip(GameWindow *window, WinInstanceData *, UnsignedInt mouse)
 {
 	Int row = -1, column = -1;
 	GadgetListBoxGetEntryBasedOnXY(window, LOLONGTOSHORT(mouse), HILONGTOSHORT(mouse), row, column);
-	LANGameInfo *game = (row >= 0 && TheLAN != nullptr) ? TheLAN->LookupGameByListOffset(row) : nullptr;
+	LANGameInfo *game = GenOnlineLanGameAtRow(window, row);
 	if (game == nullptr)
 	{
 		return;
@@ -123,9 +124,13 @@ void GenOnlineLanLobbyInit(GameWindow *nameEntry, GameWindow *games, GameWindow 
 	{
 		games->winSetTooltipFunc(gameTooltip);
 	}
+	static const GenOnlineListColumn columns[] = {
+		{ "GUI:GOHeaderName", L"Game" }, { "GUI:GOHeaderMap", L"Map" }, { "GUI:GOHeaderPlayers", L"Players" } };
+	GenOnlineListViewAttach(games, columns, ARRAY_SIZE(columns), "GUI:GOSearchGamesHint", L"Search games...", FALSE);
 	GenOnlineLobbyDockWindows dock;
 	dock.gameList = games;
 	dock.gameListBox = games;
+	dock.gameListHead = GenOnlineListViewStrip();
 	dock.players = players;
 	dock.chat = chat;
 	dock.chatEntry = chatEntry;
@@ -172,7 +177,27 @@ void GenOnlineLanReadyBoxes(GameWindow *const *buttons, Int count)
 	}
 }
 
+LANGameInfo *GenOnlineLanGameAtRow(GameWindow *games, Int row)
+{
+	if (games == nullptr || row < 0 || TheLAN == nullptr)
+	{
+		return nullptr;
+	}
+	// a sorted or searched list keeps each game in its row's item data; only a game the LAN still knows counts
+	LANGameInfo *game = static_cast<LANGameInfo *>(GadgetListBoxGetItemData(games, row));
+	for (Int i = 0; game != nullptr; ++i)
+	{
+		LANGameInfo *known = TheLAN->LookupGameByListOffset(i);
+		if (known == nullptr || known == game)
+		{
+			return known;
+		}
+	}
+	return nullptr;
+}
+
 void GenOnlineLanLobbyShutdown()
 {
+	GenOnlineListViewDetach();
 	GenOnlineLobbyDockDestroy();
 }
