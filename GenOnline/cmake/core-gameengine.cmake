@@ -258,6 +258,12 @@ genonline_platform_sources(GenOnlinePluginPlatform GAMEENGINE_SRC
     ADAPTER Null Source/GameNetwork/GenOnline/Provider/GenOnlinePluginPlatformNull.cpp
 )
 
+genonline_platform_sources(GenOnlinePluginKeys GAMEENGINE_SRC
+    ADAPTER Team Source/GameNetwork/GenOnline/Provider/GenOnlinePluginKeysTeam.cpp
+    ADAPTER Okladnoj Source/GameNetwork/GenOnline/Provider/GenOnlinePluginKeysOkladnoj.cpp
+    ADAPTER Null Source/GameNetwork/GenOnline/Provider/GenOnlinePluginKeysNull.cpp
+)
+
 genonline_platform_adapter(GenOnlinePluginPlatform GENONLINE_PLUGIN_PLATFORM_ADAPTER)
 if(GENONLINE_PLUGIN_PLATFORM_ADAPTER STREQUAL "Dlopen")
     list(APPEND GAMEENGINE_SRC Include/GameNetwork/GenOnline/Provider/GenOnlinePluginDlopenSystem.h)
