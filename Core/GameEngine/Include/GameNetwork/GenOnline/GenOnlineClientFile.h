@@ -10,6 +10,11 @@ namespace GenOnlineClientFile
 	constexpr int SchemaVersion = 1;
 	constexpr const char* SchemaVersionKey = "schema_version";
 	constexpr const char* SendCrashReportsKey = "send_crash_reports";
+	// The folder anchors the launcher passes in the data section, in UTF-8 as paths of the system. The service folder comes only
+	// from a -settings overlay, because settings.client.json lives in it. The folder that holds the user data folder of each game comes
+	// from settings.client.json or an overlay.
+	constexpr const char* ServiceFolderKey = "service_folder";
+	constexpr const char* UserDataFolderKey = "user_data_folder";
 
 	enum class ReadStatus
 	{
@@ -48,8 +53,13 @@ namespace GenOnlineClientFile
 	// Returns TRUE when the file may be written and the document to write differs from the one read from it.
 	bool ShouldSave(ReadStatus status, const nlohmann::json& onDisk, const nlohmann::json& toWrite);
 
-	// %LOCALAPPDATA%\genonline without a trailing separator, empty when the folder cannot be resolved.
+	// The genonline service folder without a trailing separator: the one the launcher passed, else genonline in the folder of the system.
+	// Empty when the folder cannot be resolved.
 	std::wstring RootFolder();
+
+	// The folder that holds the user data folder of each game, without a trailing separator: the one the launcher passed, else the folder
+	// of the system. Empty when the folder cannot be resolved.
+	std::wstring UserDataRoot();
 
 	// Replaces RootFolder() for this process, so the unit tests never write into the profile of the player. Empty restores the default.
 	void SetRootFolderOverride(const std::wstring& folder);
@@ -98,6 +108,9 @@ namespace GenOnlineClientFile
 	// The data.game_folders entry of the game, "zerohour" or "generals", in UTF-8. Empty when the section or the key is missing or not a string.
 	// The launcher writes these folders, the client only reads them.
 	std::string GameFolder(const nlohmann::json& document, const char* game);
+
+	// The data.<key> folder in UTF-8. Empty when the section or the key is missing or not a string.
+	std::string DataFolder(const nlohmann::json& document, const char* key);
 
 	// Reads the file at path for EnvironmentOverride only, so a wrong type of another key does not matter. Never creates the file.
 	std::string ReadEnvironmentOverride(const std::wstring& path);
