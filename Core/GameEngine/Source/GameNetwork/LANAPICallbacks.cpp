@@ -403,7 +403,18 @@ void LANAPI::OnGameOptions( UnsignedInt playerIP, Int playerSlot, AsciiString op
 				}
 				else if (key == "PlayerTemplate")
 				{
-					if (val >= PLAYERTEMPLATE_MIN && val < ThePlayerTemplateStore->getPlayerTemplateCount() && val != slot->getPlayerTemplate())
+					Bool allowed = val >= PLAYERTEMPLATE_MIN && val < ThePlayerTemplateStore->getPlayerTemplateCount() && val != slot->getPlayerTemplate();
+#if defined(GENONLINE)
+					// the host holds a player to its observer seats and its army limit, not only the lists it shows
+					if (allowed && val == PLAYERTEMPLATE_OBSERVER && !TheLAN->GetMyGame()->getAllowObservers())
+						allowed = FALSE;
+					if (allowed && val >= 0 && TheLAN->GetMyGame()->oldFactionsOnly())
+					{
+						const PlayerTemplate *army = ThePlayerTemplateStore->getNthPlayerTemplate(val);
+						allowed = army == nullptr || army->isOldFaction();
+					}
+#endif
+					if (allowed)
 					{
 						slot->setPlayerTemplate(val);
 						if (val == PLAYERTEMPLATE_OBSERVER)

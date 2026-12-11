@@ -26,16 +26,15 @@ def _setup_rects(zero_hour=True):
     The Game panel holds a fixed grid of options and the status list under the map. Generals has no starting cash, superweapon or army controls."""
     p = "GameSpyGameOptionsMenu.wnd:"
     rects = {
-        p + "StaticTextPlayers": (99, 87, 247, 103),
-        p + "StaticTextColor": (247, 87, 305, 103),
-        p + "StaticTextFaction": (305, 87, 429, 103),
+        p + "StaticTextPlayers": (99, 87, 217, 103),
+        p + "StaticTextColor": (217, 87, 275, 103),
+        p + "StaticTextFaction": (275, 87, 429, 103),
         p + "StaticTextTeam": (429, 87, 493, 103),
         p + "ListboxChatWindowGameSpyGameSetup": (47, 111 + SETUP_ROWS * 20, 531, 480),
         p + "TextEntryChat": (47, 486, 497, 511),
         p + "ButtonEmote": (501, 486, 531, 511),
         p + "ButtonStart": (47, 517, 219, 553),
         p + "ButtonBack": (581, 517, 753, 553),
-        p + "PanelGame": (537, 85, 753, 511),
         p + "StaticTextMapPreview": (545, 89, 745, 109),
         # the heading row is 41 to 79 tall, the pencil is a square of the 28 unit top bar button centred in it and right aligned like the room picker
         p + "ButtonEditLobby": (725, 46, 753, 74),
@@ -65,10 +64,10 @@ def _setup_rects(zero_hour=True):
         top = 105 + i * 20
         # the status cell packs the accept box, the shield and the connection bars, the player column takes the rest
         rects[p + f"GenericPing{i}"] = (47, top, 95, top + 20)
-        rects[p + f"StaticTextPlayer{i}"] = (99, top, 247, top + 20)
-        rects[p + f"ComboBoxPlayer{i}"] = (99, top, 247, top + 20)
-        rects[p + f"ComboBoxColor{i}"] = (247, top, 305, top + 20)
-        rects[p + f"ComboBoxPlayerTemplate{i}"] = (305, top, 429, top + 20)
+        rects[p + f"StaticTextPlayer{i}"] = (99, top, 217, top + 20)
+        rects[p + f"ComboBoxPlayer{i}"] = (99, top, 217, top + 20)
+        rects[p + f"ComboBoxColor{i}"] = (217, top, 275, top + 20)
+        rects[p + f"ComboBoxPlayerTemplate{i}"] = (275, top, 429, top + 20)
         rects[p + f"ComboBoxTeam{i}"] = (429, top, 493, top + 20)
         # Remove and its menu of remove options form one split button that touches the team field, its menu segment as wide as a drop-down arrow.
         rects[p + f"ButtonKick{i}"] = (493, top, 512, top + 20)

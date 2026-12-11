@@ -57,6 +57,11 @@
 #include "GameClient/GameText.h"
 #include "GameNetwork/GUIUtil.h"
 #if defined(GENONLINE)
+#include "GameClient/GenOnlineStartingCash.h"
+#include "GameClient/GadgetCheckBox.h"
+#include "GameNetwork/GenOnline/GenOnlineDefines.h"
+#endif
+#if defined(GENONLINE)
 #include "Common/LocalApiLobby.h"
 #endif
 
@@ -135,6 +140,13 @@ static GameWindow *buttonSelectMap = nullptr;
 #if defined(GENONLINE)
 // GenOnline @feature arcticdolphin 02/12/2026 The starting cash combo box exists in the GenOnline layout.
 static GameWindow *comboBoxStartingCash = nullptr;
+#if defined(GENONLINE)
+static Bool s_startingCashFocused = FALSE;
+static GameWindow *cameraHeightLabel = nullptr;
+static GameWindow *textEntryCameraHeight = nullptr;
+static Bool s_cameraHeightFocused = FALSE;
+static GameWindow *checkBoxAllowObservers = nullptr;
+#endif
 #endif
 static GameWindow *buttonChat = nullptr;
 static GameWindow *textEntryChat = nullptr;
@@ -593,21 +605,74 @@ static void handleStartPositionSelection(Int player, int startPos)
 
 #if defined(GENONLINE)
 // GenOnline @feature arcticdolphin 02/12/2026 The host sends the selected starting cash to the other players of the LAN game.
+#if defined(GENONLINE)
+static void populateArmies( GameInfo *myGame );
+
+// Sends a host change of the camera limit or the observer seats like the other settings.
+static void sendLanSetupChange( LANGameInfo *myGame )
+{
+  myGame->resetAccepted();
+  if ( myGame->amIHost() && !s_isIniting )
+  {
+    TheLAN->RequestGameOptions( GenerateGameOptionsString(), true );
+    lanUpdateSlotList();
+  }
+}
+
+static void handleCameraHeightEntry()
+{
+  LANGameInfo *myGame = TheLAN ? TheLAN->GetMyGame() : nullptr;
+  if ( myGame == nullptr || !myGame->amIHost() )
+    return;
+  const Int current = myGame->getMaxCameraHeight() > 0 ? myGame->getMaxCameraHeight() : GENONLINE_DEFAULT_LOBBY_CAMERA_ZOOM;
+  const Int height = GenOnlineCameraFieldRead( textEntryCameraHeight, current );
+  GenOnlineCameraFieldShow( textEntryCameraHeight, height );
+  if ( height == current )
+    return;
+  myGame->setMaxCameraHeight( height );
+  sendLanSetupChange( myGame );
+}
+
+// Observer is an army choice of a human slot while the host allows observers.
+static void populateArmies( GameInfo *myGame )
+{
+  for ( Int i = 0; i < lanSlots(); ++i )
+  {
+    PopulatePlayerTemplateComboBox( i, comboBoxPlayerTemplate, myGame, myGame->getAllowObservers() && !myGame->getConstSlot( i )->isAI() );
+  }
+}
+
+// A slot on Observer goes to Random once the host stops allowing observers.
+static void handleAllowObserversClick()
+{
+  LANGameInfo *myGame = TheLAN ? TheLAN->GetMyGame() : nullptr;
+  if ( myGame == nullptr || checkBoxAllowObservers == nullptr || !myGame->amIHost() )
+    return;
+  myGame->setAllowObservers( GadgetCheckBoxIsChecked( checkBoxAllowObservers ) );
+  for ( Int i = 0; i < lanSlots() && !myGame->getAllowObservers(); ++i )
+  {
+    GameSlot *slot = myGame->getSlot( i );
+    if ( slot != nullptr && slot->getPlayerTemplate() == PLAYERTEMPLATE_OBSERVER )
+      slot->setPlayerTemplate( PLAYERTEMPLATE_RANDOM );
+  }
+  populateArmies( myGame );
+  sendLanSetupChange( myGame );
+}
+#endif
+
 static void handleStartingCashSelection()
 {
 	LANGameInfo *myGame = TheLAN->GetMyGame();
 
 	if (myGame && comboBoxStartingCash)
 	{
-		Int selIndex = -1;
-		GadgetComboBoxGetSelectedPos(comboBoxStartingCash, &selIndex);
-		if (selIndex < 0)
-		{
-			return;
-		}
-
+		// the field takes a typed amount, an empty field keeps the current one
+		UnsignedInt value = GenOnlineStartingCashParse(GadgetComboBoxGetText(comboBoxStartingCash));
+		if (value == 0)
+			value = myGame->getStartingCash().countMoney();
+		GenOnlineStartingCashShow(comboBoxStartingCash, value);
 		Money startingCash;
-		startingCash.deposit( (UnsignedInt)(uintptr_t)GadgetComboBoxGetItemData( comboBoxStartingCash, selIndex ), FALSE, FALSE );
+		startingCash.deposit( value, FALSE, FALSE );
 		myGame->setStartingCash( startingCash );
 		myGame->resetAccepted();
 
@@ -716,6 +781,19 @@ void InitLanGameGadgets()
 	if (comboBoxStartingCash)
 	{
 		PopulateStartingCashComboBox(comboBoxStartingCash, TheLAN->GetMyGame());
+		GenOnlineStartingCashSetup(comboBoxStartingCash);
+		s_startingCashFocused = FALSE;
+		cameraHeightLabel = TheWindowManager->winGetWindowFromId( parentLanGameOptions, TheNameKeyGenerator->nameToKey( "LanGameOptionsMenu.wnd:MaxCameraHeightLabel" ) );
+		textEntryCameraHeight = TheWindowManager->winGetWindowFromId( parentLanGameOptions, TheNameKeyGenerator->nameToKey( "LanGameOptionsMenu.wnd:TextEntryMaxCameraHeight" ) );
+		s_cameraHeightFocused = FALSE;
+		GenOnlineCameraFieldSetup( cameraHeightLabel, textEntryCameraHeight );
+		GenOnlineCameraFieldShow( textEntryCameraHeight, TheLAN->GetMyGame()->getMaxCameraHeight() );
+		checkBoxAllowObservers = TheWindowManager->winGetWindowFromId( parentLanGameOptions, TheNameKeyGenerator->nameToKey( "LanGameOptionsMenu.wnd:CheckBoxAllowObservers" ) );
+		if ( checkBoxAllowObservers != nullptr )
+		{
+			GadgetCheckBoxSetText( checkBoxAllowObservers, TheGameText->FETCH_OR_SUBSTITUTE( "GUI:AllowObservers", L"Allow Observers" ) );
+			GadgetCheckBoxSetChecked( checkBoxAllowObservers, TheLAN->GetMyGame()->getAllowObservers() );
+		}
 	}
 #endif
 
@@ -923,6 +1001,12 @@ void LanGameOptionsMenuInit( WindowLayout *layout, void *userData )
 		if (comboBoxStartingCash)
 		{
 			comboBoxStartingCash->winEnable( FALSE );
+#if defined(GENONLINE)
+			if ( textEntryCameraHeight != nullptr )
+				textEntryCameraHeight->winEnable( FALSE );
+			if ( checkBoxAllowObservers != nullptr )
+				checkBoxAllowObservers->winEnable( FALSE );
+#endif
 		}
 #endif
 		TheLAN->GetMyGame()->setMapCRC( TheLAN->GetMyGame()->getMapCRC() );		// force a recheck
@@ -1003,16 +1087,15 @@ void updateGameOptions()
 		// GenOnline @feature arcticdolphin 02/12/2026 The combo box shows the starting cash of the current LAN game.
 		if (comboBoxStartingCash)
 		{
-			Int itemCount = GadgetComboBoxGetLength(comboBoxStartingCash);
-			for (Int index = 0; index < itemCount; index++)
-			{
-				Int value = (Int)(intptr_t)GadgetComboBoxGetItemData(comboBoxStartingCash, index);
-				if (value == theGame->getStartingCash().countMoney())
+			if (TheWindowManager->winGetFocus() != GadgetComboBoxGetEditBox(comboBoxStartingCash))
+				GenOnlineStartingCashShow(comboBoxStartingCash, theGame->getStartingCash().countMoney());
+				if ( TheWindowManager->winGetFocus() != textEntryCameraHeight )
+					GenOnlineCameraFieldShow( textEntryCameraHeight, theGame->getMaxCameraHeight() );
+				if ( checkBoxAllowObservers != nullptr && ( GadgetCheckBoxIsChecked( checkBoxAllowObservers ) != FALSE ) != ( theGame->getAllowObservers() != FALSE ) )
 				{
-					GadgetComboBoxSetSelectedPos(comboBoxStartingCash, index, TRUE);
-					break;
+					GadgetCheckBoxSetChecked( checkBoxAllowObservers, theGame->getAllowObservers() );
+					populateArmies( theGame );
 				}
-			}
 		}
 #endif
 	}
@@ -1113,6 +1196,13 @@ void LanGameOptionsMenuShutdown( WindowLayout *layout, void *userData )
 //-------------------------------------------------------------------------------------------------
 void LanGameOptionsMenuUpdate( WindowLayout * layout, void *userData)
 {
+#if defined(GENONLINE)
+	if (GenOnlineStartingCashLeft(comboBoxStartingCash, s_startingCashFocused))
+		handleStartingCashSelection();
+	if (GenOnlineFieldLeft(textEntryCameraHeight, s_cameraHeightFocused))
+		handleCameraHeightEntry();
+#endif
+
 	if(LANisShuttingDown && TheShell->isAnimFinished() && TheTransitionHandler->isFinished())
 		shutdownComplete(layout);
 	//TheLAN->update(); // this is handled in the lobby
@@ -1246,7 +1336,11 @@ WindowMsgHandledType LanGameOptionsMenuSystem( GameWindow *window, UnsignedInt m
 								if (wasAI || isAI)
 									myGame->resetAccepted();
 								if (wasAI ^ isAI)
+#if defined(GENONLINE)
+									PopulatePlayerTemplateComboBox(i, comboBoxPlayerTemplate, myGame, wasAI && myGame->getAllowObservers());
+#else
 									PopulatePlayerTemplateComboBox(i, comboBoxPlayerTemplate, myGame, wasAI);
+#endif
 								if (!s_isIniting)
 								{
 									TheLAN->RequestGameOptions(GenerateGameOptionsString(), true);
@@ -1266,6 +1360,13 @@ WindowMsgHandledType LanGameOptionsMenuSystem( GameWindow *window, UnsignedInt m
 				GameWindow *control = (GameWindow *)mData1;
 				Int controlID = control->winGetWindowId();
 
+#if defined(GENONLINE)
+				if ( checkBoxAllowObservers != nullptr && controlID == checkBoxAllowObservers->winGetWindowId() )
+				{
+					handleAllowObserversClick();
+					break;
+				}
+#endif
 				if ( controlID == buttonBackID )
 				{
 					if( mapSelectLayout )

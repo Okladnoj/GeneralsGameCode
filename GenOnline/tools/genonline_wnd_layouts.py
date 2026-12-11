@@ -472,15 +472,24 @@ KIT_LINE = (47, 55, 168)
 # windows the online setup screen adds as copies of its own windows: (new name, template, STATUS flags, [(pattern, replacement)]);
 # the rects come from FIXES. The info list gets its rows from the menu code
 # added windows that load before every sibling, because the engine hit tests the last loaded child first and a frame on top takes the clicks of the controls inside it
-SETUP_BACK_WINDOWS = {"PanelGame"}
+SETUP_BACK_WINDOWS = set()
 TOOLTIP_LINE_RE = r'^[ \t]*TOOLTIPTEXT[ \t]*=[ \t]*"[^"]*";\r?\n'
 
 SETUP_ADDED_WINDOWS = {
+    # the options of the online setup on the skirmish and LAN screens: Limit Armies in Zero Hour, since Generals has no generals'
+    # armies to limit, the camera height and, on LAN, the observer seats; the menu code sets the label text
+    **{f"Window/Menus/{menu}.wnd": (
+        ("CheckBoxLimitArmies", "CheckboxLimitSuperweapons", "ENABLED+IMAGE",
+         [(r'"TOOLTIP:LimitSuperweapons"', '"TOOLTIP:LimitArmies"'), (r'"GUI:LimitSuperweapons"', '"GUI:LimitArmies"')]),
+        ("MaxCameraHeightLabel", "TextEntryMapDisplay", "ENABLED", []),
+        ("TextEntryMaxCameraHeight", entry, "ENABLED+IMAGE", []),
+        *((("CheckBoxAllowObservers", "CheckboxLimitSuperweapons", "ENABLED+IMAGE",
+            [(TOOLTIP_LINE_RE, ""), (r'"GUI:LimitSuperweapons"', '"GUI:AllowObservers"')]),) if menu == "LanGameOptionsMenu" else ()))
+       for menu, entry in (("SkirmishGameOptionsMenu", "TextEntryPlayerName"), ("LanGameOptionsMenu", "TextEntryChat"))},
     "Window/Menus/GameSpyGameOptionsMenu.wnd": (
         *(("Button" + kind + str(i), "ButtonEmote", "ENABLED+HIDDEN+NOFOCUS", [])
           for i in range(8) for kind in ("Kick", "Ban")),
-        ("PanelGame", "LINE", "ENABLED+NOINPUT+NOFOCUS",
-         [(r'(^[ \t]*ENABLEDDRAWDATA[ \t]*=[ \t]*IMAGE: NoImage, COLOR: 0 0 0 0, BORDERCOLOR: )\d+ \d+ \d+', r"\g<1>%d %d %d" % KIT_LINE)]),
+        MAP_SYMBOLS_WINDOW,
         # the Edit button of the Game panel header, its text is set by the menu code
         ("ButtonEditLobby", "ButtonSelectMap", "ENABLED+IMAGE",
          [(TOOLTIP_LINE_RE, ""), (r'^[ \t]*TEXT[ \t]*=[ \t]*"[^"]*";\r?\n', ""),
@@ -3220,8 +3229,9 @@ def _skirmish_rects():
         "StaticTextFaction": (columns[2][0], heading[0], columns[2][1], heading[1]),
         "StaticTextTeam": (columns[3][0], heading[0], columns[3][1], heading[1]),
         **_map_column_rects("GUI:StartingMoney"),
-        "StaticTextBattleHonors1": (657, 451, SCREEN_RIGHT, 467), "SliderGameSpeed": (657, 467, 723, 493),
-        "StaticTextGameSpeed": (727, 469, SCREEN_RIGHT, 491),
+        # the game speed has a row of its own under the starting cash: label, slider and its value
+        "StaticTextBattleHonors1": (542, 406, 640, 426), "SliderGameSpeed": (644, 406, 727, 426),
+        "StaticTextGameSpeed": (731, 406, SCREEN_RIGHT, 426),
         # the career stats frame and the battle honors frame keep no name of their own, so they are found by where the rules above leave them;
         # the honors half sits behind the list and the stats half holds the stats, so the two read as one box with a divider
         (44, 348 if SLOTS <= 8 else 393, 286, 509): (298, box_top, left_end, bottom),
@@ -3247,11 +3257,15 @@ def _map_column_rects(cash_label):
     left, right, bottom = 542, SCREEN_RIGHT, SCREEN_CONTENT_BOTTOM
     return {
         "StaticTextMapPreview": (left, SCREEN_HEADING[0], right, SCREEN_HEADING[1]),
-        # square on a 16:9 screen
-        "MapWindow": (left, SCREEN_CONTENT_TOP, right, 393),
-        "TextEntryMapDisplay": (left, 397, right, 419), "ButtonSelectMap": (left, 423, right, 447),
-        cash_label: (left, 451, 652, 467), "ComboBoxStartingCash": (left, 469, 652, 491),
-        "CheckboxLimitSuperweapons": (left, 495, right, bottom),
+        # the map of the online setup: 148 units square, centred over the column
+        "MapWindow": (580, SCREEN_CONTENT_TOP, 728, SCREEN_CONTENT_TOP + 148),
+        "TextEntryMapDisplay": (left, 246, right, 266), "ButtonSelectMap": (left, 270, right, 294),
+        # the starting cash and the camera height side by side, each label over its field
+        cash_label: (left, 300, 652, 317), "MaxCameraHeightLabel": (656, 300, right, 317),
+        "ComboBoxStartingCash": (left, 318, 652, 340), "TextEntryMaxCameraHeight": (656, 318, right, 340),
+        # one row for each limit
+        "CheckboxLimitSuperweapons": (left, 346, right, 364), "CheckBoxLimitArmies": (left, 366, right, 384),
+        "CheckBoxAllowObservers": (left, 386, right, 404),
     }
 
 
@@ -3488,17 +3502,20 @@ ZEROHOUR_RECTS = {
        for name in ("window/menus/lanlobbymenu.wnd", "window/menus/wolcustomlobby.wnd")},
     # the LAN lobby like the online one: no section headings or Game Info box, the lists from under the title line and the clear
     # button inside the name field; the client hides the dropped windows, the dock then sizes the sections
-    "window/menus/lanlobbymenu.wnd": {"TextEntryChat": (SCREEN_LEFT, 489, 732, 511), "ButtonEmote": (736, 489, SCREEN_RIGHT, 511),
+    "window/menus/lanlobbymenu.wnd": {"StaticTextPlayerName": (470, 41, 538, 63), "TextEntryChat": (SCREEN_LEFT, 489, 732, 511), "ButtonEmote": (736, 489, SCREEN_RIGHT, 511),
                                       "TextEntryPlayerName": (542, 41, SCREEN_RIGHT, 63), "ListboxGames": (SCREEN_LEFT, 76, 536, 301),
                                       "ListboxPlayers": (542, 76, SCREEN_RIGHT, 301), "ListboxChatWindowLanLobby": (SCREEN_LEFT, 307, SCREEN_RIGHT, 482)},
 }
 
 GENERALS_CONTROLS = {
     # The starting cash of a Generals game sits under the Select Map button, the list under it moves down by GENERALS_RECTS.
+    # the starting cash and its label, and on LAN the observer seats, in the places of the Zero Hour map column
     "window/menus/skirmishgameoptionsmenu.wnd": ("Menus/SkirmishGameOptionsMenu.wnd", "SubParent", {
-        "ComboBoxStartingCash": (548, 328, 715, 348)}),
+        "GUI:StartingMoney": None, "ComboBoxStartingCash": None}),
     "window/menus/langameoptionsmenu.wnd": ("Menus/LanGameOptionsMenu.wnd", "GadgetParent", {
-        "ComboBoxStartingCash": (546, 316, 714, 336)}),
+        "GUI:StartingMoney": None, "ComboBoxStartingCash": None,
+        # Generals has neither limit, so the observer seats take the first limit row
+        "CheckBoxAllowObservers": (537, 347, 754, 365)}),
     "window/diplomacy.wnd": ("Diplomacy.wnd", "InGameParent", {
         **{f"ButtonReport{row}": (420, 94 + 32 * row, 490, 118 + 32 * row) for row in range(8)},
         **{f"ButtonBlock{row}": (494, 94 + 32 * row, 564, 118 + 32 * row) for row in range(8)}}),

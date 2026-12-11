@@ -71,6 +71,11 @@
 #include "GameClient/MessageBox.h"
 #include "GameNetwork/GameInfo.h"
 #include "GameNetwork/GUIUtil.h"
+#if defined(GENONLINE)
+#include "Common/PlayerTemplate.h"
+#include "GameClient/GenOnlineStartingCash.h"
+#include "GameNetwork/GenOnline/GenOnlineDefines.h"
+#endif
 #include "GameNetwork/IPEnumeration.h"
 #include "WWDownload/Registry.h"
 #if defined(GENONLINE)
@@ -149,6 +154,13 @@ static GameWindow *windowMap = nullptr;
 static GameWindow *textEntryPlayerName = nullptr;
 static GameWindow *checkBoxLimitSuperweapons = nullptr;
 static GameWindow *comboBoxStartingCash = nullptr;
+#if defined(GENONLINE)
+static GameWindow *checkBoxLimitArmies = nullptr;
+static Bool s_startingCashFocused = FALSE;
+static GameWindow *cameraHeightLabel = nullptr;
+static GameWindow *textEntryCameraHeight = nullptr;
+static Bool s_cameraHeightFocused = FALSE;
+#endif
 static GameWindow *comboBoxPlayer[MAX_SLOTS] = {0};
 
 static GameWindow *comboBoxColor[MAX_SLOTS] = {0};
@@ -1125,14 +1137,54 @@ static void handleStartingCashSelection()
 
   if (myGame)
   {
+#if defined(GENONLINE)
+    // the field takes a typed amount, an empty field keeps the current one
+    UnsignedInt value = GenOnlineStartingCashParse(GadgetComboBoxGetText(comboBoxStartingCash));
+    if (value == 0)
+      value = myGame->getStartingCash().countMoney();
+    GenOnlineStartingCashShow(comboBoxStartingCash, value);
+    Money startingCash;
+    startingCash.deposit( value, FALSE, FALSE );
+#else
     Int selIndex;
     GadgetComboBoxGetSelectedPos(comboBoxStartingCash, &selIndex);
 
     Money startingCash;
     startingCash.deposit( (UnsignedInt)(uintptr_t)GadgetComboBoxGetItemData( comboBoxStartingCash, selIndex ), FALSE, FALSE );
+#endif
     myGame->setStartingCash( startingCash );
   }
 }
+
+#if defined(GENONLINE)
+// Lists only the armies the game allows, so Limit Armies leaves the three original armies.
+static void populateArmies( GameInfo *myGame )
+{
+  for ( Int i = 0; i < skirmishSlots(); ++i )
+  {
+    PopulatePlayerTemplateComboBox( i, comboBoxPlayerTemplate, myGame, FALSE );
+  }
+}
+
+// A slot on an army the limit leaves out goes to Random.
+static void handleLimitArmiesClick()
+{
+  GameInfo *myGame = TheSkirmishGameInfo;
+  if ( myGame == nullptr || checkBoxLimitArmies == nullptr )
+    return;
+
+  myGame->setOldFactionsOnly( GadgetCheckBoxIsChecked( checkBoxLimitArmies ) );
+  for ( Int i = 0; i < skirmishSlots(); ++i )
+  {
+    GameSlot *slot = myGame->getSlot( i );
+    const PlayerTemplate *army = ( slot != nullptr && slot->getPlayerTemplate() >= 0 ) ? ThePlayerTemplateStore->getNthPlayerTemplate( slot->getPlayerTemplate() ) : nullptr;
+    if ( myGame->oldFactionsOnly() && army != nullptr && !army->isOldFaction() )
+      slot->setPlayerTemplate( PLAYERTEMPLATE_RANDOM );
+  }
+  populateArmies( myGame );
+  skirmishUpdateSlotList();
+}
+#endif
 
 static void handleLimitSuperweaponsClick()
 {
@@ -1191,6 +1243,16 @@ void InitSkirmishGameGadgets()
   comboBoxStartingCash = TheWindowManager->winGetWindowFromId( parentSkirmishGameOptions, comboBoxStartingCashID );
   DEBUG_ASSERTCRASH(comboBoxStartingCash, ("Could not find the comboBoxStartingCash"));
   PopulateStartingCashComboBox(comboBoxStartingCash, TheSkirmishGameInfo );
+#if defined(GENONLINE)
+  GenOnlineStartingCashSetup(comboBoxStartingCash);
+  s_startingCashFocused = FALSE;
+  cameraHeightLabel = TheWindowManager->winGetWindowFromId( parentSkirmishGameOptions, TheNameKeyGenerator->nameToKey( "SkirmishGameOptionsMenu.wnd:MaxCameraHeightLabel" ) );
+  textEntryCameraHeight = TheWindowManager->winGetWindowFromId( parentSkirmishGameOptions, TheNameKeyGenerator->nameToKey( "SkirmishGameOptionsMenu.wnd:TextEntryMaxCameraHeight" ) );
+  s_cameraHeightFocused = FALSE;
+  GenOnlineCameraFieldSetup( cameraHeightLabel, textEntryCameraHeight );
+  GenOnlineCameraFieldShow( textEntryCameraHeight, TheSkirmishGameInfo->getMaxCameraHeight() );
+  checkBoxLimitArmies = TheWindowManager->winGetWindowFromId( parentSkirmishGameOptions, TheNameKeyGenerator->nameToKey( "SkirmishGameOptionsMenu.wnd:CheckBoxLimitArmies" ) );
+#endif
 
 	textEntryPlayerNameID = TheNameKeyGenerator->nameToKey( "SkirmishGameOptionsMenu.wnd:TextEntryPlayerName" );
   textEntryPlayerName = TheWindowManager->winGetWindowFromId( nullptr, textEntryPlayerNameID );
@@ -1371,6 +1433,15 @@ void updateSkirmishGameOptions()
 	}
 
   GadgetCheckBoxSetChecked( checkBoxLimitSuperweapons, TheSkirmishGameInfo->getSuperweaponRestriction() != 0 );
+#if defined(GENONLINE)
+  if ( TheWindowManager->winGetFocus() != GadgetComboBoxGetEditBox(comboBoxStartingCash) )
+    GenOnlineStartingCashShow( comboBoxStartingCash, TheSkirmishGameInfo->getStartingCash().countMoney() );
+  if ( checkBoxLimitArmies != nullptr && ( GadgetCheckBoxIsChecked( checkBoxLimitArmies ) != FALSE ) != ( TheSkirmishGameInfo->oldFactionsOnly() != FALSE ) )
+  {
+    GadgetCheckBoxSetChecked( checkBoxLimitArmies, TheSkirmishGameInfo->oldFactionsOnly() );
+    populateArmies( TheSkirmishGameInfo );
+  }
+#else
   Int itemCount = GadgetComboBoxGetLength(comboBoxStartingCash);
   Int index = 0;
   for ( ; index < itemCount; index++ )
@@ -1384,6 +1455,7 @@ void updateSkirmishGameOptions()
   }
 
   DEBUG_ASSERTCRASH( index < itemCount, ("Could not find new starting cash amount %d in list", TheSkirmishGameInfo->getStartingCash().countMoney() ) );
+#endif
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1605,6 +1677,16 @@ void SkirmishGameOptionsMenuShutdown( WindowLayout *layout, void *userData )
 //-------------------------------------------------------------------------------------------------
 void SkirmishGameOptionsMenuUpdate( WindowLayout * layout, void *userData)
 {
+#if defined(GENONLINE)
+	if (GenOnlineStartingCashLeft(comboBoxStartingCash, s_startingCashFocused))
+		handleStartingCashSelection();
+	if (GenOnlineFieldLeft(textEntryCameraHeight, s_cameraHeightFocused) && TheSkirmishGameInfo != nullptr)
+	{
+		const Int current = TheSkirmishGameInfo->getMaxCameraHeight() > 0 ? TheSkirmishGameInfo->getMaxCameraHeight() : GENONLINE_DEFAULT_LOBBY_CAMERA_ZOOM;
+		TheSkirmishGameInfo->setMaxCameraHeight( GenOnlineCameraFieldRead( textEntryCameraHeight, current ) );
+		GenOnlineCameraFieldShow( textEntryCameraHeight, TheSkirmishGameInfo->getMaxCameraHeight() );
+	}
+#endif
 	if (TheGameLogic->isInShellGame() && TheGameLogic->getFrame() == 1)
 	{
 		SignalUIInteraction(SHELL_SCRIPT_HOOK_SKIRMISH_ENTERED_FROM_GAME);
@@ -1813,6 +1895,12 @@ WindowMsgHandledType SkirmishGameOptionsMenuSystem( GameWindow *window, Unsigned
 					stats.write();
 					populateSkirmishBattleHonors();
 				}
+#if defined(GENONLINE)
+        else if ( checkBoxLimitArmies != nullptr && controlID == checkBoxLimitArmies->winGetWindowId() )
+        {
+          handleLimitArmiesClick();
+        }
+#endif
         else if ( controlID == checkBoxLimitSuperweaponsID )
         {
           handleLimitSuperweaponsClick();

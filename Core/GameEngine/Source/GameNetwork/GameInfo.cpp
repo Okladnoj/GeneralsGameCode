@@ -45,6 +45,9 @@
 #include "GameNetwork/LANAPICallbacks.h"	// for testing packet size
 #include "WWLib/strtok_r.h"
 #include "ICU/utf8.h"
+#if defined(GENONLINE)
+#include "GameNetwork/GenOnline/GenOnlineSlotValidation.h"
+#endif
 
 
 
@@ -1091,6 +1094,13 @@ static AsciiString buildGameInfoAsciiString(const GameInfo& game, const AsciiStr
 		game.getStartingCash().countMoney(), game.oldFactionsOnly() ? 'Y' : 'N' );
 #endif
 
+#if defined(GENONLINE)
+	// older parsers skip keys they do not know
+	AsciiString genOnlineOptions;
+	genOnlineOptions.format("CH=%d;AO=%c;", game.getMaxCameraHeight(), game.getAllowObservers() ? 'Y' : 'N');
+	optionsString.concat(genOnlineOptions);
+#endif
+
 	//add player info for each slot
 	optionsString.concat(slotListID);
 	optionsString.concat('=');
@@ -1241,6 +1251,10 @@ Bool ParseAsciiStringToGameInfo(GameInfo *game, AsciiString options)
 	Int crc = 100;
 	Bool sawCRC = FALSE;
   Bool oldFactionsOnly = FALSE;
+#if defined(GENONLINE)
+	Int maxCameraHeight = 0;
+	Bool allowObservers = TRUE;
+#endif
 	Int useStats = TRUE;
   Money startingCash = TheGlobalData->m_defaultStartingCash;
   UnsignedShort restriction = 0; // Always the default
@@ -1366,6 +1380,19 @@ Bool ParseAsciiStringToGameInfo(GameInfo *game, AsciiString options)
       oldFactionsOnly = ( val.compareNoCase( "Y" ) == 0 );
       sawOldFactions = TRUE;
     }
+#if defined(GENONLINE)
+		else if (key.compare("CH") == 0)
+		{
+			// 0 keeps the default limit, any other value comes into the range a host can type
+			maxCameraHeight = atoi(val.str());
+			if (maxCameraHeight != 0)
+				maxCameraHeight = GenOnlineLobbyCameraHeightInRange(maxCameraHeight);
+		}
+		else if (key.compare("AO") == 0)
+		{
+			allowObservers = (val.compareNoCase("Y") == 0);
+		}
+#endif
 		else if (key.getLength() == 1 && *key.str() == slotListID)
 		{
 			sawSlotlist = true;
@@ -1764,6 +1791,10 @@ Bool ParseAsciiStringToGameInfo(GameInfo *game, AsciiString options)
 		game->setSuperweaponRestriction(restriction);
 		game->setStartingCash(startingCash);
 		game->setOldFactionsOnly(oldFactionsOnly);
+#if defined(GENONLINE)
+		game->setMaxCameraHeight(maxCameraHeight);
+		game->setAllowObservers(allowObservers);
+#endif
 
 		return true;
 	}

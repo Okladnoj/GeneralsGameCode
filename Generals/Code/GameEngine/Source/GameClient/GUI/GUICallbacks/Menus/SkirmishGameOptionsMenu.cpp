@@ -69,6 +69,10 @@
 #include "GameClient/MessageBox.h"
 #include "GameNetwork/GameInfo.h"
 #include "GameNetwork/GUIUtil.h"
+#if defined(GENONLINE)
+#include "GameClient/GenOnlineStartingCash.h"
+#include "GameNetwork/GenOnline/GenOnlineDefines.h"
+#endif
 #include "GameNetwork/IPEnumeration.h"
 #include "WWDownload/Registry.h"
 #if defined(GENONLINE)
@@ -145,6 +149,12 @@ static GameWindow *buttonSelectMap = nullptr;
 #if defined(GENONLINE)
 // GenOnline @feature arcticdolphin 02/12/2026 The starting cash combo box exists in the GenOnline layout.
 static GameWindow *comboBoxStartingCash = nullptr;
+#if defined(GENONLINE)
+static Bool s_startingCashFocused = FALSE;
+static GameWindow *cameraHeightLabel = nullptr;
+static GameWindow *textEntryCameraHeight = nullptr;
+static Bool s_cameraHeightFocused = FALSE;
+#endif
 #endif
 static GameWindow *textEntryMapDisplay = nullptr;
 static GameWindow *buttonReset = nullptr;
@@ -1085,15 +1095,13 @@ static void handleStartingCashSelection()
 
 	if (myGame && comboBoxStartingCash)
 	{
-		Int selIndex = -1;
-		GadgetComboBoxGetSelectedPos(comboBoxStartingCash, &selIndex);
-		if (selIndex < 0)
-		{
-			return;
-		}
-
+		// the field takes a typed amount, an empty field keeps the current one
+		UnsignedInt value = GenOnlineStartingCashParse(GadgetComboBoxGetText(comboBoxStartingCash));
+		if (value == 0)
+			value = myGame->getStartingCash().countMoney();
+		GenOnlineStartingCashShow(comboBoxStartingCash, value);
 		Money startingCash;
-		startingCash.deposit( (UnsignedInt)(uintptr_t)GadgetComboBoxGetItemData( comboBoxStartingCash, selIndex ), FALSE, FALSE );
+		startingCash.deposit( value, FALSE, FALSE );
 		myGame->setStartingCash( startingCash );
 	}
 }
@@ -1159,6 +1167,13 @@ void InitSkirmishGameGadgets()
 	if (comboBoxStartingCash)
 	{
 		PopulateStartingCashComboBox(comboBoxStartingCash, TheSkirmishGameInfo);
+		GenOnlineStartingCashSetup(comboBoxStartingCash);
+		s_startingCashFocused = FALSE;
+		cameraHeightLabel = TheWindowManager->winGetWindowFromId( parentSkirmishGameOptions, TheNameKeyGenerator->nameToKey( "SkirmishGameOptionsMenu.wnd:MaxCameraHeightLabel" ) );
+		textEntryCameraHeight = TheWindowManager->winGetWindowFromId( parentSkirmishGameOptions, TheNameKeyGenerator->nameToKey( "SkirmishGameOptionsMenu.wnd:TextEntryMaxCameraHeight" ) );
+		s_cameraHeightFocused = FALSE;
+		GenOnlineCameraFieldSetup( cameraHeightLabel, textEntryCameraHeight );
+		GenOnlineCameraFieldShow( textEntryCameraHeight, TheSkirmishGameInfo->getMaxCameraHeight() );
 	}
 #endif
 
@@ -1442,16 +1457,8 @@ void SkirmishGameOptionsMenuInit( WindowLayout *layout, void *userData )
 	// GenOnline @feature arcticdolphin 02/12/2026 The combo box shows the starting cash of the skirmish game info.
 	if (comboBoxStartingCash)
 	{
-		Int itemCount = GadgetComboBoxGetLength(comboBoxStartingCash);
-		for (Int index = 0; index < itemCount; index++)
-		{
-			Int value = (Int)(intptr_t)GadgetComboBoxGetItemData(comboBoxStartingCash, index);
-			if (value == TheSkirmishGameInfo->getStartingCash().countMoney())
-			{
-				GadgetComboBoxSetSelectedPos(comboBoxStartingCash, index, TRUE);
-				break;
-			}
-		}
+		if (TheWindowManager->winGetFocus() != GadgetComboBoxGetEditBox(comboBoxStartingCash))
+			GenOnlineStartingCashShow(comboBoxStartingCash, TheSkirmishGameInfo->getStartingCash().countMoney());
 	}
 #endif
 
@@ -1572,6 +1579,17 @@ void SkirmishGameOptionsMenuShutdown( WindowLayout *layout, void *userData )
 //-------------------------------------------------------------------------------------------------
 void SkirmishGameOptionsMenuUpdate( WindowLayout * layout, void *userData)
 {
+#if defined(GENONLINE)
+	if (GenOnlineStartingCashLeft(comboBoxStartingCash, s_startingCashFocused))
+		handleStartingCashSelection();
+	if (GenOnlineFieldLeft(textEntryCameraHeight, s_cameraHeightFocused) && TheSkirmishGameInfo != nullptr)
+	{
+		const Int current = TheSkirmishGameInfo->getMaxCameraHeight() > 0 ? TheSkirmishGameInfo->getMaxCameraHeight() : GENONLINE_DEFAULT_LOBBY_CAMERA_ZOOM;
+		TheSkirmishGameInfo->setMaxCameraHeight( GenOnlineCameraFieldRead( textEntryCameraHeight, current ) );
+		GenOnlineCameraFieldShow( textEntryCameraHeight, TheSkirmishGameInfo->getMaxCameraHeight() );
+	}
+#endif
+
 	if (TheGameLogic->isInShellGame() && TheGameLogic->getFrame() == 1)
 	{
 		SignalUIInteraction(SHELL_SCRIPT_HOOK_SKIRMISH_ENTERED_FROM_GAME);

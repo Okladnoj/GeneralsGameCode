@@ -55,6 +55,7 @@
 #include "GameClient/KeyDefs.h"
 #include "GameClient/GameWindowManager.h"
 #include "GameClient/GadgetComboBox.h"
+#include "GameClient/GenOnlineStartingCash.h"
 #include "GameClient/GadgetListBox.h"
 #include "GameClient/GadgetTextEntry.h"
 #include "GameClient/GUI/ChatCompletionSets.h"
@@ -1029,52 +1030,12 @@ static void handleTeamSelection(int index)
 // The starting cash field holds a plain number, so the host can type any amount.
 static void showStartingCash(UnsignedInt value)
 {
-	UnicodeString text;
-	text.format(L"%u", value);
-	if (wcscmp(GadgetComboBoxGetText(comboBoxStartingCash).str(), text.str()) != 0)
-		GadgetComboBoxSetText(comboBoxStartingCash, text);
-}
-
-// Reads the digits of the field, so a preset entry such as "$10000" reads as 10000, and rounds to the nearest 5000.
-static UnsignedInt parseStartingCash(const UnicodeString& text)
-{
-	UnsignedInt value = 0;
-	for (const WideChar* c = text.str(); *c != 0; ++c)
-	{
-		if (*c >= L'0' && *c <= L'9' && value < 100000000)
-			value = value * 10 + (UnsignedInt)(*c - L'0');
-	}
-	return ((value + 2500) / 5000) * 5000;
+	GenOnlineStartingCashShow(comboBoxStartingCash, value);
 }
 
 static void setupStartingCashField()
 {
-	GadgetComboBoxSetIsEditable(comboBoxStartingCash, TRUE);
-	GameWindow* editBox = GadgetComboBoxGetEditBox(comboBoxStartingCash);
-	// The editable helper only ORs status flags in, so the NO_INPUT flag from the layout stays set unless it is cleared here.
-	if (editBox != nullptr)
-		editBox->winClearStatus(WIN_STATUS_NO_INPUT);
-	EntryData* entry = editBox ? (EntryData*)editBox->winGetUserData() : nullptr;
-	if (entry != nullptr)
-	{
-		entry->numericalOnly = TRUE;
-		entry->maxTextLen = 7;
-		GadgetTextEntrySetPrefixText(editBox, UnicodeString(L"$"));
-	}
-
-	// The drop-down lists only the INI amounts, the host types any other amount into the field.
-	GadgetComboBoxReset(comboBoxStartingCash);
-	MultiplayerStartingMoneyList amounts = TheMultiplayerSettings->getStartingMoneyList();
-	std::sort(amounts.begin(), amounts.end(), [](const Money &a, const Money &b) { return a.countMoney() < b.countMoney(); });
-	amounts.erase(std::unique(amounts.begin(), amounts.end(), [](const Money &a, const Money &b) { return a.amountEqual(b); }), amounts.end());
-	for (const Money &amount : amounts)
-	{
-		const UnsignedInt value = amount.countMoney();
-		UnicodeString text;
-		text.format(TheGameText->fetch("GUI:StartingMoneyFormat"), value);
-		const Int index = GadgetComboBoxAddEntry(comboBoxStartingCash, text, comboBoxStartingCash->winGetEnabledTextColor());
-		GadgetComboBoxSetItemData(comboBoxStartingCash, index, (void *)(uintptr_t)value);
-	}
+	GenOnlineStartingCashSetup(comboBoxStartingCash);
 }
 
 static void handleStartingCashSelection()
@@ -1083,7 +1044,7 @@ static void handleStartingCashSelection()
 	GenOnlineLobbyInterface* pLobbyInterface = GenOnlineServicesManager::GetInterface<GenOnlineLobbyInterface>();
 	GenOnlineGame* game = pLobbyInterface == nullptr ? nullptr : pLobbyInterface->GetCurrentGame();
 	const UnsignedInt current = game == nullptr ? 0 : game->getStartingCash().countMoney();
-	UnsignedInt startingCashValue = parseStartingCash(GadgetComboBoxGetText(comboBoxStartingCash));
+	UnsignedInt startingCashValue = GenOnlineStartingCashParse(GadgetComboBoxGetText(comboBoxStartingCash));
 	if (startingCashValue == 0)
 		startingCashValue = current;
 	showStartingCash(startingCashValue);
@@ -1918,12 +1879,10 @@ static void updateCameraHeightFocus()
 static void updateStartingCashFocus()
 {
 	static Bool s_cashEntryFocused = FALSE;
-	const Bool focused = comboBoxStartingCash != nullptr && TheWindowManager->winGetFocus() == GadgetComboBoxGetEditBox(comboBoxStartingCash);
-	if (s_cashEntryFocused && !focused && !syncingOptions)
+	if (GenOnlineStartingCashLeft(comboBoxStartingCash, s_cashEntryFocused) && !syncingOptions)
 	{
 		handleStartingCashSelection();
 	}
-	s_cashEntryFocused = focused;
 }
 
 // The host changes the observer seat and the army limit in the lobby. A new lobby starts with the last army limit and always allows observers.
