@@ -1,2 +1,2 @@
 genonline_platform_profile(posix)
-genonline_platform_use(GenOnlineExecutableCrc Pinned)
+genonline_platform_use(GenOnlineExecutableCrc ReleaseBuild)

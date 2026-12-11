@@ -25,7 +25,12 @@
 // The adapter of a platform whose program is the release program.
 namespace GenOnlineExecutableCrc
 {
-bool GetPinned(UnsignedInt&)
+void FetchReleaseProgramCrc(std::function<void()> fnDone)
+{
+	fnDone();
+}
+
+bool GetReleaseProgramCrc(UnsignedInt&)
 {
 	return false;
 }
