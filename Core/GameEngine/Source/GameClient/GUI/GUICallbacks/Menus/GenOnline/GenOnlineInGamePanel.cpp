@@ -2059,6 +2059,14 @@ namespace
 				closePanel();
 			}
 			return TRUE;
+		case KEY_LCTRL:
+		case KEY_RCTRL:
+		case KEY_LALT:
+		case KEY_RALT:
+		case KEY_LSHIFT:
+		case KEY_RSHIFT:
+			// the game keeps the modes of the modifier keys, so it sees their presses and releases while the panel is open
+			return FALSE;
 		default:
 			return !isPanelKey(key, state);
 		}

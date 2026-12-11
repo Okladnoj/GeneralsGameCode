@@ -62,6 +62,7 @@
 #include "GameClient/GameWindowID.h"
 #include "GameClient/GUICallbacks.h"
 #include "GameClient/InGameUI.h"
+#include "GameClient/Keyboard.h"
 #include "GameClient/VideoPlayer.h"
 #include "GameClient/Mouse.h"
 #if defined(GENONLINE)
@@ -1850,6 +1851,21 @@ void InGameUI::update()
 {
 	//USE_PERF_TIMER(InGameUI_update)
 	Int i;
+
+#if defined(GENONLINE)
+	// GenOnline @bugfix arcticdolphin 11/12/2026 Force attack (CTRL), waypoints (ALT) and prefer selection (SHIFT) end when
+	// their key is up. A window that held the keyboard, such as the in-game panel, the disconnect screen or a chat line, could
+	// keep the release from the game and leave the mode on, so a click attacked or set a waypoint instead of selecting.
+	if (TheKeyboard != nullptr)
+	{
+		if (m_forceAttackMode && !TheKeyboard->isCtrl())
+			setForceAttackMode(false);
+		if (m_waypointMode && !TheKeyboard->isAlt())
+			setWaypointMode(false);
+		if (m_preferSelection && !TheKeyboard->isShift())
+			setPreferSelectionMode(false);
+	}
+#endif
 
 	/// @todo make sure this code gets called even when the UI is not being drawn
 	if ( m_videoStream && m_videoBuffer )
