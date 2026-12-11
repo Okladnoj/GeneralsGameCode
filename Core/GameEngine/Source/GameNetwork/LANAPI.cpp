@@ -909,6 +909,10 @@ void LANAPI::RequestGameCreate( UnicodeString gameName, Bool isDirectConnect )
 	// Create the local game object
 	m_inLobby = false;
 	LANGameInfo *myGame = NEW LANGameInfo;
+#if defined(GENONLINE)
+	// GenOnline @feature arcticdolphin 11/12/2026 A host with the 12 slot permission hosts a 12 slot game.
+	myGame->setSlotCount(GenOnlineHostSlotCount());
+#endif
 
 	myGame->setSeed(GetTickCount());
 

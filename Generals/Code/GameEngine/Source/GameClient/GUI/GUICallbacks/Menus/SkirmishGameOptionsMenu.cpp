@@ -1365,6 +1365,11 @@ void SkirmishGameOptionsMenuInit( WindowLayout *layout, void *userData )
   TheSkirmishGameInfo->init();
   TheSkirmishGameInfo->clearSlotList();
 	TheSkirmishGameInfo->reset();
+#if defined(GENONLINE)
+	// GenOnline @feature arcticdolphin 11/12/2026 The game has the slots of the layout the shell opened.
+	const Int layoutSlots = GenOnlineLayoutSlotCount(layout->getFilename().str());
+	TheSkirmishGameInfo->setSlotCount(layoutSlots);
+#endif
   Int localIP = TheSkirmishGameInfo->getSlot(0)->getIP();
 	TheSkirmishGameInfo->setLocalIP(localIP);
 
@@ -1393,6 +1398,11 @@ void SkirmishGameOptionsMenuInit( WindowLayout *layout, void *userData )
 	TheSkirmishGameInfo->setSlot(1, gSlot);
 
 	ParseAsciiStringToGameInfo(TheSkirmishGameInfo, prefs.getSlotList());
+#if defined(GENONLINE)
+	// GenOnline @feature arcticdolphin 11/12/2026 The saved slot list can come from a game with the other slot count.
+	if (TheSkirmishGameInfo->getSlotCount() != layoutSlots)
+		TheSkirmishGameInfo->setSlotCount(layoutSlots);
+#endif
 	TheSkirmishGameInfo->setSeed(GetTickCount());
 
 	UnsignedInt isPreorder = 0;
@@ -1737,7 +1747,12 @@ WindowMsgHandledType SkirmishGameOptionsMenuSystem( GameWindow *window, Unsigned
 				{
 					sandboxOk = FALSE;
 					//buttonBack->winEnable( false );
+#if defined(GENONLINE)
+					// GenOnline @feature arcticdolphin 11/12/2026 A 12 slot game shows the 12 start positions of the 12 row layout.
+					skirmishMapSelectLayout = TheWindowManager->winCreateLayout( GenOnlineLayoutForSlots("Menus/SkirmishMapSelectMenu.wnd", skirmishSlots()) );
+#else
 					skirmishMapSelectLayout = TheWindowManager->winCreateLayout( "Menus/SkirmishMapSelectMenu.wnd" );
+#endif
 					skirmishMapSelectLayout->runInit();
 					skirmishMapSelectLayout->hide( FALSE );
 					skirmishMapSelectLayout->bringForward();

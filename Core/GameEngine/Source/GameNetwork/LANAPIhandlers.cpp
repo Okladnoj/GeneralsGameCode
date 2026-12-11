@@ -386,6 +386,24 @@ void LANAPI::handleRequestJoin( LANMessage *msg, UnsignedInt senderIP )
 			{
 				if (m_currentGame->getLANSlot(player)->isOpen())
 				{
+#if defined(GENONLINE)
+					// GenOnline @feature arcticdolphin 11/12/2026 The options of 12 players do not fit the LAN packet, so a 12 slot game takes a player only while they still fit.
+					if (GenOnlineIsWideSlotCount(m_currentGame->getSlotCount()))
+					{
+						const LANGameSlot openSlot = *m_currentGame->getLANSlot(player);
+						LANGameSlot trial;
+						trial.setState(SLOT_PLAYER, incomingName);
+						trial.setIP(senderIP);
+						m_currentGame->setSlot(player, trial);
+						const Bool fits = GenOnlineLanOptionsFit(m_currentGame);
+						m_currentGame->setSlot(player, openSlot);
+						if (!fits)
+						{
+							player = MAX_SLOTS;
+							break;
+						}
+					}
+#endif
 					// OK, add him in.
 					reply.messageType = LANMessage::MSG_JOIN_ACCEPT;
 					lanWideStrCopy(reply.GameJoined.gameName, m_currentGame->getName().str(), ARRAY_SIZE(reply.GameJoined.gameName));

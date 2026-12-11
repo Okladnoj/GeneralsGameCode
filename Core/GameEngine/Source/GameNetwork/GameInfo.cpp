@@ -1188,6 +1188,31 @@ AsciiString GameInfoToAsciiString( const GameInfo *game )
 	return optionsString;
 }
 
+#if defined(GENONLINE)
+// GenOnline @feature arcticdolphin 11/12/2026 A LAN host asks before it seats a player whether the options still fit the packet.
+Bool GenOnlineLanOptionsFit( const GameInfo *game )
+{
+	if (!game)
+		return FALSE;
+	AsciiString playerNames[MAX_SLOTS];
+	Int playerNamesLength = 0;
+	for (Int i = 0; i < MAX_SLOTS; ++i)
+	{
+		const GameSlot *slot = game->getConstSlot(i);
+		if (slot && slot->isHuman())
+		{
+			playerNames[i] = escapePlayerName(AsciiString(WideCharStringToMultiByte(slot->getName().str()).c_str()));
+			playerNamesLength += playerNames[i].getLength();
+		}
+	}
+	const AsciiString options = buildGameInfoAsciiString(*game, playerNames);
+	if (options.getLength() <= m_lanMaxOptionsLength)
+		return TRUE;
+	return truncatePlayerNames(*game, playerNames, m_lanMaxOptionsLength - (options.getLength() - playerNamesLength))
+		&& buildGameInfoAsciiString(*game, playerNames).getLength() <= m_lanMaxOptionsLength;
+}
+#endif
+
 static Int grabHexInt(const char *s)
 {
 	char tmp[5] = "0xff";

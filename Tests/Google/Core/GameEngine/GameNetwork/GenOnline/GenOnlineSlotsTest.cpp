@@ -163,6 +163,14 @@ TEST(GenOnlineSlots, LayoutNameFollowsSlotCount)
 	EXPECT_FALSE(GenOnlineSlotLayoutName(name, 8, "Diplomacy.wnd", 12));
 }
 
+TEST(GenOnlineSlots, LayoutSlotCountFollowsFileName)
+{
+	EXPECT_EQ(GenOnlineLayoutSlotCount("Menus/SkirmishGameOptionsMenu.wnd"), 8);
+	EXPECT_EQ(GenOnlineLayoutSlotCount("Menus/SkirmishGameOptionsMenu12.wnd"), 12);
+	EXPECT_EQ(GenOnlineLayoutSlotCount("Window\\Menus\\LanGameOptionsMenu12.wnd"), 12);
+	EXPECT_EQ(GenOnlineLayoutSlotCount("2.wnd"), 8);
+}
+
 TEST(GenOnlineSlots, RelayKeepsRetailByteInEightSlotGame)
 {
 	const std::vector<UnsignedByte> bytes = packetBytes(0x00FB);
@@ -375,6 +383,24 @@ TEST_F(GenOnlineGameInfoString, TwelveSlotStringRoundTrips)
 	EXPECT_EQ(parsed.getSlotCount(), 12);
 	EXPECT_TRUE(parsed.getSlot(11)->isAI());
 	EXPECT_STREQ(GameInfoToAsciiString(&parsed).str(), options.str());
+}
+
+// The LAN packet holds the options of eight players with long names, twelve players never fit.
+TEST_F(GenOnlineGameInfoString, LanOptionsFitEightPlayersButNotTwelve)
+{
+	SkirmishGameInfo game;
+	fill(game, 12);
+	for (Int i = 0; i < 12; ++i)
+	{
+		GameSlot human;
+		UnicodeString name;
+		name.format(L"LongPlayer%02d", i);
+		human.setState(SLOT_PLAYER, name, 0x0A000001 + i);
+		game.setSlot(i, human);
+		if (i < 8)
+			EXPECT_TRUE(GenOnlineLanOptionsFit(&game)) << "players " << i + 1;
+	}
+	EXPECT_FALSE(GenOnlineLanOptionsFit(&game));
 }
 
 TEST_F(GenOnlineGameInfoString, SlotListOfOtherLengthIsRefused)

@@ -205,7 +205,9 @@ void LanMapSelectMenuInit( WindowLayout *layout, void *userData )
 		if (TheMapCache)
 			TheMapCache->updateCache();
 #if defined(GENONLINE)
-		mapSelectList.init( parent, "LanMapSelectMenu.wnd", MapSelectOptions(), &mapSelectFilter, TheLAN->GetMyGame()->getMap() );
+		MapSelectOptions options;
+		options.m_maxPlayers = TheLAN->GetMyGame()->getSlotCount();
+		mapSelectList.init( parent, "LanMapSelectMenu.wnd", options, &mapSelectFilter, TheLAN->GetMyGame()->getMap() );
 #else
 		populateMapListbox( mapList, usesSystemMapDir, TRUE, TheLAN->GetMyGame()->getMap() );
 #endif

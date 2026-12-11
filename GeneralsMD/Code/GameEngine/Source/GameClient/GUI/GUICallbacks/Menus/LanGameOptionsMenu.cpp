@@ -1305,7 +1305,12 @@ WindowMsgHandledType LanGameOptionsMenuSystem( GameWindow *window, UnsignedInt m
 				{
 					//buttonBack->winEnable( false );
 
+#if defined(GENONLINE)
+					// GenOnline @feature arcticdolphin 11/12/2026 A 12 slot game shows the 12 start positions of the 12 row layout.
+					mapSelectLayout = TheWindowManager->winCreateLayout( GenOnlineLayoutForSlots("Menus/LanMapSelectMenu.wnd", lanSlots()) );
+#else
 					mapSelectLayout = TheWindowManager->winCreateLayout( "Menus/LanMapSelectMenu.wnd" );
+#endif
 					mapSelectLayout->runInit();
 					mapSelectLayout->hide( FALSE );
 					mapSelectLayout->bringForward();

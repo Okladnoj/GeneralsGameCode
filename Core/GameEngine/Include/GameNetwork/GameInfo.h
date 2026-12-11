@@ -295,6 +295,8 @@ AsciiString GameInfoToAsciiString( const GameInfo *game );
 Int GenOnlineShownSlotCount( const GameInfo *game ); ///< 12 when a slot past the retail eight is open or taken, else 8
 AsciiString GenOnlineLayoutForSlots( const char *layout, Int slots ); ///< the 12 row variant of a layout for 12 slots
 AsciiString GenOnlineLayoutForGame( const char *layout, const GameInfo *game ); ///< the 12 row variant of a layout when the game shows 12 rows
+Int GenOnlineHostSlotCount(); ///< the slots of a skirmish or LAN game the local player hosts, 12 with the lobby.twelve_slots permission
+Bool GenOnlineLanOptionsFit( const GameInfo *game ); ///< whether the options of a LAN game fit its packet once every player name is cut to fit
 Int GenOnlineColorCount( const GameInfo *game, Bool afterClose = FALSE ); ///< the colours a game offers, the retail eight unless it shows 12 rows, afterClose counts only the occupied slots
 #endif
 Bool ParseAsciiStringToGameInfo( GameInfo *game, AsciiString options );

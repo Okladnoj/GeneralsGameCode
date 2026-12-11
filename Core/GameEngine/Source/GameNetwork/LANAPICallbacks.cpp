@@ -535,7 +535,12 @@ void LANAPI::OnGameJoin( ReturnType ret, LANGameInfo *theGame )
 	if (ret == RET_OK)
 	{
 		LANbuttonPushed = true;
+#if defined(GENONLINE)
+		// GenOnline @feature arcticdolphin 11/12/2026 A 12 slot game opens the 12 row layout.
+		TheShell->push( GenOnlineLayoutForSlots("Menus/LanGameOptionsMenu.wnd", m_currentGame ? m_currentGame->getSlotCount() : GENONLINE_RETAIL_SLOTS) );
+#else
 		TheShell->push( "Menus/LanGameOptionsMenu.wnd" );
+#endif
 		//lanUpdateSlotList();
 
 		LANPreferences pref;
@@ -626,7 +631,12 @@ void LANAPI::OnGameCreate( ReturnType ret )
 	{
 
 		LANbuttonPushed = true;
+#if defined(GENONLINE)
+		// GenOnline @feature arcticdolphin 11/12/2026 A 12 slot game opens the 12 row layout.
+		TheShell->push( GenOnlineLayoutForSlots("Menus/LanGameOptionsMenu.wnd", m_currentGame ? m_currentGame->getSlotCount() : GENONLINE_RETAIL_SLOTS) );
+#else
 		TheShell->push( "Menus/LanGameOptionsMenu.wnd" );
+#endif
 
 		RequestLobbyLeave( false );
 		//RequestGameAnnounce(); // can't do this here, since we don't have a map set

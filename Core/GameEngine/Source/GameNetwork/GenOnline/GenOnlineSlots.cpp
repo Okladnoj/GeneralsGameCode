@@ -2,6 +2,7 @@
 #include "GameNetwork/GameInfo.h"
 #include "Common/FileSystem.h"
 #include "Common/MultiplayerSettings.h"
+#include "GameNetwork/GenOnline/GenOnlineRealtimeBridge.h"
 
 static int s_networkSlotCount = GENONLINE_RETAIL_SLOTS;
 
@@ -27,6 +28,12 @@ Int GenOnlineShownSlotCount(const GameInfo *game)
 			return game->getSlotCount();
 	}
 	return GENONLINE_RETAIL_SLOTS;
+}
+
+// The permission answers from the ticket of the last sign-in while signed out, so it also covers offline skirmish and LAN games.
+Int GenOnlineHostSlotCount()
+{
+	return GenOnlineRealtimeBridge::HasPermission(GenOnlineRealtime::PERMISSION_LOBBY_TWELVE_SLOTS) ? GENONLINE_MAX_SLOTS : GENONLINE_RETAIL_SLOTS;
 }
 
 AsciiString GenOnlineLayoutForGame(const char *layout, const GameInfo *game)
