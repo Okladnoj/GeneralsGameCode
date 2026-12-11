@@ -20,10 +20,17 @@
 
 #pragma once
 
+#include <functional>
+
 // The executable part of the exe CRC that lobbies and replays compare. A build whose program is not the
-// Windows release program pins the CRC of that program, so its players meet the players of the release.
-// Without a pinned CRC the game reads its own program.
+// Windows release program presents the CRC of that program, so its players meet the players of the release.
+// The platform profile chooses the adapter. The Null adapter leaves the game to read its own program.
 namespace GenOnlineExecutableCrc
 {
-bool GetPinned(UnsignedInt& crc);
+// Asks the service for the CRC of the release program and calls fnDone once the answer is in. An answer
+// refreshes the exe CRC of the game.
+void FetchReleaseProgramCrc(std::function<void()> fnDone);
+
+// The CRC of the release program that this build presents. False leaves the game to read its own program.
+bool GetReleaseProgramCrc(UnsignedInt& crc);
 }

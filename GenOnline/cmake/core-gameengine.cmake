@@ -295,7 +295,7 @@ genonline_platform_sources(GenOnlineCRuntimeFailureHandlers GAMEENGINE_SRC
 )
 
 genonline_platform_sources(GenOnlineExecutableCrc GAMEENGINE_SRC
-    ADAPTER Pinned Source/GameNetwork/GenOnline/GenOnlineExecutableCrcPinned.cpp
+    ADAPTER ReleaseBuild Source/GameNetwork/GenOnline/GenOnlineExecutableCrcReleaseBuild.cpp
     ADAPTER Null Source/GameNetwork/GenOnline/GenOnlineExecutableCrcNull.cpp
 )
 
@@ -369,6 +369,21 @@ macro(genonline_core_gameengine_targets)
             CONTENT "#pragma once\n#define GENONLINE_SENTRY_DSN \"@GENONLINE_SENTRY_DSN@\"\n"
             @ONLY)
         target_include_directories(corei_gameengine_public INTERFACE "${GENONLINE_CRASH_REPORT_CONFIG_DIR}")
+
+        # The engine CRC of the program of the Windows release, which a build of the ReleaseBuild adapter presents
+        # until the service names one. The build pipeline reads it from the release program. Empty means none.
+        set(GENONLINE_RELEASE_EXECUTABLE_CRC_ZEROHOUR "" CACHE STRING "Engine CRC of genonline_zerohour.exe of the Windows release, empty for none")
+        set(GENONLINE_RELEASE_EXECUTABLE_CRC_GENERALS "" CACHE STRING "Engine CRC of genonline_generals.exe of the Windows release, empty for none")
+        foreach(_genonline_release_crc GENONLINE_RELEASE_EXECUTABLE_CRC_ZEROHOUR GENONLINE_RELEASE_EXECUTABLE_CRC_GENERALS)
+            if(NOT "${${_genonline_release_crc}}" MATCHES "^[0-9]*$")
+                message(FATAL_ERROR "${_genonline_release_crc} must be empty or a decimal number")
+            endif()
+        endforeach()
+        set(GENONLINE_EXECUTABLE_CRC_CONFIG_DIR "${CMAKE_CURRENT_BINARY_DIR}/GenOnlineExecutableCrcConfig")
+        file(CONFIGURE OUTPUT "${GENONLINE_EXECUTABLE_CRC_CONFIG_DIR}/GenOnlineExecutableCrcConfig.h"
+            CONTENT "#pragma once\n#define GENONLINE_RELEASE_EXECUTABLE_CRC_ZEROHOUR \"@GENONLINE_RELEASE_EXECUTABLE_CRC_ZEROHOUR@\"\n#define GENONLINE_RELEASE_EXECUTABLE_CRC_GENERALS \"@GENONLINE_RELEASE_EXECUTABLE_CRC_GENERALS@\"\n"
+            @ONLY)
+        target_include_directories(corei_gameengine_public INTERFACE "${GENONLINE_EXECUTABLE_CRC_CONFIG_DIR}")
     endif()
 endmacro()
 
