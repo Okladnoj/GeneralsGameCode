@@ -125,6 +125,8 @@ public:
 	GenOnlineRealtime::StepAttemptWatch m_stepWatch;
 	// The state changes of this attempt for the connection report.
 	GenOnlineRealtime::ConnectionTimeline m_timeline;
+	// The IP version of the route when this attempt connected, 0 before that.
+	int m_connectedIpVersion = 0;
 	
 	int GetLatency();
 	PacketFeedback m_feedback;

@@ -497,8 +497,14 @@ void NetworkMesh::ReportConnectivity(PlayerConnection* connection)
 	GenOnlineRealtime::ConnectionReportBody body;
 	body.target_user_id = connection->m_userID;
 	body.outcome = GenOnlineRealtime::ConnectionReportOutcome(bConnected, !connection->IsDirect(), bDisconnected);
+	// A disconnect after a connection keeps the connected outcome of the attempt, the timeline still shows the disconnect.
+	const std::string connectedState = bDisconnected ? connection->m_timeline.LastConnectedState() : std::string();
+	if (!connectedState.empty())
+	{
+		body.outcome = connectedState;
+	}
 	body.transport = connection->m_step.transport;
-	body.ip_version = connection->IsIPV4() ? 4 : 6;
+	body.ip_version = connection->m_connectedIpVersion != 0 ? connection->m_connectedIpVersion : (connection->IsIPV4() ? 4 : 6);
 	body.attempt = connection->m_step.attempt;
 	if (!connection->m_timeline.Events().empty())
 	{
@@ -3051,6 +3057,10 @@ void PlayerConnection::UpdateState(EConnectionState newState, NetworkMesh* pOwni
 
 	const bool bRelayed = newState == EConnectionState::CONNECTED_DIRECT && !IsDirect();
 	m_timeline.Add(newState, bRelayed, NowSteadyMs() - m_connectStartedMs);
+	if (newState == EConnectionState::CONNECTED_DIRECT)
+	{
+		m_connectedIpVersion = IsIPV4() ? 4 : 6;
+	}
 
 	if (newState == EConnectionState::CONNECTED_DIRECT)
 	{
