@@ -107,6 +107,8 @@ public:
 #if defined(GENONLINE)
 	// Copies the camera factors and the observer overlay settings of settings.client.json into the global data.
 	void applyGenOnlineClientSettings();
+	// Computes the exe CRC again once the service names the CRC of the release program.
+	void refreshExeCRC() { m_exeCRC = generateExeCRC(); }
 #endif
 
 	//-----------------------------------------------------------------------------------------------
