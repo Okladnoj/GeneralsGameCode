@@ -22,12 +22,12 @@
 
 #include "GameNetwork/GenOnline/GenOnlineExecutableCrc.h"
 
-// The engine CRC of genonline_zerohour.exe of the Windows release 2026.12.2. A Windows release with a new
+// The engine CRC of genonline_zerohour.exe of the Windows release 2026.12.3-rc.2. A Windows release with a new
 // program brings a new value.
 namespace
 {
 #if defined(RTS_ZEROHOUR)
-constexpr UnsignedInt kZeroHourReleaseExecutableCrc = 3538934114u;
+constexpr UnsignedInt kZeroHourReleaseExecutableCrc = 1235187785u;
 #endif
 }
 
