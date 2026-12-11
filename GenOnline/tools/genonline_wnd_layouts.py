@@ -3201,9 +3201,8 @@ def _skirmish_rects():
         "StaticTextFaction": (columns[2][0], heading[0], columns[2][1], heading[1]),
         "StaticTextTeam": (columns[3][0], heading[0], columns[3][1], heading[1]),
         **_map_column_rects("GUI:StartingMoney"),
-        # the game speed has a row of its own under the starting cash: label, slider and its value
-        "StaticTextBattleHonors1": (542, 406, 640, 426), "SliderGameSpeed": (644, 406, 727, 426),
-        "StaticTextGameSpeed": (731, 406, SCREEN_RIGHT, 426),
+        "StaticTextBattleHonors1": (657, 451, SCREEN_RIGHT, 467), "SliderGameSpeed": (657, 467, 723, 493),
+        "StaticTextGameSpeed": (727, 469, SCREEN_RIGHT, 491),
         # the career stats frame and the battle honors frame keep no name of their own, so they are found by where the rules above leave them;
         # the honors half sits behind the list and the stats half holds the stats, so the two read as one box with a divider
         (44, 348 if SLOTS <= 8 else 393, 286, 509): (298, box_top, left_end, bottom),
@@ -3231,9 +3230,8 @@ def _map_column_rects(cash_label):
         "StaticTextMapPreview": (left, SCREEN_HEADING[0], right, SCREEN_HEADING[1]),
         # square on a 16:9 screen
         "MapWindow": (left, SCREEN_CONTENT_TOP, right, 393),
-        "TextEntryMapDisplay": (left, 397, right, 417), "ButtonSelectMap": (left, 421, right, 445),
-        # one row each, the label left of its control
-        cash_label: (left, 449, 640, 469), "ComboBoxStartingCash": (644, 449, right, 469),
+        "TextEntryMapDisplay": (left, 397, right, 419), "ButtonSelectMap": (left, 423, right, 447),
+        cash_label: (left, 451, 652, 467), "ComboBoxStartingCash": (left, 469, 652, 491),
         "CheckboxLimitSuperweapons": (left, 495, right, bottom),
     }
 
@@ -3262,194 +3260,12 @@ def _lan_rects():
     return rects
 
 
-def _score_rects():
-    """The Zero Hour score screen on the grid of the full screen menus (SCREEN_*): the table stretched sideways from the
-    winner icons to the Block buttons so it spans the content width, the chat and the advice text across that width, the
-    chat entry like the lobbies, and the four buttons in the slots."""
-    old_left, old_right = 33, 733
-
-    def stretch(rect):
-        scale = (SCREEN_RIGHT - SCREEN_LEFT) / (old_right - old_left)
-        left, right = (SCREEN_LEFT + round((x - old_left) * scale) for x in rect[0::2])
-        return (left, rect[1], right, rect[3])
-
-    def keep_width(rect):
-        # icons and icon buttons keep their size and move with their centre
-        centre = stretch(rect)
-        middle = (centre[0] + centre[2]) // 2
-        half = (rect[2] - rect[0]) // 2
-        return (middle - half, rect[1], middle - half + rect[2] - rect[0], rect[3])
-
-    full = lambda rect: (SCREEN_LEFT, rect[1], SCREEN_RIGHT, rect[3])
-    rects = {
-        "ListboxChatWindowScoreScreen": full, "ListboxWarschoolAdvice": full, "StaticTextWarSchool": full,
-        "TextEntryChat": (SCREEN_LEFT, 489, 732, 511), "ButtonEmote": (736, 489, SCREEN_RIGHT, 511),
-        "ButtonSaveReplay": screen_button(0), "ButtonBuddy": screen_button(1),
-        "ButtonContinue": screen_button(2), "ButtonOk": screen_button(3),
-        "StaticTextPlayerName": stretch,
-    }
-    for head, row, picture in SCORE_STAT_COLUMNS:
-        rects["StaticText" + head] = stretch
-        rects["Cameo" + picture] = keep_width
-        for n in range(12):
-            rects[f"StaticText{row}{n}"] = stretch
-    for n in range(12):
-        rects[f"StaticTextPlayer{n}"] = stretch
-        rects[f"StaticTextObserver{n}"] = stretch
-        for icon in ("ButtonReport", "ButtonBlock", "GameWindowWinner"):
-            rects[f"{icon}{n}"] = keep_width
-    return rects
-
-
-def _list_screen_rects(title, line, buttons, **extra):
-    """A full screen menu that is a list over the content area with its buttons in the slots: the title, the line under it,
-    and buttons as (window NAME suffix, slot) pairs."""
-    rects = {title: SCREEN_TITLE, line: SCREEN_LINE, **extra}
-    for name, slot in buttons:
-        rects[name] = screen_button(slot)
-    return rects
-
-
-DIRECT_CONNECT_FRAME = (130, 116, 681, 384)
-
-
-def _map_select_rects(generals=False):
-    """The map select popup on the popup grid: 12 in from the sides, a left column for the tabs, search and list, a right
-    column for the count, preview and legend, and OK and Back along the bottom right."""
-    frame = (130, 105, 670, 495)
-    left, right = (frame[0] + POPUP_INSET, 470), (476, frame[2] - POPUP_INSET)
-    ok, back = popup_buttons(frame, 2)
-    bottom = ok[1] - 6
-    if generals:
-        # the Generals popup keeps its own rows: search and the player filter on top, tabs and the map count under them
-        return {
-            "TextEntryMapSearch": (left[0], 141, left[1], 163), "ComboBoxMapPlayers": (right[0], 141, right[1], 163),
-            "ButtonTabMapsAll": (left[0], 169, 198, 189), "StaticTextMapCount": (right[0], 169, right[1], 189),
-            "ButtonHeaderMap": (left[0] + 8, 195, 346, 213), "ListboxMap": (left[0], 215, left[1], bottom),
-            "WinMapPreview": (right[0], 195, right[1], bottom - 22), "StaticTextMapLegend": (right[0], bottom - 16, right[1], bottom),
-            "ButtonOK": ok, "ButtonBack": back,
-        }
-    return {
-        "TextEntryMapSearch": (left[0], 169, 370, 191), "ComboBoxMapPlayers": (376, 169, left[1], 191),
-        "ButtonTabMapsAll": (left[0], 141, 206, 165),
-        "ButtonHeaderMap": (left[0] + 8, 194, 346, 212),
-        "ListboxMap": (left[0], 214, left[1], bottom),
-        "StaticTextMapCount": (right[0], 141, right[1], 165),
-        "WinMapPreview": (right[0], 194, right[1], bottom - 22),
-        "StaticTextMapLegend": (right[0], bottom - 16, right[1], bottom),
-        "ButtonOK": ok, "ButtonBack": back,
-    }
-
-
-def _popup_replay_rects():
-    """Save Replay on the popup grid: the list and the name entry span the inset, Save and Back sit at the bottom right. The
-    rects are in the retail frame, which dialog_headers then lifts by 20 under its header band."""
-    frame = (128, 52, 692, 522)
-    left, right = frame[0] + POPUP_INSET, frame[2] - POPUP_INSET
-    save, back = popup_buttons(frame, 2)
-    entry = (left, save[1] - 28, right, save[1] - 6)
-    return {"ListboxGames": (left, 108, right, entry[1] - 6), "TextEntryReplayName": entry, "ButtonSave": save,
-            "ButtonBack": back, "MenuButtonFrame": None}
-
-
-def _popup_save_load_rects():
-    """The in-game save and load popup and its four confirm boxes on the popup grid."""
-    frame = (128, 52, 692, 517)
-    left, right = frame[0] + POPUP_INSET, frame[2] - POPUP_INSET
-    save, load, delete, back = popup_buttons(frame, 4)
-    rects = {"GUI:SelectAGame": (left, 54, right, 94), "ListboxGames": (left, 104, right, save[1] - 6), "ButtonSave": save,
-             "ButtonLoad": load, "ButtonDelete": delete, "ButtonBack": back, "MenuButtonFrame": None}
-    box = (221, 233, 609, 405)
-    ok, cancel = popup_buttons(box, 2)
-    for kind, text in (("Load", "GUI:LoadGameConfirmation"), ("Overwrite", "GUI:OverwriteSaveConfirmation"),
-                       ("SaveDesc", "GUI:EnterSaveDesc"), ("Delete", "GUI:ConfirmDelete")):
-        rects[f"Button{kind}Confirm"], rects[f"Button{kind}Cancel"] = ok, cancel
-        rects[text] = (box[0] + POPUP_INSET, 241 if kind == "SaveDesc" else box[1], box[2] - POPUP_INSET,
-                       293 if kind == "SaveDesc" else ok[1] - 8)
-    rects["EntryDesc"] = (box[0] + POPUP_INSET, 299, box[2] - POPUP_INSET, 323)
-    return rects
-
-
-def _difficulty_rects():
-    """The skirmish difficulty popup: the three choices stacked above OK and Cancel at the bottom right of its box."""
-    box = (224, 180, 512, 368)
-    ok, cancel = popup_buttons(box, 2)
-    mid = (box[0] + box[2]) // 2
-    rects = {"GUI:SelectDifficulty": (box[0] + POPUP_INSET, 190, box[2] - POPUP_INSET, 218), "ButtonOk": ok,
-             "ButtonCancel": cancel}
-    for row, name in enumerate(("Easy", "Medium", "Hard")):
-        rects[f"RadioButton{name}"] = (mid - 76, 222 + 30 * row, mid + 76, 250 + 30 * row)
-    return rects
-
-
-def _challenge_rects():
-    """The challenge menu on the standard frame: its general markers sit on a backdrop picture, so everything inside the
-    retail frame moves with it (markers keep their size), then the title, line and buttons take the standard places."""
-    old, new = (41, 40, 760, 561), (27, 36, 773, 564)
-    fx = lambda x: round(new[0] + (x - old[0]) * (new[2] - new[0]) / (old[2] - old[0]))
-    fy = lambda y: round(new[1] + (y - old[1]) * (new[3] - new[1]) / (old[3] - old[1]))
-    fixed = {(46, 44, 496, 76): SCREEN_TITLE, (42, 76, 760, 77): SCREEN_LINE, (382, 503, 554, 539): screen_button(2),
-             (576, 503, 748, 539): screen_button(3), old: new, (42, 76, 759, 557): (28, 69, 772, 563)}
-
-    def move(rect):
-        if rect in fixed:
-            return fixed[rect]
-        if rect[:2] == (0, 0):
-            return rect
-        x, y = fx(rect[0]), fy(rect[1])
-        if rect[2] - rect[0] == rect[3] - rect[1] == 27:  # a general's marker keeps its size
-            return (x, y, x + 27, y + 27)
-        return (x, y, fx(rect[2]), fy(rect[3]))
-
-    class Every(dict):
-        def __contains__(self, key):
-            return True
-
-        def __missing__(self, key):
-            return move
-
-    return Every()
-
-
-def _direct_connect_rects():
-    """The direct connect panel by the popup rules: the title and its line, the three fields with their labels down the
-    left, and Host, Join and Back along the bottom right."""
-    left, top, right = DIRECT_CONNECT_FRAME[0] + POPUP_INSET, DIRECT_CONNECT_FRAME[1], DIRECT_CONNECT_FRAME[2] - POPUP_INSET
-    rects = {"StaticWindowLabel": (left, top + 4, right, top + 32), "Line": (DIRECT_CONNECT_FRAME[0], top + 36, DIRECT_CONNECT_FRAME[2], top + 37)}
-    for row, (label, field) in enumerate((("StaticPlayerNameDescription", "EditPlayerName"), ("StaticLocalIPDescription", "StaticLocalIP"),
-                                          ("StaticRemoteIPDescription", "ComboboxRemoteIP"))):
-        row_top = top + 48 + row * 52
-        rects[label] = (left, row_top, left + 300, row_top + 20)
-        rects[field] = (left, row_top + 22, left + 300, row_top + 44)
-    for name, rect in zip(("ButtonHost", "ButtonJoin", "ButtonBack"), popup_buttons(DIRECT_CONNECT_FRAME, 3)):
-        rects[name] = rect
-    return rects
-
-
-def _on_generals_ruler(rects):
-    """A ZEROHOUR_RECTS table for the Generals pack: each rect moved from the Zero Hour ruler box onto the Generals one, so
-    a Generals screen keeps the same grid scaled to its own ruler art."""
-    zh, gen = RULER_BOXES["zerohour"], RULER_BOXES["generals"]
-    fx = lambda x: round(gen[0] + (x - zh[0]) * (gen[2] - gen[0]) / (zh[2] - zh[0]))
-    fy = lambda y: round(gen[1] + (y - zh[1]) * (gen[3] - gen[1]) / (zh[3] - zh[1]))
-    move = lambda r: None if r is None else (fx(r[0]), fy(r[1]), fx(r[2]), fy(r[3]))
-
-    class Mapped(dict):
-        def __contains__(self, key):
-            return key in rects
-
-        def __getitem__(self, key):
-            value = rects[key]
-            return (lambda rect: move(value(rect))) if callable(value) else move(value)
-
-    return Mapped()
-
-
 # Zero Hour windows that take a final rect after every rule, per layout by window NAME suffix, TEXT key or current rect.
 ZEROHOUR_RECTS = {
     # The skirmish setup takes the grid of the online setup in _setup_rects: the player rows on the left with the battle
     # honors in the place of the chat, the map, the options and the career stats in the column of the Game panel.
     "window/menus/skirmishgameoptionsmenu.wnd": _skirmish_rects(),
+    "window/menus/langameoptionsmenu.wnd": _lan_rects(),
 }
 
 GENERALS_CONTROLS = {

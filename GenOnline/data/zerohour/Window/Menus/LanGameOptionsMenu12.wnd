@@ -98,8 +98,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 691 490,
-                   BOTTOMRIGHT: 728 512,
+      SCREENRECT = UPPERLEFT: 505 489,
+                   BOTTOMRIGHT: 536 511,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ButtonEmote";
       STATUS = ENABLED+IMAGE+NOFOCUS;
@@ -145,8 +145,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 66 519,
-                   BOTTOMRIGHT: 247 556,
+      SCREENRECT = UPPERLEFT: 33 519,
+                   BOTTOMRIGHT: 212 556,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ButtonStart";
       STATUS = ENABLED+IMAGE+NOFOCUS;
@@ -193,8 +193,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = ENTRYFIELD;
-      SCREENRECT = UPPERLEFT: 66 490,
-                   BOTTOMRIGHT: 689 512,
+      SCREENRECT = UPPERLEFT: 33 489,
+                   BOTTOMRIGHT: 501 511,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:TextEntryChat";
       STATUS = ENABLED+IMAGE;
@@ -246,8 +246,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = SCROLLLISTBOX;
-      SCREENRECT = UPPERLEFT: 66 377,
-                   BOTTOMRIGHT: 728 484,
+      SCREENRECT = UPPERLEFT: 33 340,
+                   BOTTOMRIGHT: 536 482,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ListboxChatWindowLanGame";
       STATUS = ENABLED+NOFOCUS;
@@ -409,8 +409,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = CHECKBOX;
-      SCREENRECT = UPPERLEFT: 459 346,
-                   BOTTOMRIGHT: 618 371,
+      SCREENRECT = UPPERLEFT: 542 495,
+                   BOTTOMRIGHT: 767 513,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:CheckboxLimitSuperweapons";
       STATUS = ENABLED+IMAGE;
@@ -458,8 +458,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 542 449,
-                   BOTTOMRIGHT: 640 469,
+      SCREENRECT = UPPERLEFT: 542 451,
+                   BOTTOMRIGHT: 652 467,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:";
       STATUS = ENABLED+IMAGE;
@@ -508,8 +508,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 644 449,
-                   BOTTOMRIGHT: 767 469,
+      SCREENRECT = UPPERLEFT: 542 469,
+                   BOTTOMRIGHT: 652 491,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxStartingCash";
       STATUS = ENABLED+IMAGE;
@@ -750,8 +750,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 549 519,
-                   BOTTOMRIGHT: 727 556,
+      SCREENRECT = UPPERLEFT: 588 519,
+                   BOTTOMRIGHT: 767 556,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ButtonBack";
       STATUS = ENABLED+IMAGE+NOFOCUS;
@@ -798,8 +798,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 542 421,
-                   BOTTOMRIGHT: 767 445,
+      SCREENRECT = UPPERLEFT: 542 423,
+                   BOTTOMRIGHT: 767 447,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ButtonSelectMap";
       STATUS = ENABLED+IMAGE+NOFOCUS;
@@ -847,7 +847,7 @@ WINDOW
     WINDOW
       WINDOWTYPE = STATICTEXT;
       SCREENRECT = UPPERLEFT: 542 397,
-                   BOTTOMRIGHT: 767 417,
+                   BOTTOMRIGHT: 767 419,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:TextEntryMapDisplay";
       STATUS = ENABLED;
@@ -895,8 +895,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 585 75,
-                   BOTTOMRIGHT: 754 100,
+      SCREENRECT = UPPERLEFT: 542 76,
+                   BOTTOMRIGHT: 767 92,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:StaticTextMapPreview";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -944,8 +944,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 501 75,
-                   BOTTOMRIGHT: 584 100,
+      SCREENRECT = UPPERLEFT: 430 76,
+                   BOTTOMRIGHT: 536 92,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:StaticTextTeam";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -993,8 +993,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = USER;
-      SCREENRECT = UPPERLEFT: 585 100,
-                   BOTTOMRIGHT: 754 245,
+      SCREENRECT = UPPERLEFT: 542 94,
+                   BOTTOMRIGHT: 767 393,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:MapWindow";
       STATUS = ENABLED;
@@ -1605,8 +1605,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 501 320,
-                   BOTTOMRIGHT: 580 340,
+      SCREENRECT = UPPERLEFT: 430 314,
+                   BOTTOMRIGHT: 536 334,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxTeam11";
       STATUS = ENABLED+IMAGE;
@@ -1846,8 +1846,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 501 300,
-                   BOTTOMRIGHT: 580 320,
+      SCREENRECT = UPPERLEFT: 430 294,
+                   BOTTOMRIGHT: 536 314,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxTeam10";
       STATUS = ENABLED+IMAGE;
@@ -2087,8 +2087,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 501 280,
-                   BOTTOMRIGHT: 580 300,
+      SCREENRECT = UPPERLEFT: 430 274,
+                   BOTTOMRIGHT: 536 294,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxTeam9";
       STATUS = ENABLED+IMAGE;
@@ -2328,8 +2328,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 501 260,
-                   BOTTOMRIGHT: 580 280,
+      SCREENRECT = UPPERLEFT: 430 254,
+                   BOTTOMRIGHT: 536 274,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxTeam8";
       STATUS = ENABLED+IMAGE;
@@ -2569,8 +2569,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 501 240,
-                   BOTTOMRIGHT: 580 260,
+      SCREENRECT = UPPERLEFT: 430 234,
+                   BOTTOMRIGHT: 536 254,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxTeam7";
       STATUS = ENABLED+IMAGE;
@@ -2810,8 +2810,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 501 220,
-                   BOTTOMRIGHT: 580 240,
+      SCREENRECT = UPPERLEFT: 430 214,
+                   BOTTOMRIGHT: 536 234,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxTeam6";
       STATUS = ENABLED+IMAGE;
@@ -3051,8 +3051,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 501 200,
-                   BOTTOMRIGHT: 580 220,
+      SCREENRECT = UPPERLEFT: 430 194,
+                   BOTTOMRIGHT: 536 214,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxTeam5";
       STATUS = ENABLED+IMAGE;
@@ -3292,8 +3292,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 501 180,
-                   BOTTOMRIGHT: 580 200,
+      SCREENRECT = UPPERLEFT: 430 174,
+                   BOTTOMRIGHT: 536 194,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxTeam4";
       STATUS = ENABLED+IMAGE;
@@ -3533,8 +3533,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 501 160,
-                   BOTTOMRIGHT: 580 180,
+      SCREENRECT = UPPERLEFT: 430 154,
+                   BOTTOMRIGHT: 536 174,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxTeam3";
       STATUS = ENABLED+IMAGE;
@@ -3774,8 +3774,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 501 140,
-                   BOTTOMRIGHT: 580 160,
+      SCREENRECT = UPPERLEFT: 430 134,
+                   BOTTOMRIGHT: 536 154,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxTeam2";
       STATUS = ENABLED+IMAGE;
@@ -4015,8 +4015,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 501 120,
-                   BOTTOMRIGHT: 580 140,
+      SCREENRECT = UPPERLEFT: 430 114,
+                   BOTTOMRIGHT: 536 134,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxTeam1";
       STATUS = ENABLED+IMAGE;
@@ -4256,8 +4256,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 501 100,
-                   BOTTOMRIGHT: 580 120,
+      SCREENRECT = UPPERLEFT: 430 94,
+                   BOTTOMRIGHT: 536 114,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxTeam0";
       STATUS = ENABLED+IMAGE;
@@ -4497,8 +4497,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 292 75,
-                   BOTTOMRIGHT: 405 100,
+      SCREENRECT = UPPERLEFT: 301 76,
+                   BOTTOMRIGHT: 430 92,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:StaticTextFaction";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -4546,8 +4546,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 292 320,
-                   BOTTOMRIGHT: 499 340,
+      SCREENRECT = UPPERLEFT: 301 314,
+                   BOTTOMRIGHT: 430 334,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxPlayerTemplate11";
       STATUS = ENABLED+IMAGE;
@@ -4787,8 +4787,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 292 300,
-                   BOTTOMRIGHT: 499 320,
+      SCREENRECT = UPPERLEFT: 301 294,
+                   BOTTOMRIGHT: 430 314,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxPlayerTemplate10";
       STATUS = ENABLED+IMAGE;
@@ -5028,8 +5028,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 292 280,
-                   BOTTOMRIGHT: 499 300,
+      SCREENRECT = UPPERLEFT: 301 274,
+                   BOTTOMRIGHT: 430 294,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxPlayerTemplate9";
       STATUS = ENABLED+IMAGE;
@@ -5269,8 +5269,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 292 260,
-                   BOTTOMRIGHT: 499 280,
+      SCREENRECT = UPPERLEFT: 301 254,
+                   BOTTOMRIGHT: 430 274,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxPlayerTemplate8";
       STATUS = ENABLED+IMAGE;
@@ -5510,8 +5510,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 292 240,
-                   BOTTOMRIGHT: 499 260,
+      SCREENRECT = UPPERLEFT: 301 234,
+                   BOTTOMRIGHT: 430 254,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxPlayerTemplate7";
       STATUS = ENABLED+IMAGE;
@@ -5751,8 +5751,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 292 220,
-                   BOTTOMRIGHT: 499 240,
+      SCREENRECT = UPPERLEFT: 301 214,
+                   BOTTOMRIGHT: 430 234,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxPlayerTemplate6";
       STATUS = ENABLED+IMAGE;
@@ -5992,8 +5992,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 292 200,
-                   BOTTOMRIGHT: 499 220,
+      SCREENRECT = UPPERLEFT: 301 194,
+                   BOTTOMRIGHT: 430 214,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxPlayerTemplate5";
       STATUS = ENABLED+IMAGE;
@@ -6233,8 +6233,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 292 180,
-                   BOTTOMRIGHT: 499 200,
+      SCREENRECT = UPPERLEFT: 301 174,
+                   BOTTOMRIGHT: 430 194,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxPlayerTemplate4";
       STATUS = ENABLED+IMAGE;
@@ -6474,8 +6474,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 292 160,
-                   BOTTOMRIGHT: 499 180,
+      SCREENRECT = UPPERLEFT: 301 154,
+                   BOTTOMRIGHT: 430 174,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxPlayerTemplate3";
       STATUS = ENABLED+IMAGE;
@@ -6715,8 +6715,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 292 140,
-                   BOTTOMRIGHT: 499 160,
+      SCREENRECT = UPPERLEFT: 301 134,
+                   BOTTOMRIGHT: 430 154,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxPlayerTemplate2";
       STATUS = ENABLED+IMAGE;
@@ -6956,8 +6956,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 292 120,
-                   BOTTOMRIGHT: 499 140,
+      SCREENRECT = UPPERLEFT: 301 114,
+                   BOTTOMRIGHT: 430 134,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxPlayerTemplate1";
       STATUS = ENABLED+IMAGE;
@@ -7197,8 +7197,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 292 100,
-                   BOTTOMRIGHT: 499 120,
+      SCREENRECT = UPPERLEFT: 301 94,
+                   BOTTOMRIGHT: 430 114,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxPlayerTemplate0";
       STATUS = ENABLED+IMAGE;
@@ -7438,8 +7438,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 202 75,
-                   BOTTOMRIGHT: 285 100,
+      SCREENRECT = UPPERLEFT: 241 76,
+                   BOTTOMRIGHT: 301 92,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:StaticTextColor";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -7487,8 +7487,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 202 320,
-                   BOTTOMRIGHT: 290 340,
+      SCREENRECT = UPPERLEFT: 241 314,
+                   BOTTOMRIGHT: 301 334,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxColor11";
       STATUS = ENABLED+IMAGE;
@@ -7728,8 +7728,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 202 300,
-                   BOTTOMRIGHT: 290 320,
+      SCREENRECT = UPPERLEFT: 241 294,
+                   BOTTOMRIGHT: 301 314,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxColor10";
       STATUS = ENABLED+IMAGE;
@@ -7969,8 +7969,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 202 280,
-                   BOTTOMRIGHT: 290 300,
+      SCREENRECT = UPPERLEFT: 241 274,
+                   BOTTOMRIGHT: 301 294,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxColor9";
       STATUS = ENABLED+IMAGE;
@@ -8210,8 +8210,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 202 260,
-                   BOTTOMRIGHT: 290 280,
+      SCREENRECT = UPPERLEFT: 241 254,
+                   BOTTOMRIGHT: 301 274,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxColor8";
       STATUS = ENABLED+IMAGE;
@@ -8451,8 +8451,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 202 240,
-                   BOTTOMRIGHT: 290 260,
+      SCREENRECT = UPPERLEFT: 241 234,
+                   BOTTOMRIGHT: 301 254,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxColor7";
       STATUS = ENABLED+IMAGE;
@@ -8692,8 +8692,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 202 220,
-                   BOTTOMRIGHT: 290 240,
+      SCREENRECT = UPPERLEFT: 241 214,
+                   BOTTOMRIGHT: 301 234,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxColor6";
       STATUS = ENABLED+IMAGE;
@@ -8933,8 +8933,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 202 200,
-                   BOTTOMRIGHT: 290 220,
+      SCREENRECT = UPPERLEFT: 241 194,
+                   BOTTOMRIGHT: 301 214,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxColor5";
       STATUS = ENABLED+IMAGE;
@@ -9174,8 +9174,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 202 180,
-                   BOTTOMRIGHT: 290 200,
+      SCREENRECT = UPPERLEFT: 241 174,
+                   BOTTOMRIGHT: 301 194,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxColor4";
       STATUS = ENABLED+IMAGE;
@@ -9415,8 +9415,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 202 160,
-                   BOTTOMRIGHT: 290 180,
+      SCREENRECT = UPPERLEFT: 241 154,
+                   BOTTOMRIGHT: 301 174,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxColor3";
       STATUS = ENABLED+IMAGE;
@@ -9656,8 +9656,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 202 140,
-                   BOTTOMRIGHT: 290 160,
+      SCREENRECT = UPPERLEFT: 241 134,
+                   BOTTOMRIGHT: 301 154,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxColor2";
       STATUS = ENABLED+IMAGE;
@@ -9897,8 +9897,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 202 120,
-                   BOTTOMRIGHT: 290 140,
+      SCREENRECT = UPPERLEFT: 241 114,
+                   BOTTOMRIGHT: 301 134,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxColor1";
       STATUS = ENABLED+IMAGE;
@@ -10138,8 +10138,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 202 100,
-                   BOTTOMRIGHT: 290 120,
+      SCREENRECT = UPPERLEFT: 241 94,
+                   BOTTOMRIGHT: 301 114,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxColor0";
       STATUS = ENABLED+IMAGE;
@@ -10379,8 +10379,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 50 75,
-                   BOTTOMRIGHT: 175 100,
+      SCREENRECT = UPPERLEFT: 55 76,
+                   BOTTOMRIGHT: 241 92,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:StaticTextPlayers";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -10428,8 +10428,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 50 320,
-                   BOTTOMRIGHT: 200 340,
+      SCREENRECT = UPPERLEFT: 55 314,
+                   BOTTOMRIGHT: 241 334,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxPlayer11";
       STATUS = ENABLED+IMAGE;
@@ -10669,8 +10669,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 50 300,
-                   BOTTOMRIGHT: 200 320,
+      SCREENRECT = UPPERLEFT: 55 294,
+                   BOTTOMRIGHT: 241 314,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxPlayer10";
       STATUS = ENABLED+IMAGE;
@@ -10910,8 +10910,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 50 280,
-                   BOTTOMRIGHT: 200 300,
+      SCREENRECT = UPPERLEFT: 55 274,
+                   BOTTOMRIGHT: 241 294,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxPlayer9";
       STATUS = ENABLED+IMAGE;
@@ -11151,8 +11151,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 50 260,
-                   BOTTOMRIGHT: 200 280,
+      SCREENRECT = UPPERLEFT: 55 254,
+                   BOTTOMRIGHT: 241 274,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxPlayer8";
       STATUS = ENABLED+IMAGE;
@@ -11392,8 +11392,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 50 240,
-                   BOTTOMRIGHT: 200 260,
+      SCREENRECT = UPPERLEFT: 55 234,
+                   BOTTOMRIGHT: 241 254,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxPlayer7";
       STATUS = ENABLED+IMAGE;
@@ -11633,8 +11633,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 50 220,
-                   BOTTOMRIGHT: 200 240,
+      SCREENRECT = UPPERLEFT: 55 214,
+                   BOTTOMRIGHT: 241 234,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxPlayer6";
       STATUS = ENABLED+IMAGE;
@@ -11874,8 +11874,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 50 200,
-                   BOTTOMRIGHT: 200 220,
+      SCREENRECT = UPPERLEFT: 55 194,
+                   BOTTOMRIGHT: 241 214,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxPlayer5";
       STATUS = ENABLED+IMAGE;
@@ -12115,8 +12115,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 50 180,
-                   BOTTOMRIGHT: 200 200,
+      SCREENRECT = UPPERLEFT: 55 174,
+                   BOTTOMRIGHT: 241 194,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxPlayer4";
       STATUS = ENABLED+IMAGE;
@@ -12356,8 +12356,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 50 160,
-                   BOTTOMRIGHT: 200 180,
+      SCREENRECT = UPPERLEFT: 55 154,
+                   BOTTOMRIGHT: 241 174,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxPlayer3";
       STATUS = ENABLED+IMAGE;
@@ -12597,8 +12597,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 50 140,
-                   BOTTOMRIGHT: 200 160,
+      SCREENRECT = UPPERLEFT: 55 134,
+                   BOTTOMRIGHT: 241 154,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxPlayer2";
       STATUS = ENABLED+IMAGE;
@@ -12838,8 +12838,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 50 120,
-                   BOTTOMRIGHT: 200 140,
+      SCREENRECT = UPPERLEFT: 55 114,
+                   BOTTOMRIGHT: 241 134,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxPlayer1";
       STATUS = ENABLED+IMAGE;
@@ -13079,8 +13079,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 50 100,
-                   BOTTOMRIGHT: 200 120,
+      SCREENRECT = UPPERLEFT: 55 94,
+                   BOTTOMRIGHT: 241 114,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ComboBoxPlayer0";
       STATUS = ENABLED+IMAGE;
@@ -13320,8 +13320,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 33 102,
-                   BOTTOMRIGHT: 49 118,
+      SCREENRECT = UPPERLEFT: 35 96,
+                   BOTTOMRIGHT: 51 112,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ButtonAccept0";
       STATUS = ENABLED+IMAGE+NOINPUT+NOFOCUS;
@@ -13367,8 +13367,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 33 122,
-                   BOTTOMRIGHT: 49 138,
+      SCREENRECT = UPPERLEFT: 35 116,
+                   BOTTOMRIGHT: 51 132,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ButtonAccept1";
       STATUS = ENABLED+IMAGE+NOINPUT+NOFOCUS;
@@ -13414,8 +13414,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 33 142,
-                   BOTTOMRIGHT: 49 158,
+      SCREENRECT = UPPERLEFT: 35 136,
+                   BOTTOMRIGHT: 51 152,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ButtonAccept2";
       STATUS = ENABLED+IMAGE+NOINPUT+NOFOCUS;
@@ -13461,8 +13461,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 33 162,
-                   BOTTOMRIGHT: 49 178,
+      SCREENRECT = UPPERLEFT: 35 156,
+                   BOTTOMRIGHT: 51 172,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ButtonAccept3";
       STATUS = ENABLED+IMAGE+NOINPUT+NOFOCUS;
@@ -13508,8 +13508,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 33 182,
-                   BOTTOMRIGHT: 49 198,
+      SCREENRECT = UPPERLEFT: 35 176,
+                   BOTTOMRIGHT: 51 192,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ButtonAccept4";
       STATUS = ENABLED+IMAGE+NOINPUT+NOFOCUS;
@@ -13555,8 +13555,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 33 202,
-                   BOTTOMRIGHT: 49 218,
+      SCREENRECT = UPPERLEFT: 35 196,
+                   BOTTOMRIGHT: 51 212,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ButtonAccept5";
       STATUS = ENABLED+IMAGE+NOINPUT+NOFOCUS;
@@ -13602,8 +13602,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 33 222,
-                   BOTTOMRIGHT: 49 238,
+      SCREENRECT = UPPERLEFT: 35 216,
+                   BOTTOMRIGHT: 51 232,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ButtonAccept6";
       STATUS = ENABLED+IMAGE+NOINPUT+NOFOCUS;
@@ -13649,8 +13649,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 33 322,
-                   BOTTOMRIGHT: 49 338,
+      SCREENRECT = UPPERLEFT: 35 316,
+                   BOTTOMRIGHT: 51 332,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ButtonAccept11";
       STATUS = ENABLED+IMAGE+NOINPUT+NOFOCUS;
@@ -13696,8 +13696,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 33 302,
-                   BOTTOMRIGHT: 49 318,
+      SCREENRECT = UPPERLEFT: 35 296,
+                   BOTTOMRIGHT: 51 312,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ButtonAccept10";
       STATUS = ENABLED+IMAGE+NOINPUT+NOFOCUS;
@@ -13743,8 +13743,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 33 282,
-                   BOTTOMRIGHT: 49 298,
+      SCREENRECT = UPPERLEFT: 35 276,
+                   BOTTOMRIGHT: 51 292,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ButtonAccept9";
       STATUS = ENABLED+IMAGE+NOINPUT+NOFOCUS;
@@ -13790,8 +13790,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 33 262,
-                   BOTTOMRIGHT: 49 278,
+      SCREENRECT = UPPERLEFT: 35 256,
+                   BOTTOMRIGHT: 51 272,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ButtonAccept8";
       STATUS = ENABLED+IMAGE+NOINPUT+NOFOCUS;
@@ -13837,8 +13837,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 33 242,
-                   BOTTOMRIGHT: 49 258,
+      SCREENRECT = UPPERLEFT: 35 236,
+                   BOTTOMRIGHT: 51 252,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:ButtonAccept7";
       STATUS = ENABLED+IMAGE+NOINPUT+NOFOCUS;
@@ -13932,7 +13932,7 @@ WINDOW
     WINDOW
       WINDOWTYPE = STATICTEXT;
       SCREENRECT = UPPERLEFT: 33 36,
-                   BOTTOMRIGHT: 316 68,
+                   BOTTOMRIGHT: 382 68,
                    CREATIONRESOLUTION: 800 600;
       NAME = "LanGameOptionsMenu.wnd:StaticTextTitle";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
