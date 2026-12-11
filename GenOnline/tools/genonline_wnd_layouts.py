@@ -198,7 +198,8 @@ REVIEW = Path(__file__).resolve().parent / "wnd_review.md"
 RETAIL_BIG = Path("C:/Program Files (x86)/Steam/steamapps/common/Command & Conquer Generals - Zero Hour/WindowZH.big")
 RETAIL_BIG_GENERALS = Path("C:/Program Files (x86)/Steam/steamapps/common/Command & Conquer Generals - Zero Hour/ZH_Generals/Window.big")
 GENERALS_DATA = DATA / "generals"
-# The load screens keep the retail layouts, so the generator leaves them out and the retail archives supply them.
+# The load screens keep the retail layouts, so the generator leaves them out and the retail archives supply them, except for
+# the two online ones that get the start position buttons of 12 player maps in load_screens_with_twelve_markers.
 RETAIL_LOAD_SCREENS = {"ChallengeLoadScreen.wnd", "GameSpyLoadScreen.wnd", "MultiplayerLoadScreen.wnd", "ShellGameLoadScreen.wnd",
                        "SinglePlayerLoadScreen.wnd"}
 # The hand made GenOnline layouts the Generals build starts from, they have no retail layout. Alpha is a Zero Hour only image
@@ -331,8 +332,8 @@ PLAYER_ROWS = {} if SLOTS <= 8 else {
         ("StaticTextPlayer{}", "StaticTextObserver{}", "StaticTextUnitsBuilt{}", "StaticTextUnitsLost{}",
          "StaticTextUnitsDestroyed{}", "StaticTextBuildingsBuilt{}", "StaticTextBuildingsLost{}",
          "StaticTextBuildingsDestroyed{}", "StaticTextResources{}", "GameWindowWinner{}", "ButtonReport{}", "ButtonBlock{}"),
-        pitch=19, hidden=True,
-        keep_aspect=("GameWindowWinner{}",)),
+        pitch=22, hidden=True, move=("StaticTextWarSchool",), tops=("ListboxWarschoolAdvice", "ListboxChatWindowScoreScreen"),
+        keep_aspect=("GameWindowWinner{}", "ButtonReport{}", "ButtonBlock{}")),
     "Window/Diplomacy.wnd": PlayerRows(
         ("StaticTextPlayer{}", "StaticTextSide{}", "StaticTextTeam{}", "StaticTextStatus{}", "ButtonMute{}",
          "ButtonUnMute{}", "ButtonReport{}", "ButtonBlock{}"), pitch=26, grow_parents=True, bottoms=("Parent",), move=("ButtonHide",),
@@ -2895,8 +2896,6 @@ def build(retail, game="zerohour"):
             continue
         out, info = align(add_setup_windows(remap_colors(text), name), name)
         out = finish(out, name)
-        if name.lower() in ZEROHOUR_RECTS:
-            out = generals_moved_windows(out, name, ZEROHOUR_RECTS)
         out = dialog_headers(shorten_dialog(narrow_dialog(out, name), name), name)
         results.append((name, text, out, info))
     return [genonline_copy(r) for r in results]
@@ -3142,47 +3141,10 @@ HOST_POPUP_RECTS = {
     "ButtonCreateGame": (239, 379, 397, 411), "ButtonCancel": (403, 379, 561, 411),
 }
 
-def _skirmish_rects():
-    """The Zero Hour skirmish setup on the columns of the online setup screen, by window NAME suffix, TEXT key or current rect."""
-    rects = {
-        "StaticTextPlayers": (47, 85, 247, 109), "StaticTextColor": (247, 85, 305, 109),
-        "StaticTextFaction": (305, 85, 467, 109), "StaticTextTeam": (467, 85, 531, 109),
-        "StaticTextMapPreview": (545, 89, 745, 109), "MapWindow": (572, 113, 718, 259),
-        "TextEntryMapDisplay": (545, 263, 745, 287), "ButtonSelectMap": (545, 290, 745, 314),
-        "GUI:StartingMoney": (545, 320, 643, 336), "ComboBoxStartingCash": (545, 338, 643, 358),
-        "StaticTextBattleHonors1": (647, 320, 745, 336), "SliderGameSpeed": (647, 335, 707, 361),
-        "StaticTextGameSpeed": (709, 338, 745, 358),
-        "CheckboxLimitSuperweapons": (545, 364, 745, 382),
-        # the career stats frame and the battle honors frame keep no name of their own
-        (46, 358, 287, 508): (545, 388, 745, 511), (296, 358, 756, 508): (47, 277, 531, 511),
-        "ListboxInfo": (51, 281, 527, 507),
-        "ButtonStart": (47, 517, 219, 553), "ButtonBack": (581, 517, 753, 553),
-    }
-    for row, stat in enumerate(("BestStreak", "Streak", "Wins", "Losses")):
-        top = 392 + row * 29
-        rects["StaticText" + stat] = (553, top, 693, top + 28)
-        rects["StaticText" + stat + "Value"] = (693, top, 741, top + 28)
-    for i in range(8):
-        top = 111 + i * 20
-        rects["TextEntryPlayerName" if i == 0 else f"ComboBoxPlayer{i}"] = (47, top, 247, top + 20)
-        rects[f"ComboBoxColor{i}"] = (247, top, 305, top + 20)
-        rects[f"ComboBoxPlayerTemplate{i}"] = (305, top, 467, top + 20)
-        rects[f"ComboBoxTeam{i}"] = (467, top, 531, top + 20)
-    return rects
-
-
-# Zero Hour windows that take a final rect after every rule, per layout by window NAME suffix, TEXT key or current rect.
-ZEROHOUR_RECTS = {
-    # The skirmish setup takes the grid of the online setup in _setup_rects: the player rows on the left with the battle
-    # honors in the place of the chat, the map, the options and the career stats in the column of the Game panel.
-    "window/menus/skirmishgameoptionsmenu.wnd": _skirmish_rects(),
-}
-
 GENERALS_CONTROLS = {
     # The starting cash of a Generals game sits under the Select Map button, the list under it moves down by GENERALS_RECTS.
     "window/menus/skirmishgameoptionsmenu.wnd": ("Menus/SkirmishGameOptionsMenu.wnd", "SubParent", {
-        "GUI:StartingMoney": _skirmish_rects()["GUI:StartingMoney"],
-        "ComboBoxStartingCash": _skirmish_rects()["ComboBoxStartingCash"]}),
+        "ComboBoxStartingCash": (548, 328, 715, 348)}),
     "window/menus/langameoptionsmenu.wnd": ("Menus/LanGameOptionsMenu.wnd", "GadgetParent", {
         "ComboBoxStartingCash": (546, 316, 714, 336)}),
     "window/diplomacy.wnd": ("Diplomacy.wnd", "InGameParent", {
@@ -3208,11 +3170,7 @@ GENERALS_NAMES = {
 # Retail Generals windows the host game popup moves to make room for the title and the friends only box, per layout by window NAME suffix or
 # TEXT key. Children stay where they are.
 GENERALS_RECTS = {
-    # the skirmish setup takes the grid of the Zero Hour one, the battle honors title and the slower and faster labels have no place in it
-    "window/menus/skirmishgameoptionsmenu.wnd": {
-        **{key: rect for key, rect in _skirmish_rects().items() if not isinstance(key, tuple)},
-        (56, 381, 289, 494): _skirmish_rects()[(46, 358, 287, 508)],
-        "StaticTextBattleHonors": None, "GUI:Slower": None, "GUI:Faster": None},
+    "window/menus/skirmishgameoptionsmenu.wnd": {"ListboxInfo": (303, 352, 745, 493)},
     "window/menus/langameoptionsmenu.wnd": {"ListboxChatWindowLanGame": (78, 342, 714, 469)},
     "window/diplomacy.wnd": {
         "Parent": (4, 4, 576, 401), "ButtonHide": (476, 370, 568, 397), "SoloParent": (8, 34, 568, 366),
@@ -3325,6 +3283,28 @@ def output_root(name, game="zerohour"):
     return CORE_DATA if path.startswith("Window/Menus/") and base in CORE_LAYOUTS else ZERO_HOUR_DATA
 
 
+def load_screens_with_twelve_markers(retail):
+    """The retail online load screens with the start position buttons 8 to 11 copied from button 7, for maps of 12 players."""
+    results = []
+    for name, raw in sorted(read_big(retail).items()):
+        base = name.rsplit("/", 1)[-1]
+        if base not in ("GameSpyLoadScreen.wnd", "MultiplayerLoadScreen.wnd"):
+            continue
+        text = raw.decode("latin-1")
+        lines = text.split("\r\n")
+        key = f'"{base}:ButtonMapStartPosition7"'
+        named = next(i for i, line in enumerate(lines) if key in line)
+        first = max(i for i in range(named) if lines[i].strip() == "WINDOW") - 1
+        indent = lines[first + 1][:len(lines[first + 1]) - len(lines[first + 1].lstrip())]
+        last = next(i for i in range(named, len(lines)) if lines[i] == indent + "END")
+        block = lines[first:last + 1]
+        copies = [[line.replace("StartPosition7", f"StartPosition{n}") for line in block] for n in range(8, 12)]
+        lines[last + 1:last + 1] = [line for copy in copies for line in copy]
+        info = {"frame": False, "stats": Counter(), "notes": [], "changes": [], "uncentred": []}
+        results.append((name, text, "\r\n".join(lines), info))
+    return results
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--check", action="store_true", help="fail when the committed layouts are out of date")
@@ -3359,6 +3339,8 @@ def main():
     if args.game == "generals":
         results = [r for r in results if r[0].rsplit("/", 1)[-1] in GENERALS_LAYOUTS]
         results += generals_core_rulers()
+    if SLOTS <= 8:
+        results += load_screens_with_twelve_markers(args.retail)
     if SLOTS > 8:
         wanted = GENERALS_TWELVE_SLOT_LAYOUTS if args.game == "generals" else TWELVE_SLOT_LAYOUTS
         results = [(twelve_slot_name(name), text, out, info) for name, text, out, info in results if name in wanted]
