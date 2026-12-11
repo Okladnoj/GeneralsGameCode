@@ -302,7 +302,7 @@ void GenOnlineListViewAttach(GameWindow *listbox, const GenOnlineListColumn *col
 	}
 
 	// the search field takes the font of the other text fields, the header cells the small label font
-	GameFont *entryFont = TheHeaderTemplateManager->getFontFromTemplate("GOLabelRegular");
+	GameFont *entryFont = TheHeaderTemplateManager->getFontFromTemplate("GOTextEntry");
 	GameFont *font = TheHeaderTemplateManager->getFontFromTemplate("GOLabelSmall");
 	const Color white = GameMakeColor(255, 255, 255, 255);
 	const Color black = GameMakeColor(0, 0, 0, 255);

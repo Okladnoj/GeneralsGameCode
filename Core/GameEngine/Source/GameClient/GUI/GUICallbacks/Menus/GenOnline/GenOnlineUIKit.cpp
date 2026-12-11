@@ -60,7 +60,7 @@ void drawEntryHint(GameWindow *window, WinInstanceData *instData)
 	clip.hi.y = y + height;
 	hint->setClipRegion(&clip);
 	const Int textY = y + (height - TheWindowManager->winFontHeight(window->winGetFont())) / 2;
-	hint->draw(x + GameWindowManager::winScaleLayoutSize(7), textY, GOUIColor(GOUICOLOR_MUTED, GameMakeColor(154, 163, 199, 255)), GameMakeColor(0, 0, 0, 255));
+	hint->draw(x + GameWindowManager::winScaleLayoutSize(7), textY, GOUIColor(GOUICOLOR_DISABLED, GameMakeColor(96, 100, 120, 255)), GameMakeColor(0, 0, 0, 255));
 }
 
 void drawEntry(GameWindow *window, WinInstanceData *instData)
