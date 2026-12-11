@@ -129,9 +129,13 @@ static Int getListTextOffsetX( GameWindow *window )
 
 static void drawKitComboFrame( Int x, Int y, Int width, Int height )
 {
-	// GenOnline @tweak arcticdolphin 10/12/2026 An open drop-down list draws no edge, only its field closes with the control edge.
 	// GenOnline @bugfix arcticdolphin 08/11/2026 An open drop-down hides the controls under it, the kit field fill is translucent.
 	TheDisplay->drawFillRect( x, y, width, height, GOUIColor( GOUICOLOR_FIELD_FILL, GameMakeColor( 5, 7, 15, 255 ) ) );
+	// GenOnline @tweak arcticdolphin 11/12/2026 Like the retail list, a faint one pixel edge runs down both sides and along the bottom.
+	const Color edge = GameMakeColor( 90, 96, 120, 255 );
+	TheDisplay->drawFillRect( x, y, 1, height, edge );
+	TheDisplay->drawFillRect( x + width - 1, y, 1, height, edge );
+	TheDisplay->drawFillRect( x, y + height - 1, width, 1, edge );
 }
 
 #endif
@@ -409,6 +413,17 @@ static void drawListBoxText( GameWindow *window, WinInstanceData *instData,
 		}
 
 		// this item is selected, draw the selection color or image
+#if defined(GENONLINE)
+		// GenOnline @tweak arcticdolphin 11/12/2026 An open drop-down outlines its lit row like the retail list instead of filling it.
+		if( selected && GadgetListBoxGetKitComboFrame( window ) > 0 )
+		{
+			const Int rowBottom = (std::min)( rowDrawY + listLineHeight, (Int)clipRegion.hi.y );
+			const Int rowTop = (std::max)( rowDrawY, (Int)clipRegion.lo.y );
+			if( rowBottom > rowTop )
+				TheWindowManager->winOpenRect( GameMakeColor( 200, 205, 220, 255 ), WIN_DRAW_LINE_WIDTH, x + 2, rowTop, x + width - 2, rowBottom );
+		}
+		else
+#endif
 		if( selected )
 		{
 
