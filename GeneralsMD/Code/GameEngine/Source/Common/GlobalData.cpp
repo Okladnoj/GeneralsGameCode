@@ -68,6 +68,7 @@
 
 #include "GameNetwork/FirewallHelper.h"
 #if defined(GENONLINE)
+#include "GameNetwork/GenOnline/GenOnlineExecutableCrc.h"
 #include "GameNetwork/GenOnline/GenOnlineInit.h"
 #endif
 
@@ -1435,6 +1436,15 @@ UnsignedInt GlobalData::generateExeCRC()
 	DEBUG_LOG(("Fake EXE CRC is 0x%8.8X", exeCRC.get()));
 
 #else
+#if defined(GENONLINE)
+	UnsignedInt pinnedExeCRC = 0;
+	if (GenOnlineExecutableCrc::GetPinned(pinnedExeCRC))
+	{
+		exeCRC.set(pinnedExeCRC);
+		DEBUG_LOG(("Pinned EXE CRC is 0x%8.8X", exeCRC.get()));
+	}
+	else
+#endif
 	{
 		Char buffer[ _MAX_PATH ];
 		GetModuleFileName( nullptr, buffer, sizeof( buffer ) );
