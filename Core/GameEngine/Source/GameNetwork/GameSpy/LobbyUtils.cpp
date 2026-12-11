@@ -421,7 +421,6 @@ static Bool lobbyPassesFilter(const LobbyEntry& lobby)
 	facts.easyAnticheat = ParseAnticheatKind(lobby.anticheat) == EAnticheatKind::Eac;
 	facts.ranked = lobby.track_stats;
 	facts.game = lobby.game;
-	facts.latency = lobby.latency;
 	return GenOnlineLobbyPassesFilter(GenOnlineServicesManager::Settings.Lobby_Filter(), facts, GenOnlineGameFolder::RunningGameKey());
 }
 

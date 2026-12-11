@@ -24,20 +24,17 @@ namespace
 constexpr Int ROW = 20;
 constexpr Int PADDING = 8;
 constexpr Int BOX = 8;
-constexpr Int LATENCIES[] = { 0, 150, 250 };
 
 enum RowKind
 {
 	ROW_TOGGLE,
-	ROW_LATENCY,
-	ROW_HEADING,
 	ROW_CLEAR,
 };
 
 struct Row
 {
 	RowKind kind;
-	Int value;		///< the toggle index or the latency in milliseconds
+	Int value;		///< the toggle index
 	Int top = 0;
 	Int bottom = 0;
 };
@@ -85,24 +82,11 @@ UnicodeString toggleText(Int index)
 
 UnicodeString rowText(const Row &row)
 {
-	switch (row.kind)
+	if (row.kind == ROW_TOGGLE)
 	{
-	case ROW_TOGGLE:
 		return toggleText(row.value);
-	case ROW_HEADING:
-		return TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOFilterConnection", L"CONNECTION");
-	case ROW_CLEAR:
-		return TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOFilterClear", L"Clear filters");
-	default:
-		break;
 	}
-	if (row.value == 0)
-	{
-		return TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOFilterAnyConnection", L"Any connection");
-	}
-	UnicodeString text;
-	text.format(TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOFilterMaxConnection", L"Under %d ms").str(), row.value);
-	return text;
+	return TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOFilterClear", L"Clear filters");
 }
 
 Int textWidth(const UnicodeString &text)
@@ -119,11 +103,6 @@ void buildRows()
 	for (Int i = 0; i < 5; ++i)
 	{
 		s_rows.push_back({ ROW_TOGGLE, i });
-	}
-	s_rows.push_back({ ROW_HEADING, 0 });
-	for (Int latency : LATENCIES)
-	{
-		s_rows.push_back({ ROW_LATENCY, latency });
 	}
 	s_rows.push_back({ ROW_CLEAR, 0 });
 }
@@ -159,9 +138,6 @@ void choose(const Row &row)
 	case ROW_TOGGLE:
 		toggle(filter, row.value) = !toggle(filter, row.value);
 		break;
-	case ROW_LATENCY:
-		filter.maxLatency = row.value;
-		break;
 	case ROW_CLEAR:
 		filter = GenOnlineLobbyFilter();
 		break;
@@ -173,11 +149,7 @@ void choose(const Row &row)
 
 Bool rowIsOn(const Row &row, const GenOnlineLobbyFilter &filter)
 {
-	if (row.kind == ROW_TOGGLE)
-	{
-		return toggle(filter, row.value);
-	}
-	return row.kind == ROW_LATENCY && filter.maxLatency == row.value;
+	return row.kind == ROW_TOGGLE && toggle(filter, row.value);
 }
 
 const Row *rowAt(Int x, Int y)
@@ -195,7 +167,7 @@ const Row *rowAt(Int x, Int y)
 	}
 	for (const Row &row : s_rows)
 	{
-		if (row.kind != ROW_HEADING && y >= row.top && y < row.bottom)
+		if (y >= row.top && y < row.bottom)
 		{
 			return &row;
 		}
@@ -251,11 +223,6 @@ void drawPopup(GameWindow *window, WinInstanceData *)
 		s_text->setText(rowText(row));
 		s_text->getSize(&textW, &textH);
 		const Int textY = row.top + (rowHeight - textH) / 2;
-		if (row.kind == ROW_HEADING)
-		{
-			s_text->draw(left + padding, textY, muted, GameMakeColor(0, 0, 0, 255));
-			continue;
-		}
 		const Bool enabled = row.kind != ROW_CLEAR || filter.ActiveCount() > 0;
 		const Bool hot = enabled && mouse->pos.x >= left && mouse->pos.x < left + width && mouse->pos.y >= row.top && mouse->pos.y < row.bottom;
 		if (hot)

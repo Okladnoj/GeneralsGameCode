@@ -14,28 +14,26 @@ struct GenOnlineLobbyFilter
 	bool rankedOnly = false;
 	// Each game lists only its own games by default, because a join from the other game is refused.
 	bool sameGame = true;
-	// The highest connection in milliseconds a listed game may have, 0 for any.
-	int maxLatency = 0;
 
 	int ActiveCount() const
 	{
 		const GenOnlineLobbyFilter defaults;
 		return (openSlots != defaults.openSlots ? 1 : 0) + (hidePassworded != defaults.hidePassworded ? 1 : 0)
 			+ (anticheatOnly != defaults.anticheatOnly ? 1 : 0) + (rankedOnly != defaults.rankedOnly ? 1 : 0)
-			+ (sameGame != defaults.sameGame ? 1 : 0) + (maxLatency != defaults.maxLatency ? 1 : 0);
+			+ (sameGame != defaults.sameGame ? 1 : 0);
 	}
 
 	bool operator==(const GenOnlineLobbyFilter &other) const
 	{
 		return openSlots == other.openSlots && hidePassworded == other.hidePassworded && anticheatOnly == other.anticheatOnly
-			&& rankedOnly == other.rankedOnly && sameGame == other.sameGame && maxLatency == other.maxLatency;
+			&& rankedOnly == other.rankedOnly && sameGame == other.sameGame;
 	}
 	bool operator!=(const GenOnlineLobbyFilter &other) const { return !(*this == other); }
 
 	nlohmann::json ToJson() const
 	{
 		return { {"open_slots", openSlots}, {"hide_passworded", hidePassworded}, {"anticheat_only", anticheatOnly},
-			{"ranked_only", rankedOnly}, {"same_game", sameGame}, {"max_latency", maxLatency} };
+			{"ranked_only", rankedOnly}, {"same_game", sameGame} };
 	}
 
 	// Keys that are missing or of the wrong type keep their default, so an older or edited file never fails to load.
@@ -58,10 +56,6 @@ struct GenOnlineLobbyFilter
 		flag("anticheat_only", filter.anticheatOnly);
 		flag("ranked_only", filter.rankedOnly);
 		flag("same_game", filter.sameGame);
-		if (json.contains("max_latency") && json["max_latency"].is_number_integer())
-		{
-			filter.maxLatency = (std::max)(0, json["max_latency"].get<int>());
-		}
 		return filter;
 	}
 };
@@ -76,11 +70,9 @@ struct GenOnlineLobbyFilterFacts
 	bool ranked = false;
 	// The game of the host client, empty from an older service.
 	std::string game;
-	// The connection in milliseconds, 0 or less while it is unknown.
-	int latency = 0;
 };
 
-// A game with an unknown host game or an unknown connection passes those two toggles, so missing data never hides a game.
+// A game with an unknown host game passes the same game toggle, so missing data never hides a game.
 inline bool GenOnlineLobbyPassesFilter(const GenOnlineLobbyFilter &filter, const GenOnlineLobbyFilterFacts &facts, const std::string &localGame)
 {
 	if (filter.openSlots && facts.currentPlayers >= facts.maxPlayers)
@@ -100,10 +92,6 @@ inline bool GenOnlineLobbyPassesFilter(const GenOnlineLobbyFilter &filter, const
 		return false;
 	}
 	if (filter.sameGame && !facts.game.empty() && facts.game != localGame)
-	{
-		return false;
-	}
-	if (filter.maxLatency > 0 && facts.latency > 0 && facts.latency > filter.maxLatency)
 	{
 		return false;
 	}
