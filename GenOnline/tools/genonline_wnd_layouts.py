@@ -3488,7 +3488,7 @@ ZEROHOUR_RECTS = {
        for name in ("window/menus/lanlobbymenu.wnd", "window/menus/wolcustomlobby.wnd")},
     # the LAN lobby like the online one: no section headings or Game Info box, the lists from under the title line and the clear
     # button inside the name field; the client hides the dropped windows, the dock then sizes the sections
-    "window/menus/lanlobbymenu.wnd": {"StaticTextPlayerName": (470, 41, 538, 63), "TextEntryChat": (SCREEN_LEFT, 489, 732, 511), "ButtonEmote": (736, 489, SCREEN_RIGHT, 511),
+    "window/menus/lanlobbymenu.wnd": {"TextEntryChat": (SCREEN_LEFT, 489, 732, 511), "ButtonEmote": (736, 489, SCREEN_RIGHT, 511),
                                       "TextEntryPlayerName": (542, 41, SCREEN_RIGHT, 63), "ListboxGames": (SCREEN_LEFT, 76, 536, 301),
                                       "ListboxPlayers": (542, 76, SCREEN_RIGHT, 301), "ListboxChatWindowLanLobby": (SCREEN_LEFT, 307, SCREEN_RIGHT, 482)},
 }

@@ -32,6 +32,7 @@ list(APPEND GAMEENGINE_SRC
     Include/GameClient/GenOnlineLobbyRoom.h
     Include/GameClient/GenOnlineLobbyDock.h
     Include/GameClient/GenOnlineLobbyDockMenu.h
+    Include/GameClient/GenOnlineLanLobby.h
     Include/GameClient/GenOnlineLobbyFilterMenu.h
     Include/GameNetwork/GenOnline/GenOnlineStatsRequests.h
     Include/GameNetwork/GenOnline/GenOnlineMapSuggestionLimit.h
@@ -97,6 +98,7 @@ list(APPEND GAMEENGINE_SRC
     Source/GameClient/GUI/GUICallbacks/Menus/GenOnline/GenOnlineUIKit.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/GenOnline/GenOnlineLobbyMenu.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/GenOnline/GenOnlineLobbyDockMenu.cpp
+    Source/GameClient/GUI/GUICallbacks/Menus/GenOnline/GenOnlineLanLobby.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/GenOnline/GenOnlineLobbyFilterMenu.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/GenOnline/GenOnlineLoginMenu.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/GenOnline/GenOnlineUserSection.cpp

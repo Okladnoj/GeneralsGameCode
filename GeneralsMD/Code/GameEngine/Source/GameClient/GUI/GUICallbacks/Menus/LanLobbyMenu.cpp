@@ -51,6 +51,9 @@
 #include "GameClient/ShellHooks.h"
 #include "GameClient/KeyDefs.h"
 #include "GameClient/GameInfoWindow.h"
+#if defined(GENONLINE)
+#include "GameClient/GenOnlineLanLobby.h"
+#endif
 #include "GameClient/GameWindowManager.h"
 #include "GameClient/GadgetListBox.h"
 #include "GameClient/GadgetTextEntry.h"
@@ -507,6 +510,9 @@ void LanLobbyMenuInit( WindowLayout *layout, void *userData )
 	//TheWindowManager->winSetFocus( parentLanLobby );
 	TheWindowManager->winSetFocus( textEntryChat );
 	CreateLANGameInfoWindow(staticTextGameInfo);
+#if defined(GENONLINE)
+	GenOnlineLanLobbyInit(textEntryPlayerName, listboxGames, listboxPlayers, listboxChatWindow, textEntryChat, buttonChat);
+#endif
 
 	//TheShell->showShellMap(FALSE);
 	//shellmapOn = FALSE;
@@ -571,6 +577,9 @@ void LanLobbyMenuShutdown( WindowLayout *layout, void *userData )
 	prefs.write();
 
 	DestroyGameInfoWindow();
+#if defined(GENONLINE)
+	GenOnlineLanLobbyShutdown();
+#endif
 	// hide menu
 	//layout->hide( TRUE );
 

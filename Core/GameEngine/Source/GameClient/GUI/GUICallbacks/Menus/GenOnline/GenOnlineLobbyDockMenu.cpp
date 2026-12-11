@@ -107,7 +107,11 @@ void placeSection(Int section, const GenOnlineLobbyDockRect &rect)
 	switch (section)
 	{
 	case LOBBY_DOCK_GAMES:
-		if (s_windows.filters != nullptr)
+		if (s_windows.search == nullptr)
+		{
+			// the LAN lobby has no search field, its list starts at the top of the section
+		}
+		else if (s_windows.filters != nullptr)
 		{
 			const Int filtersWidth = (std::min)(scaled(FILTERS), width / 3);
 			setScreenRect(s_windows.search, rect.left, y, width - filtersWidth - gap, scaled(FIELD));
@@ -117,7 +121,10 @@ void placeSection(Int section, const GenOnlineLobbyDockRect &rect)
 		{
 			setScreenRect(s_windows.search, rect.left, y, width, scaled(FIELD));
 		}
-		y += scaled(FIELD) + gap;
+		if (s_windows.search != nullptr)
+		{
+			y += scaled(FIELD) + gap;
+		}
 		setScreenRect(s_windows.gameList, rect.left, y, width, rect.bottom - y);
 		setScreenRect(s_windows.gameListBox, rect.left, y + s_gameListHeaderHeight, width, rect.bottom - y - s_gameListHeaderHeight);
 		break;
@@ -421,7 +428,7 @@ GameWindow *createChild(UnsignedInt status, GameWinInputFunc input, GameWinDrawF
 void GenOnlineLobbyDockCreate(const GenOnlineLobbyDockWindows &windows)
 {
 	GenOnlineLobbyDockDestroy();
-	GameWindow *const required[] = { windows.search, windows.gameList, windows.gameListBox, windows.players,
+	GameWindow *const required[] = { windows.gameList, windows.gameListBox, windows.players,
 		windows.chat, windows.chatEntry, windows.chatSend };
 	for (GameWindow *window : required)
 	{
@@ -434,7 +441,7 @@ void GenOnlineLobbyDockCreate(const GenOnlineLobbyDockWindows &windows)
 	s_container = windows.players->winGetParent();
 
 	// The dock area is the space the layout gives the sections.
-	s_area = screenRect(windows.search);
+	s_area = screenRect(windows.gameList);
 	for (GameWindow *window : required)
 	{
 		const GenOnlineLobbyDockRect rect = screenRect(window);
