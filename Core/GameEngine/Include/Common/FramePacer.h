@@ -71,6 +71,7 @@ public:
 	void endMatchFramesPerSecondLimit(); ///< Restore the player's own render limit after an online match.
 	Bool isFastForwardActive() const; ///< TRUE while the replay fast forward steps the logic once per drawn frame.
 	void setCaughtUpLogicFrames( Int frames ); ///< Set how many logic frames the catch-up loop ran since the last drawn frame.
+	Int getCaughtUpLogicFrames() const; ///< Get how many logic frames the catch-up loop ran since the last drawn frame.
 	void keepPlayerFramesPerSecondLimit(); ///< Keep a render limit the player chose during an online match after the match.
 	void keepPlayerLogicTimeScale(); ///< Keep a logic time scale the player chose during a game after the game.
 #endif

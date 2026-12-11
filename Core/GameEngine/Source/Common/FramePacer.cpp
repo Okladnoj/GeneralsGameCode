@@ -389,6 +389,11 @@ void FramePacer::setCaughtUpLogicFrames(Int frames)
 {
 	m_caughtUpLogicFrames = frames;
 }
+
+Int FramePacer::getCaughtUpLogicFrames() const
+{
+	return m_caughtUpLogicFrames;
+}
 #endif
 
 Real FramePacer::getActualLogicTimeScaleOverFpsRatio(LogicTimeQueryFlags flags) const
@@ -401,12 +406,7 @@ Real FramePacer::getActualLogicTimeScaleOverFpsRatio(LogicTimeQueryFlags flags) 
 	}
 #endif
 	// Clamps ratio to min 1, because the logic frame rate is currently capped by the render frame rate.
-#if defined(GENONLINE)
-	// GenOnline @bugfix arcticdolphin 11/12/2026 A drawn frame after catch-up covers every logic frame that ran, so one-shot animations finish before the logic ends their state.
-	return min(1.0f, (Real)getActualLogicTimeScaleFps(flags) / getUpdateFps()) + (Real)m_caughtUpLogicFrames;
-#else
 	return min(1.0f, (Real)getActualLogicTimeScaleFps(flags) / getUpdateFps());
-#endif
 }
 
 Real FramePacer::getLogicTimeStepSeconds(LogicTimeQueryFlags flags) const
