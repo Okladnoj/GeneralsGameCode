@@ -193,6 +193,8 @@ list(APPEND GAMEENGINE_SRC
     Include/GameNetwork/GenOnline/GenOnlineBotRunner.h
     Include/GameNetwork/GenOnline/GenOnlineClientDescription.h
     Include/GameNetwork/GenOnline/GenOnlineClientFile.h
+    Include/GameNetwork/GenOnline/GenOnlineFileApiPath.h
+    Include/GameNetwork/GenOnline/GenOnlineFolderAnchors.h
     Include/GameNetwork/GenOnline/GenOnlineGameFolder.h
     Include/GameNetwork/GenOnline/GenOnlineMapArchive.h
     Include/GameNetwork/GenOnline/GenOnlineCrashReport.h
@@ -285,6 +287,19 @@ if(EMSCRIPTEN)
         list(APPEND GAMEENGINE_SRC Source/Common/Web/WebFileSystem.cpp)
     endif()
 endif()
+
+genonline_platform_sources(GenOnlineFolderAnchors GAMEENGINE_SRC
+    ADAPTER KnownFolders Source/GameNetwork/GenOnline/GenOnlineFolderAnchorsKnownFolders.cpp
+    ADAPTER AppSupport Source/GameNetwork/GenOnline/GenOnlineFolderAnchorsAppSupport.cpp
+    ADAPTER Xdg Source/GameNetwork/GenOnline/GenOnlineFolderAnchorsXdg.cpp
+    ADAPTER Null Source/GameNetwork/GenOnline/GenOnlineFolderAnchorsNull.cpp
+)
+
+genonline_platform_sources(GenOnlineFileApiPath GAMEENGINE_SRC
+    ADAPTER CodePage Source/GameNetwork/GenOnline/GenOnlineFileApiPathCodePage.cpp
+    ADAPTER Utf8 Source/GameNetwork/GenOnline/GenOnlineFileApiPathUtf8.cpp
+    ADAPTER Null Source/GameNetwork/GenOnline/GenOnlineFileApiPathNull.cpp
+)
 
 genonline_platform_sources(GenOnlinePluginPlatform GAMEENGINE_SRC
     ADAPTER Win32 Source/GameNetwork/GenOnline/Provider/GenOnlinePluginPlatformWin32.cpp

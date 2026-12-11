@@ -1,11 +1,10 @@
 #include "GameNetwork/GenOnline/GenOnlineClientFile.h"
+#include "Common/CommandLine.h"
+#include "GameNetwork/GenOnline/GenOnlineFolderAnchors.h"
 #if defined(_WIN32)
 #include <windows.h>
-#include <shlobj.h>
-#include <knownfolders.h>
 #else
 #include <cstdio>
-#include <cstdlib>
 #include <unistd.h>
 #endif
 #include <filesystem>
@@ -161,38 +160,78 @@ void SetRootFolderOverride(const std::wstring& folder)
 	RootFolderOverride() = folder;
 }
 
+// The -settings overlays merged in the order given, later ones win. An overlay that is not a JSON object is left out.
+static nlohmann::json CommandLineOverlays()
+{
+	nlohmann::json merged = nlohmann::json::object();
+	for (const std::string& value : CommandLine::getSettingsOverlays())
+	{
+		nlohmann::json overlay;
+		std::string reason;
+		if (ParseOverlay(value, overlay, reason))
+		{
+			merged = MergeOverlay(merged, overlay);
+		}
+	}
+	return merged;
+}
+
+// Empty when the bytes are not UTF-8.
+static std::wstring WidePath(const std::string& utf8)
+{
+	try
+	{
+		return std::filesystem::path(std::u8string(utf8.begin(), utf8.end())).wstring();
+	}
+	catch (const std::exception&)
+	{
+		return std::wstring();
+	}
+}
+
+// Read once, because the command line does not change and every log line asks for the service folder.
+static const std::wstring& LauncherServiceFolder()
+{
+	static const std::wstring folder = WidePath(DataFolder(CommandLineOverlays(), ServiceFolderKey));
+	return folder;
+}
+
 std::wstring RootFolder()
 {
 	if (!RootFolderOverride().empty())
 	{
 		return RootFolderOverride();
 	}
-#if !defined(_WIN32)
-	// The per user application data folder of macOS and of the XDG layout on Linux.
-	std::filesystem::path folder;
-#if defined(__APPLE__)
-	const char* home = getenv("HOME");
-	if (home != nullptr && home[0] != '\0')
-		folder = std::filesystem::path(home) / "Library" / "Application Support";
-#else
-	const char* dataHome = getenv("XDG_DATA_HOME");
-	const char* home = getenv("HOME");
-	if (dataHome != nullptr && dataHome[0] != '\0')
-		folder = dataHome;
-	else if (home != nullptr && home[0] != '\0')
-		folder = std::filesystem::path(home) / ".local" / "share";
-#endif
-	return folder.empty() ? std::wstring() : (folder / "genonline").wstring();
-#else
-	PWSTR folder = nullptr;
-	std::wstring path;
-	if (SUCCEEDED(SHGetKnownFolderPath(FOLDERID_LocalAppData, KF_FLAG_DEFAULT, nullptr, &folder)) && folder != nullptr && folder[0] != L'\0')
+	if (!LauncherServiceFolder().empty())
 	{
-		path = std::wstring(folder) + L"\\genonline";
+		return LauncherServiceFolder();
 	}
-	CoTaskMemFree(folder);
-	return path;
-#endif
+	const std::wstring systemRoot = GenOnlineFolderAnchors::SystemServiceRoot();
+	if (systemRoot.empty())
+	{
+		return std::wstring();
+	}
+	return (std::filesystem::path(systemRoot) / L"genonline").wstring();
+}
+
+std::wstring UserDataRoot()
+{
+	nlohmann::json document = nlohmann::json::object();
+	const std::wstring path = DefaultPath();
+	if (!path.empty())
+	{
+		const ReadResult file = Read(path, {});
+		if (file.status == ReadStatus::Ok || file.status == ReadStatus::Newer)
+		{
+			document = file.document;
+		}
+	}
+	const std::wstring launcherFolder = WidePath(DataFolder(MergeOverlay(document, CommandLineOverlays()), UserDataFolderKey));
+	if (!launcherFolder.empty())
+	{
+		return launcherFolder;
+	}
+	return GenOnlineFolderAnchors::SystemUserDataRoot();
 }
 
 #if defined(_WIN32)
@@ -489,6 +528,21 @@ std::string GameFolder(const nlohmann::json& document, const char* game)
 	}
 	const auto value = folders->find(game);
 	return value != folders->end() && value->is_string() ? value->get<std::string>() : std::string();
+}
+
+std::string DataFolder(const nlohmann::json& document, const char* key)
+{
+	if (!document.is_object() || key == nullptr)
+	{
+		return std::string();
+	}
+	const auto data = document.find("data");
+	if (data == document.end() || !data->is_object())
+	{
+		return std::string();
+	}
+	const auto value = data->find(key);
+	return value != data->end() && value->is_string() ? value->get<std::string>() : std::string();
 }
 
 std::string ReadEnvironmentOverride(const std::wstring& path)
