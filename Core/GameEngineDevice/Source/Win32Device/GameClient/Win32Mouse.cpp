@@ -59,6 +59,18 @@ static UnsignedInt readCursorUInt32( const UnsignedByte *p )
 	return (UnsignedInt)p[0] | ((UnsignedInt)p[1] << 8) | ((UnsignedInt)p[2] << 16) | ((UnsignedInt)p[3] << 24);
 }
 
+// GenOnline @feature arcticdolphin 11/12/2026 The retail cursors are 32 pixels at 768 lines, so they grow with the screen height to keep their size on screen.
+static Int scaledCursorSize()
+{
+	const Int height = TheGlobalData != nullptr ? TheGlobalData->m_yResolution : 768;
+	return (std::max)(32, (32 * height + 384) / 768);
+}
+// GenOnline @feature arcticdolphin 11/12/2026 Load a cursor file at the scaled size, which LoadCursorFromFile cannot do.
+static HCURSOR loadScaledCursorFile( const char *path )
+{
+	const Int side = scaledCursorSize();
+	return (HCURSOR)LoadImageA(nullptr, path, IMAGE_CURSOR, side, side, LR_LOADFROMFILE);
+}
 // GenOnline @feature arcticdolphin 08/11/2026 Create a cursor from the first image of a .cur file held in memory.
 static HCURSOR createCursorFromCurData( const UnsignedByte *data, UnsignedInt size )
 {
@@ -92,7 +104,8 @@ static HCURSOR createCursorFromCurData( const UnsignedByte *data, UnsignedInt si
 	resource[3] = (UnsignedByte)(hotY >> 8);
 	memcpy(resource + 4, data + imageOffset, imageSize);
 
-	HCURSOR cursor = (HCURSOR)CreateIconFromResourceEx(resource, imageSize + 4, FALSE, 0x00030000, 0, 0, LR_DEFAULTCOLOR);
+	const Int side = scaledCursorSize();
+	HCURSOR cursor = (HCURSOR)CreateIconFromResourceEx(resource, imageSize + 4, FALSE, 0x00030000, side, side, LR_DEFAULTCOLOR);
 	delete[] resource;
 	return cursor;
 }
@@ -509,13 +522,21 @@ void Win32Mouse::initCursorResources()
 
 					if (TheLocalFileSystem->doesFileExist(fname.str()))
 					{
+#if defined(GENONLINE)
+						cursorResources[cursor][direction]=loadScaledCursorFile(fname.str());
+#else
 						cursorResources[cursor][direction]=LoadCursorFromFile(fname.str());
+#endif
 						loaded = TRUE;
 					}
 				}
 
 				if (!loaded)
+#if defined(GENONLINE)
+					cursorResources[cursor][direction]=loadScaledCursorFile(resourcePath);
+#else
 					cursorResources[cursor][direction]=LoadCursorFromFile(resourcePath);
+#endif
 #if defined(GENONLINE)
 
 				// GenOnline @feature arcticdolphin 08/11/2026 A cursor missing on disk may ship inside an archive, such as the GO Hand.

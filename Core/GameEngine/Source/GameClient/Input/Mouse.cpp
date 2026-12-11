@@ -1446,7 +1446,7 @@ Int Mouse::getCursorIndex(const AsciiString& name)
 #if defined(GENONLINE)
 		"Hand",
 		"Text",
-		"Move",
+		"MoveShell",
 		"ResizeHorizontal",
 		"ResizeVertical",
 #endif

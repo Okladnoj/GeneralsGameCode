@@ -208,6 +208,11 @@ def build_tga(name="Hand"):
     return header + bytes(body)
 
 
+def ini_name(name):
+    """Retail already owns the MouseCursor name Move for the in match move order."""
+    return "MoveShell" if name == "Move" else name
+
+
 def mouse_ini_text():
     text = (
         "; Generals Online: the shell cursors over clickable controls, text fields, drag handles and splitters.\n"
@@ -218,7 +223,7 @@ def mouse_ini_text():
     for name, (_, _, hotspot) in CURSORS.items():
         text += (
             "\n"
-            f"MouseCursor {name}\n"
+            f"MouseCursor {ini_name(name)}\n"
             f"  Texture             = GenOnline_Cursor{name}\n"
             f"  Image               = GenOnline_Cursor{name}\n"
             f"  HotSpot             = X:{hotspot[0]} Y:{hotspot[1]}\n"
