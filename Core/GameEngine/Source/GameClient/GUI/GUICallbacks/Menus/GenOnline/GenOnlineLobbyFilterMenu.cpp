@@ -27,6 +27,7 @@ constexpr Int BOX = 8;
 
 enum RowKind
 {
+	ROW_MODE,		///< one kind of game, only one of these rows is on
 	ROW_TOGGLE,
 	ROW_CLEAR,
 };
@@ -34,7 +35,7 @@ enum RowKind
 struct Row
 {
 	RowKind kind;
-	Int value;		///< the toggle index
+	Int value;		///< the toggle index, or the GenOnlineLobbyMode
 	Int top = 0;
 	Int bottom = 0;
 };
@@ -67,21 +68,37 @@ UnicodeString toggleText(Int index)
 {
 	switch (index)
 	{
-	case 0: return TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOFilterOpenSlots", L"Open slots only");
-	case 1: return TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOFilterHidePassworded", L"Hide password games");
-	case 2: return TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOFilterAnticheat", L"Easy Anti-Cheat only");
-	case 3: return TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOFilterRanked", L"Ranked only");
+	case 0: return TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOFilterOpenSlots", L"Open slots");
+	case 1: return TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOFilterHidePassworded", L"No password");
+	case 2: return TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOFilterAnticheat", L"Easy Anti-Cheat");
+	case 3: return TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOFilterRanked", L"Record stats");
 	default:
 #if RTS_GENERALS
-		return TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOFilterSameGameGenerals", L"Generals games only");
+		return TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOFilterSameGameGenerals", L"Generals only");
 #else
-		return TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOFilterSameGameZeroHour", L"Zero Hour games only");
+		return TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOFilterSameGameZeroHour", L"Zero Hour only");
 #endif
+	}
+}
+
+UnicodeString modeText(Int mode)
+{
+	switch (mode)
+	{
+	case GENONLINE_LOBBY_MODE_1V1: return TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOFilterMode1v1", L"1v1");
+	case GENONLINE_LOBBY_MODE_TEAM: return TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOFilterModeTeam", L"Team");
+	case GENONLINE_LOBBY_MODE_FFA: return TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOFilterModeFFA", L"FFA");
+	case GENONLINE_LOBBY_MODE_AOD: return TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOFilterModeAOD", L"AOD");
+	default: return TheGameText->FETCH_OR_SUBSTITUTE("GUI:GOFilterModeAll", L"All types");
 	}
 }
 
 UnicodeString rowText(const Row &row)
 {
+	if (row.kind == ROW_MODE)
+	{
+		return modeText(row.value);
+	}
 	if (row.kind == ROW_TOGGLE)
 	{
 		return toggleText(row.value);
@@ -100,6 +117,10 @@ Int textWidth(const UnicodeString &text)
 void buildRows()
 {
 	s_rows.clear();
+	for (Int mode = 0; mode < GENONLINE_LOBBY_MODE_COUNT; ++mode)
+	{
+		s_rows.push_back({ ROW_MODE, mode });
+	}
 	for (Int i = 0; i < 5; ++i)
 	{
 		s_rows.push_back({ ROW_TOGGLE, i });
@@ -135,6 +156,9 @@ void choose(const Row &row)
 	GenOnlineLobbyFilter filter = GenOnlineServicesManager::Settings.Lobby_Filter();
 	switch (row.kind)
 	{
+	case ROW_MODE:
+		filter.mode = row.value;
+		break;
 	case ROW_TOGGLE:
 		toggle(filter, row.value) = !toggle(filter, row.value);
 		break;
@@ -149,7 +173,7 @@ void choose(const Row &row)
 
 Bool rowIsOn(const Row &row, const GenOnlineLobbyFilter &filter)
 {
-	return row.kind == ROW_TOGGLE && toggle(filter, row.value);
+	return row.kind == ROW_MODE ? filter.mode == row.value : row.kind == ROW_TOGGLE && toggle(filter, row.value);
 }
 
 const Row *rowAt(Int x, Int y)

@@ -95,3 +95,45 @@ TEST(GenOnlineLobbyFilter, AnUnreadableValueKeepsItsDefault)
 	EXPECT_EQ(filter.ActiveCount(), 1);
 	EXPECT_EQ(GenOnlineLobbyFilter::FromJson(nlohmann::json::array()), GenOnlineLobbyFilter());
 }
+
+TEST(GenOnlineLobbyFilter, TheKindOfGameIsReadFromItsName)
+{
+	EXPECT_EQ(GenOnlineLobbyDetectMode("3v3 Defcon Pros++++"), GENONLINE_LOBBY_MODE_TEAM);
+	EXPECT_EQ(GenOnlineLobbyDetectMode("TW 3 VS 3 Pro Rouls"), GENONLINE_LOBBY_MODE_TEAM);
+	EXPECT_EQ(GenOnlineLobbyDetectMode("2x2 casino"), GENONLINE_LOBBY_MODE_TEAM);
+	EXPECT_EQ(GenOnlineLobbyDetectMode("2on2 no rush"), GENONLINE_LOBBY_MODE_TEAM);
+	EXPECT_EQ(GenOnlineLobbyDetectMode("2v2v2 mayhem"), GENONLINE_LOBBY_MODE_TEAM);
+	EXPECT_EQ(GenOnlineLobbyDetectMode("1v1 10k"), GENONLINE_LOBBY_MODE_1V1);
+	EXPECT_EQ(GenOnlineLobbyDetectMode("1 vs 1 pros only"), GENONLINE_LOBBY_MODE_1V1);
+	EXPECT_EQ(GenOnlineLobbyDetectMode("1v1v1 quick"), GENONLINE_LOBBY_MODE_FFA);
+	EXPECT_EQ(GenOnlineLobbyDetectMode("6ffa no rules stream"), GENONLINE_LOBBY_MODE_FFA);
+	EXPECT_EQ(GenOnlineLobbyDetectMode("Free For All"), GENONLINE_LOBBY_MODE_FFA);
+	EXPECT_EQ(GenOnlineLobbyDetectMode("[A.O.D] wave 20"), GENONLINE_LOBBY_MODE_AOD);
+	EXPECT_EQ(GenOnlineLobbyDetectMode("come play", "[AOD] Sneak Attack v4 (5)"), GENONLINE_LOBBY_MODE_AOD);
+}
+
+TEST(GenOnlineLobbyFilter, ANameWithoutAKindHasNone)
+{
+	EXPECT_EQ(GenOnlineLobbyDetectMode("Generals Online Lobby"), GENONLINE_LOBBY_MODE_ALL);
+	EXPECT_EQ(GenOnlineLobbyDetectMode("max 10v10 fun"), GENONLINE_LOBBY_MODE_ALL);
+	EXPECT_EQ(GenOnlineLobbyDetectMode("patch v1.04 only"), GENONLINE_LOBBY_MODE_ALL);
+	EXPECT_EQ(GenOnlineLobbyDetectMode("Fast PLAY", "Twilight Flame (8)"), GENONLINE_LOBBY_MODE_ALL);
+	EXPECT_EQ(GenOnlineLobbyDetectMode(""), GENONLINE_LOBBY_MODE_ALL);
+}
+
+TEST(GenOnlineLobbyFilter, AChosenKindHidesTheOtherGames)
+{
+	GenOnlineLobbyFilterFacts team = OpenGame();
+	team.name = "3v3 no rules";
+	GenOnlineLobbyFilterFacts unknown = OpenGame();
+	unknown.name = "fun";
+
+	GenOnlineLobbyFilter filter;
+	EXPECT_TRUE(GenOnlineLobbyPassesFilter(filter, unknown, "zerohour"));
+	filter.mode = GENONLINE_LOBBY_MODE_TEAM;
+	EXPECT_EQ(filter.ActiveCount(), 1);
+	EXPECT_TRUE(GenOnlineLobbyPassesFilter(filter, team, "zerohour"));
+	EXPECT_FALSE(GenOnlineLobbyPassesFilter(filter, unknown, "zerohour"));
+	EXPECT_EQ(GenOnlineLobbyFilter::FromJson(filter.ToJson()), filter);
+	EXPECT_EQ(GenOnlineLobbyFilter::FromJson({ {"mode", "nonsense"} }).mode, GENONLINE_LOBBY_MODE_ALL);
+}
