@@ -29,6 +29,9 @@
 #include <sys/param.h>
 #include <unistd.h>
 
+#include <cstdlib>
+#include <vector>
+
 namespace GenOnlinePluginDlopenSystem
 {
 const char* ModuleSuffix()
@@ -75,6 +78,30 @@ bool GetModulePath(void* module, std::string& outPath)
 	}
 
 	return false;
+}
+
+bool GetExecutablePath(std::string& outPath)
+{
+	std::vector<char> buffer(MAXPATHLEN);
+	uint32_t size = static_cast<uint32_t>(buffer.size());
+	if (_NSGetExecutablePath(buffer.data(), &size) != 0)
+	{
+		buffer.resize(size);
+		if (_NSGetExecutablePath(buffer.data(), &size) != 0)
+		{
+			return false;
+		}
+	}
+
+	char* resolvedPath = realpath(buffer.data(), nullptr);
+	if (resolvedPath == nullptr)
+	{
+		return false;
+	}
+
+	outPath = resolvedPath;
+	free(resolvedPath);
+	return true;
 }
 
 bool HasCaseSensitiveNames(int folderDescriptor)
