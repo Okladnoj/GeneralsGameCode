@@ -1025,7 +1025,7 @@ static void showStartingCash(UnsignedInt value)
 		GadgetComboBoxSetText(comboBoxStartingCash, text);
 }
 
-// Reads the digits of the field, so a preset entry such as "$10,000" reads as 10000, and rounds to the nearest 5000.
+// Reads the digits of the field, so a preset entry such as "$10000" reads as 10000, and rounds to the nearest 5000.
 static UnsignedInt parseStartingCash(const UnicodeString& text)
 {
 	UnsignedInt value = 0;
@@ -1061,19 +1061,9 @@ static void setupStartingCashField()
 	{
 		const UnsignedInt value = amount.countMoney();
 		UnicodeString text;
-		if (value >= 1000)
-			text.format(L"$%u,%03u", value / 1000, value % 1000);
-		else
-			text.format(L"$%u", value);
+		text.format(TheGameText->fetch("GUI:StartingMoneyFormat"), value);
 		const Int index = GadgetComboBoxAddEntry(comboBoxStartingCash, text, comboBoxStartingCash->winGetEnabledTextColor());
 		GadgetComboBoxSetItemData(comboBoxStartingCash, index, (void *)(uintptr_t)value);
-	}
-
-	if (editBox != nullptr)
-	{
-		UnicodeString defaultText;
-		defaultText.format(L"%u", TheMultiplayerSettings->getDefaultStartingMoney().countMoney());
-		GenOnlineTextEntrySetResetButton(editBox, defaultText);
 	}
 }
 
@@ -1979,6 +1969,12 @@ static void initCameraHeight()
 	{
 		GadgetStaticTextSetText(cameraHeightLabel, TheGameText->FETCH_OR_SUBSTITUTE("GUI:GenOnlineCameraHeight", L"Camera height"));
 		GenOnlineMakeKitSectionLabel(cameraHeightLabel);
+		// The label sits over the left edge of its field like the starting cash label.
+		TextData *data = (TextData *)cameraHeightLabel->winGetUserData();
+		if (data != nullptr)
+		{
+			data->centered = FALSE;
+		}
 	}
 
 	if (textEntryCameraHeight != nullptr)
@@ -2321,12 +2317,21 @@ static void refreshPlayerCombos(GenOnlineGame *game, Bool isHost)
 
 	playerCombosLocalSlot = localSlot;
 	playerCombosForHost = isHost;
+	// Every row always shows, and only a host with the permission may open the slots past the retail eight.
+	const Bool mayOpenExtraSlots = GenOnlineRealtimeBridge::HasPermission(GenOnlineRealtime::PERMISSION_LOBBY_TWELVE_SLOTS);
 	for (Int i = 0; i < GenOnlineSetupSlots(); ++i)
 	{
 		populatePlayerCombo(i, game, FALSE);
 		// The name label lies over the combo box and takes its clicks.
 		staticTextPlayer[i]->winHide(isHost);
-		comboBoxPlayer[i]->winEnable(isHost && i != localSlot);
+		comboBoxPlayer[i]->winEnable(isHost && i != localSlot && (i < GENONLINE_RETAIL_SLOTS || mayOpenExtraSlots));
+		// The retail slot update never disables the AI controls a former host had, so they close here after the host changes.
+		if (!isHost && i != localSlot)
+		{
+			comboBoxColor[i]->winEnable(FALSE);
+			comboBoxPlayerTemplate[i]->winEnable(FALSE);
+			comboBoxTeam[i]->winEnable(FALSE);
+		}
 	}
 }
 
@@ -2350,73 +2355,6 @@ static void updateRowButtons(GenOnlineGame *game, Bool isHost)
 			banButton[i]->winEnable(usable);
 		}
 	}
-}
-
-// The 12 row layout is always loaded, the rows past the retail eight show only when one of them is used or for a host who may open them.
-static const Int EXTRA_ROW_WINDOWS = 9;
-static Bool s_extraRowsShown = TRUE;
-static Bool s_extraRowHidden[MAX_SLOTS][EXTRA_ROW_WINDOWS];
-
-static void resetExtraRows()
-{
-	s_extraRowsShown = TRUE;
-	memset(s_extraRowHidden, 0, sizeof(s_extraRowHidden));
-}
-
-static void updateExtraRows(GenOnlineGame *game, Bool isHost)
-{
-	if (game == nullptr || GenOnlineSetupSlots() <= GENONLINE_RETAIL_SLOTS)
-	{
-		return;
-	}
-	const Bool show = GenOnlineShownSlotCount(game) > GENONLINE_RETAIL_SLOTS
-		|| (isHost && GenOnlineRealtimeBridge::HasPermission(GenOnlineRealtime::PERMISSION_LOBBY_TWELVE_SLOTS));
-
-	// Only windows this hid are shown again, so the slot state keeps deciding the rest.
-	for (Int i = GENONLINE_RETAIL_SLOTS; i < GenOnlineSetupSlots(); ++i)
-	{
-		GameWindow *row[EXTRA_ROW_WINDOWS] = { comboBoxPlayer[i], staticTextPlayer[i], comboBoxColor[i], comboBoxPlayerTemplate[i],
-			comboBoxTeam[i], genericPingWindow[i], kickButton[i], banButton[i], buttonAccept[i] };
-		for (Int w = 0; w < EXTRA_ROW_WINDOWS; ++w)
-		{
-			if (row[w] == nullptr)
-			{
-				continue;
-			}
-			if (!show && !row[w]->winIsHidden())
-			{
-				row[w]->winHide(TRUE);
-				s_extraRowHidden[i][w] = TRUE;
-			}
-			else if (show && s_extraRowHidden[i][w])
-			{
-				row[w]->winHide(FALSE);
-				s_extraRowHidden[i][w] = FALSE;
-			}
-		}
-	}
-
-	if (show == s_extraRowsShown || GenOnlineListboxGameSetupChat == nullptr || comboBoxPlayer[0] == nullptr || comboBoxPlayer[1] == nullptr)
-	{
-		return;
-	}
-	s_extraRowsShown = show;
-
-	// The chat grows up over the hidden rows by their pitch and shrinks back under them.
-	Int x0, y0, x1, y1;
-	comboBoxPlayer[0]->winGetScreenPosition(&x0, &y0);
-	comboBoxPlayer[1]->winGetScreenPosition(&x1, &y1);
-	const Int grow = (y1 - y0) * (GenOnlineSetupSlots() - GENONLINE_RETAIL_SLOTS) * (show ? -1 : 1);
-	Int x, y, width, height;
-	GenOnlineListboxGameSetupChat->winGetPosition(&x, &y);
-	GenOnlineListboxGameSetupChat->winGetSize(&width, &height);
-	const Int lastEntry = GadgetListBoxGetNumEntries(GenOnlineListboxGameSetupChat) - 1;
-	const Bool atEnd = lastEntry < 0 || GadgetListBoxGetBottomVisibleEntry(GenOnlineListboxGameSetupChat) >= lastEntry;
-	GenOnlineListboxGameSetupChat->winSetPosition(x, y - grow);
-	GenOnlineListboxGameSetupChat->winSetSize(width, height + grow);
-	// The resize keeps the old top entry, so a reader at the end is moved back to the newest line.
-	if (atEnd && lastEntry >= 0)
-		GadgetListBoxSetBottomVisibleEntry(GenOnlineListboxGameSetupChat, lastEntry);
 }
 
 static void removeSlotPlayer(Int slotIndex, Bool ban)
@@ -2750,7 +2688,6 @@ void GenOnlineInitGameGadgets()
 	}
 	buttonBack = TheWindowManager->winGetWindowFromId( parentWOLGameSetup,  buttonBackID);
 	GenOnlineListboxGameSetupChat = TheWindowManager->winGetWindowFromId( parentWOLGameSetup, GenOnlineListboxGameSetupChatID );
-	resetExtraRows();
 	textEntryChat = TheWindowManager->winGetWindowFromId( parentWOLGameSetup, textEntryChatID );
 	textEntryMapDisplay = TheWindowManager->winGetWindowFromId( parentWOLGameSetup, textEntryMapDisplayID );
 	windowMap = TheWindowManager->winGetWindowFromId( parentWOLGameSetup,windowMapID  );
@@ -2852,13 +2789,11 @@ void GenOnlineInitGameGadgets()
 			GenOnlineMakeKitSectionLabel(findInfo(heading));
 		}
 		// The field labels sit over the left edge of their field like the other labels of the panel.
-		for (GameWindow *label : { findInfo("StartingCashLabel"), cameraHeightLabel })
+		GameWindow *startingCashLabel = findInfo("StartingCashLabel");
+		TextData *startingCashData = startingCashLabel != nullptr ? (TextData *)startingCashLabel->winGetUserData() : nullptr;
+		if (startingCashData != nullptr)
 		{
-			TextData *data = label != nullptr ? (TextData *)label->winGetUserData() : nullptr;
-			if (data != nullptr)
-			{
-				data->centered = FALSE;
-			}
+			startingCashData->centered = FALSE;
 		}
 		listboxInfo = findInfo("ListboxInfo");
 		if (listboxInfo != nullptr && GadgetListBoxGetNumEntries(listboxInfo) == 0)
@@ -3032,7 +2967,6 @@ void GenOnlineDeinitGameGadgets()
 	}
 	checkBoxUseStats = NULL;
   checkBoxLimitSuperweapons = NULL;
-  GenOnlineTextEntrySetResetButton(nullptr, UnicodeString::TheEmptyString);
   comboBoxStartingCash = NULL;
 
 //	GameWindow *staticTextTitle = NULL;
@@ -3803,13 +3737,6 @@ void GenOnlineGameSetupMenuUpdate( WindowLayout * layout, void *userData)
 	WOLRefreshConnectionIndicators();
 	updateCameraHeightFocus();
 	updateStartingCashFocus();
-
-	// The map selector shows every row again when it closes, so the extra rows are checked each frame.
-	GenOnlineLobbyInterface* pLobbyForRows = GenOnlineServicesManager::GetInterface<GenOnlineLobbyInterface>();
-	if (pLobbyForRows != nullptr)
-	{
-		updateExtraRows(pLobbyForRows->GetCurrentGame(), pLobbyForRows->IsHost());
-	}
 
 	GenOnlineLobbyInterface* pLobbyForOlderChat = GenOnlineServicesManager::GetInterface<GenOnlineLobbyInterface>();
 	if (pLobbyForOlderChat != nullptr && pLobbyForOlderChat->CanLoadOlderChat() && GenOnlineChatListWantsOlder(GenOnlineListboxGameSetupChat))
