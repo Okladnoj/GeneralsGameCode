@@ -208,6 +208,15 @@ public:
   void setSuperweaponRestriction( UnsignedShort restriction ); ///< Set the optional limits on superweapons
   inline const Money & getStartingCash() const;
   void setStartingCash( const Money & startingCash );
+#if defined(GENONLINE)
+	// GenOnline @feature arcticdolphin 11/12/2026 The camera limit and the observer seats of a skirmish or LAN game, 0 keeps the default limit.
+	Int getMaxCameraHeight() const { return m_maxCameraHeight; }
+	void setMaxCameraHeight( Int height ) { m_maxCameraHeight = height; }
+	Bool getAllowObservers() const { return m_allowObservers; }
+	Int getTwelveSlotLobby() const { return m_twelveSlotLobby; }
+	void setTwelveSlotLobby( Int twelveSlotLobby ) { m_twelveSlotLobby = twelveSlotLobby; }
+	void setAllowObservers( Bool allow ) { m_allowObservers = allow; }
+#endif
 
 	void setSlotPointer( Int index, GameSlot *slot );	///< Set the slot info pointer
 
@@ -268,6 +277,11 @@ protected:
   Money         m_startingCash;
   UnsignedShort m_superweaponRestriction;
   Bool m_oldFactionsOnly; // Only USA, China, GLA -- not USA Air Force General, GLA Toxic General, et al
+#if defined(GENONLINE)
+	Int m_maxCameraHeight;
+	Bool m_allowObservers;
+	Int m_twelveSlotLobby; ///< 1 when the game offers its slots past the retail eight, 0 when not, -1 when an older service does not say
+#endif
 };
 
 extern GameInfo *TheGameInfo;
@@ -292,6 +306,7 @@ void        GameInfo::setOldFactionsOnly( Bool oldFactionsOnly ) { m_oldFactions
 
 AsciiString GameInfoToAsciiString( const GameInfo *game );
 #if defined(GENONLINE)
+Int GenOnlineOfferedSlotCount( const GameInfo *game ); ///< the slots whose rows, teams and colours the setup screens offer: 12 only in a game that offers the slots past the retail eight
 Int GenOnlineShownSlotCount( const GameInfo *game ); ///< 12 when a slot past the retail eight is open or taken, else 8
 AsciiString GenOnlineLayoutForSlots( const char *layout, Int slots ); ///< the 12 row variant of a layout for 12 slots
 AsciiString GenOnlineLayoutForGame( const char *layout, const GameInfo *game ); ///< the 12 row variant of a layout when the game shows 12 rows

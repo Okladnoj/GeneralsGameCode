@@ -369,6 +369,7 @@ static void LobbyEntryFromState(const GenOnlineRealtime::LobbyState& lobby, Lobb
 	lobbyEntry.region = lobby.region;
 
 	lobbyEntry.slot_count = GenOnlineSlotCountForListedSlots(lobby.slots.size());
+	lobbyEntry.twelve_slots = lobby.twelve_slots;
 	members.clear();
 	for (const GenOnlineRealtime::LobbySlot& slot : lobby.slots)
 	{

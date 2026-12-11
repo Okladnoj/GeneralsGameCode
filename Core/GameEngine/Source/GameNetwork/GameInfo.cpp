@@ -320,6 +320,11 @@ void GameInfo::reset()
 	m_useStats = TRUE;
 	m_surrendered = FALSE;
   m_oldFactionsOnly = FALSE;
+#if defined(GENONLINE)
+	m_maxCameraHeight = 0;
+	m_allowObservers = TRUE;
+	m_twelveSlotLobby = 1;
+#endif
 //	m_localIP = 0; // BGC - actually we don't want this to be reset since the m_localIP is
 										// set properly in the constructor of LANGameInfo which uses this as a base class.
 	m_mapCRC = 0;

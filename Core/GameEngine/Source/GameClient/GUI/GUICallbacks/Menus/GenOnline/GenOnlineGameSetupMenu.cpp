@@ -200,6 +200,16 @@ static GameWindow *parentWOLGameSetup = nullptr;
 static GameWindow *buttonBack = nullptr;
 static GameWindow *buttonStart = nullptr;
 static GameWindow *buttonSelectMap = nullptr;
+// Whether the maker of the current lobby held the twelve slot permission, empty when the service does not say.
+static std::optional<bool> lobbyTwelveSlots()
+{
+	GenOnlineLobbyInterface *lobby = GenOnlineServicesManager::GetInterface<GenOnlineLobbyInterface>();
+	return lobby != nullptr ? lobby->GetCurrentLobby().twelve_slots : std::optional<bool>();
+}
+
+// The host's label of the map button, which the suggestion label replaces for the other players.
+static UnicodeString s_selectMapLabel;
+static int64_t s_shownSuggestSeconds = -1;
 static GameWindow *buttonChat = nullptr;
 static GameWindow *textEntryChat = nullptr;
 static GameWindow *textEntryMapDisplay = nullptr;
@@ -2317,8 +2327,8 @@ static void refreshPlayerCombos(GenOnlineGame *game, Bool isHost)
 
 	playerCombosLocalSlot = localSlot;
 	playerCombosForHost = isHost;
-	// Every row always shows, and only a host with the permission may open the slots past the retail eight.
-	const Bool mayOpenExtraSlots = GenOnlineRealtimeBridge::HasPermission(GenOnlineRealtime::PERMISSION_LOBBY_TWELVE_SLOTS);
+	// The service lets any host change the slots past the retail eight of a lobby whose maker held the permission, an older one asks it of each host.
+	const Bool mayOpenExtraSlots = lobbyTwelveSlots().value_or(GenOnlineRealtimeBridge::HasPermission(GenOnlineRealtime::PERMISSION_LOBBY_TWELVE_SLOTS));
 	for (Int i = 0; i < GenOnlineSetupSlots(); ++i)
 	{
 		populatePlayerCombo(i, game, FALSE);
@@ -2355,6 +2365,72 @@ static void updateRowButtons(GenOnlineGame *game, Bool isHost)
 			banButton[i]->winEnable(usable);
 		}
 	}
+}
+
+// The 12 row layout is always loaded, the rows past the retail eight show only in a lobby made with 12 slots.
+static const Int EXTRA_ROW_WINDOWS = 9;
+static Bool s_extraRowsShown = TRUE;
+static Bool s_extraRowHidden[MAX_SLOTS][EXTRA_ROW_WINDOWS];
+
+static void resetExtraRows()
+{
+	s_extraRowsShown = TRUE;
+	memset(s_extraRowHidden, 0, sizeof(s_extraRowHidden));
+}
+
+static void updateExtraRows(GenOnlineGame *game)
+{
+	if (game == nullptr || GenOnlineSetupSlots() <= GENONLINE_RETAIL_SLOTS)
+	{
+		return;
+	}
+	const Bool show = GenOnlineIsWideSlotCount(GenOnlineOfferedSlotCount(game));
+
+	// Only windows this hid are shown again, so the slot state keeps deciding the rest.
+	for (Int i = GENONLINE_RETAIL_SLOTS; i < GenOnlineSetupSlots(); ++i)
+	{
+		GameWindow *row[EXTRA_ROW_WINDOWS] = { comboBoxPlayer[i], staticTextPlayer[i], comboBoxColor[i], comboBoxPlayerTemplate[i],
+			comboBoxTeam[i], genericPingWindow[i], kickButton[i], banButton[i], buttonAccept[i] };
+		for (Int w = 0; w < EXTRA_ROW_WINDOWS; ++w)
+		{
+			if (row[w] == nullptr)
+			{
+				continue;
+			}
+			if (!show && !row[w]->winIsHidden())
+			{
+				row[w]->winHide(TRUE);
+				s_extraRowHidden[i][w] = TRUE;
+			}
+			else if (show && s_extraRowHidden[i][w])
+			{
+				row[w]->winHide(FALSE);
+				s_extraRowHidden[i][w] = FALSE;
+			}
+		}
+	}
+
+	if (show == s_extraRowsShown || GenOnlineListboxGameSetupChat == nullptr || comboBoxPlayer[0] == nullptr || comboBoxPlayer[1] == nullptr)
+	{
+		return;
+	}
+	s_extraRowsShown = show;
+
+	// The chat grows up over the hidden rows by their pitch and shrinks back under them.
+	Int x0, y0, x1, y1;
+	comboBoxPlayer[0]->winGetScreenPosition(&x0, &y0);
+	comboBoxPlayer[1]->winGetScreenPosition(&x1, &y1);
+	const Int grow = (y1 - y0) * (GenOnlineSetupSlots() - GENONLINE_RETAIL_SLOTS) * (show ? -1 : 1);
+	Int x, y, width, height;
+	GenOnlineListboxGameSetupChat->winGetPosition(&x, &y);
+	GenOnlineListboxGameSetupChat->winGetSize(&width, &height);
+	const Int lastEntry = GadgetListBoxGetNumEntries(GenOnlineListboxGameSetupChat) - 1;
+	const Bool atEnd = lastEntry < 0 || GadgetListBoxGetBottomVisibleEntry(GenOnlineListboxGameSetupChat) >= lastEntry;
+	GenOnlineListboxGameSetupChat->winSetPosition(x, y - grow);
+	GenOnlineListboxGameSetupChat->winSetSize(width, height + grow);
+	// The resize keeps the old top entry, so a reader at the end is moved back to the newest line.
+	if (atEnd && lastEntry >= 0)
+		GadgetListBoxSetBottomVisibleEntry(GenOnlineListboxGameSetupChat, lastEntry);
 }
 
 static void removeSlotPlayer(Int slotIndex, Bool ban)
@@ -2675,6 +2751,8 @@ void GenOnlineInitGameGadgets()
 	parentWOLGameSetup = TheWindowManager->winGetWindowFromId( nullptr, parentWOLGameSetupID );
 	buttonChat = TheWindowManager->winGetWindowFromId( parentWOLGameSetup,buttonChatID  );
 	buttonSelectMap = TheWindowManager->winGetWindowFromId( parentWOLGameSetup,buttonSelectMapID  );
+	s_selectMapLabel = buttonSelectMap != nullptr ? buttonSelectMap->winGetText() : UnicodeString::TheEmptyString;
+	s_shownSuggestSeconds = -1;
 	checkBoxUseStats = TheWindowManager->winGetWindowFromId( parentWOLGameSetup, checkBoxUseStatsID );
 	buttonStart = TheWindowManager->winGetWindowFromId( parentWOLGameSetup,buttonStartID  );
 	if (buttonStart != nullptr)
@@ -2688,6 +2766,7 @@ void GenOnlineInitGameGadgets()
 	}
 	buttonBack = TheWindowManager->winGetWindowFromId( parentWOLGameSetup,  buttonBackID);
 	GenOnlineListboxGameSetupChat = TheWindowManager->winGetWindowFromId( parentWOLGameSetup, GenOnlineListboxGameSetupChatID );
+	resetExtraRows();
 	textEntryChat = TheWindowManager->winGetWindowFromId( parentWOLGameSetup, textEntryChatID );
 	textEntryMapDisplay = TheWindowManager->winGetWindowFromId( parentWOLGameSetup, textEntryMapDisplayID );
 	windowMap = TheWindowManager->winGetWindowFromId( parentWOLGameSetup,windowMapID  );
@@ -3342,7 +3421,11 @@ void GenOnlineGameSetupMenuInit( WindowLayout *layout, void *userData )
 		// GenOnline @feature arcticdolphin 02/12/2026 Players open the map selector to suggest a map in the chat.
 		buttonSelectMap->winEnable( pLobbyInterface->CanSuggestMap() );
 		if (pLobbyInterface->CanSuggestMap())
+		{
 			GadgetButtonSetText(buttonSelectMap, TheGameText->FETCH_OR_SUBSTITUTE("GUI:GenOnlineSuggestMap", L"Suggest map"));
+			// Marks the suggestion label as shown, so the update puts the host's label back after a host change.
+			s_shownSuggestSeconds = -2;
+		}
 		GenOnlineInitialAcceptEnable = FALSE;
 
 		GenOnlineDisplaySlotList();
@@ -3691,9 +3774,17 @@ static void UpdateStartControls()
 	// A player waits out the map suggestion limit with the remaining seconds on the button.
 	const int64_t suggestWaitMs = canChangeSettings || !lobby->CanSuggestMap() ? 0 : lobby->MapSuggestionWaitMs();
 	buttonSelectMap->winEnable((canChangeSettings || lobby->CanSuggestMap()) && phase == EStartPhase::Idle && suggestWaitMs == 0);
-	if (!canChangeSettings && lobby->CanSuggestMap())
+	if (canChangeSettings)
 	{
-		static int64_t s_shownSuggestSeconds = -1;
+		// A player who became host gets the host's label back.
+		if (s_shownSuggestSeconds != -1)
+		{
+			s_shownSuggestSeconds = -1;
+			GadgetButtonSetText(buttonSelectMap, s_selectMapLabel);
+		}
+	}
+	else if (lobby->CanSuggestMap())
+	{
 		const int64_t seconds = (suggestWaitMs + 999) / 1000;
 		if (seconds != s_shownSuggestSeconds)
 		{
@@ -3737,6 +3828,13 @@ void GenOnlineGameSetupMenuUpdate( WindowLayout * layout, void *userData)
 	WOLRefreshConnectionIndicators();
 	updateCameraHeightFocus();
 	updateStartingCashFocus();
+
+	// The map selector shows every row again when it closes, so the extra rows are checked each frame.
+	GenOnlineLobbyInterface* pLobbyForRows = GenOnlineServicesManager::GetInterface<GenOnlineLobbyInterface>();
+	if (pLobbyForRows != nullptr)
+	{
+		updateExtraRows(pLobbyForRows->GetCurrentGame());
+	}
 
 	GenOnlineLobbyInterface* pLobbyForOlderChat = GenOnlineServicesManager::GetInterface<GenOnlineLobbyInterface>();
 	if (pLobbyForOlderChat != nullptr && pLobbyForOlderChat->CanLoadOlderChat() && GenOnlineChatListWantsOlder(GenOnlineListboxGameSetupChat))

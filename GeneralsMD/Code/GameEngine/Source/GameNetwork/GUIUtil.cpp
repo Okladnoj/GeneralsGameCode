@@ -185,7 +185,7 @@ void PopulateColorComboBox(Int comboBox, GameWindow *comboArray[], GameInfo *myG
 {
 #if defined(GENONLINE)
 	// GenOnline @feature arcticdolphin 28/11/2026 The colours past the retail eight belong to 12 slot games, where every player can pick any of them.
-	Int numColors = GenOnlineIsWideSlotCount(myGame->getSlotCount()) ? TheMultiplayerSettings->getNumColors() : GenOnlineColorCount(myGame);
+	Int numColors = GenOnlineIsWideSlotCount(GenOnlineOfferedSlotCount(myGame)) ? TheMultiplayerSettings->getNumColors() : GenOnlineColorCount(myGame);
 #else
 	Int numColors = TheMultiplayerSettings->getNumColors();
 #endif
@@ -341,7 +341,12 @@ UnsignedInt GetTeamUiColor(Int teamNumber)
 #endif
 void PopulateTeamComboBox(Int comboBox, GameWindow *comboArray[], GameInfo *myGame, Bool isObserver)
 {
+#if defined(GENONLINE)
+	// GenOnline @bugfix arcticdolphin 11/12/2026 A game that keeps to the retail eight slots offers the retail four teams.
+	Int numTeams = GenOnlineOfferedSlotCount(myGame)/2;
+#else
 	Int numTeams = myGame->getSlotCount()/2;
+#endif
 	UnicodeString teamName;
 
 	GadgetComboBoxReset(comboArray[comboBox]);

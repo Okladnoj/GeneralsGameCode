@@ -16,6 +16,19 @@ void GenOnlineSetNetworkSlotCount(int slots)
 	s_networkSlotCount = GenOnlineIsSlotCount(slots) ? slots : GENONLINE_RETAIL_SLOTS;
 }
 
+// Every online game runs 12 slots, but only a lobby whose maker held the twelve slot permission offers the four past the retail eight.
+Int GenOnlineOfferedSlotCount(const GameInfo *game)
+{
+	if (game == nullptr || !GenOnlineIsWideSlotCount(game->getSlotCount()))
+		return GENONLINE_RETAIL_SLOTS;
+	Int offered = game->getTwelveSlotLobby();
+	// shortcut: an older service does not say, so the host goes by the own permission and the others by a slot in use; drop this once every service sends twelve_slots
+	if (offered < 0)
+		offered = game->amIHost() ? GenOnlineRealtimeBridge::HasPermission(GenOnlineRealtime::PERMISSION_LOBBY_TWELVE_SLOTS)
+			: GenOnlineIsWideSlotCount(GenOnlineShownSlotCount(game));
+	return offered ? game->getSlotCount() : GENONLINE_RETAIL_SLOTS;
+}
+
 // Every online game runs 12 slots, the rows past the retail eight show only once one of them is used.
 Int GenOnlineShownSlotCount(const GameInfo *game)
 {
