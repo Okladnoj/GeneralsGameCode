@@ -69,6 +69,15 @@
 #include "GameClient/Display.h"
 #if defined(GENONLINE)
 #include "GameClient/DisplayStringManager.h"
+#include "Common/BuildAssistant.h"
+#include "Common/ThingTemplate.h"
+#include "GameClient/ControlBar.h"
+#include "GameClient/Drawable.h"
+#include "GameClient/GadgetPushButton.h"
+#include "GameClient/InGameUI.h"
+#include "GameNetwork/GenOnline/NetworkMesh.h"
+#include "GameLogic/Module/ProductionUpdate.h"
+#include "GameLogic/Object.h"
 #endif
 #include "GameClient/GadgetProgressBar.h"
 #include "GameClient/GadgetStaticText.h"
@@ -233,12 +242,150 @@ LoadScreen::~LoadScreen()
 		TheWindowManager->winDestroy( m_loadScreen );
 }
 
+#if defined(GENONLINE)
+namespace
+{
+const ThingTemplate *findOpeningUnit(Object *factory)
+{
+	if (!factory || !factory->isLocallyControlled() || factory->isEffectivelyDead() ||
+		!factory->isKindOf(KINDOF_COMMANDCENTER))
+		return nullptr;
+	const CommandSet *commands = TheControlBar->findCommandSet(factory->getCommandSetString());
+	if (!commands)
+		return nullptr;
+	for (Int i = 0; i < MAX_COMMANDS_PER_SET; ++i)
+	{
+		const CommandButton *command = commands->getCommandButton(i);
+		if (command && command->getCommandType() == GUI_COMMAND_UNIT_BUILD &&
+			command->getThingTemplate() && command->getThingTemplate()->isKindOf(KINDOF_DOZER))
+			return command->getThingTemplate();
+	}
+	return nullptr;
+}
+
+void findOpeningFactory(Object *object, void *data)
+{
+	auto &factory = *static_cast<Object **>(data);
+	if (!factory && object->isKindOf(KINDOF_COMMANDCENTER))
+		factory = object;
+}
+}
+
+void LoadScreen::enableOpeningUnitQueue()
+{
+	Player *player = ThePlayerList->getLocalPlayer();
+	if (!m_loadScreen || !TheMouse || !TheControlBar || !player || !player->isPlayerActive())
+		return;
+
+	Object *factory = nullptr;
+	player->iterateObjects(findOpeningFactory, &factory);
+	const ThingTemplate *unit = findOpeningUnit(factory);
+	if (!unit || TheBuildAssistant->canMakeUnit(factory, unit) != CANMAKE_OK)
+		return;
+
+	const ProductionUpdateInterface *production = factory->getProductionUpdateInterface();
+	if (!production)
+		return;
+	m_openingUnitCapacity = production->getAvailableProductionSlots();
+	const Int cost = unit->calcCostToBuild(player);
+	if (cost > 0)
+	{
+		const unsigned affordable = player->getMoney()->countMoney() / static_cast<unsigned>(cost);
+		if (affordable < m_openingUnitCapacity)
+			m_openingUnitCapacity = affordable;
+	}
+	if (!m_openingUnitCapacity)
+		return;
+
+	Int width, height;
+	m_loadScreen->winGetSize(&width, &height);
+	WinInstanceData instance;
+	instance.m_style = GWS_PUSH_BUTTON;
+	m_openingUnitButton = TheWindowManager->gogoGadgetPushButton(
+		m_loadScreen, WIN_STATUS_ENABLED, width / 4, height * 9 / 10,
+		width / 2, height / 15, &instance, m_loadScreen->winGetFont(), TRUE);
+	if (m_openingUnitButton)
+	{
+		UnicodeString label;
+		label.format(L"Queue %s (0/%u)", unit->getDisplayName().str(), m_openingUnitCapacity);
+		GadgetButtonSetText(m_openingUnitButton, label);
+		TheMouse->setVisibility(TRUE);
+	}
+}
+
+unsigned LoadScreen::takeOpeningUnitOrders(bool started)
+{
+	// The polling hook also returns true when its mesh has disappeared.
+	// Only the current match's completion marker authorizes the order.
+	NetworkMesh *mesh = GenOnlineServicesManager::GetNetworkMesh();
+	if (!started || !mesh || !mesh->HasCompletedSyncedStart())
+	{
+		m_openingUnitQueue.cancel();
+		return 0;
+	}
+	return m_openingUnitQueue.consumeIfStarted(true);
+}
+
+void LoadScreen::submitOpeningUnitOrders(unsigned orders)
+{
+	if (!TheInGameUI || !TheControlBar || !TheGameLogic->isInInternetGame() ||
+		TheGameEngine->getQuitting() || TheGameLogic->isQuitToDesktopRequested() ||
+		TheInGameUI->getSelectCount() != 1)
+		return;
+	Drawable *selected = TheInGameUI->getFirstSelectedDrawable();
+	Object *factory = selected ? selected->getObject() : nullptr;
+	const ThingTemplate *unit = findOpeningUnit(factory);
+	if (!unit || TheBuildAssistant->canMakeUnit(factory, unit) != CANMAKE_OK)
+		return;
+	ProductionUpdateInterface *production = factory->getProductionUpdateInterface();
+	if (!production)
+		return;
+
+	// The usual multiplayer start selected this Command Center for the player.
+	// Send the stock order through the message stream, not directly to production.
+	for (unsigned i = 0; i < orders; ++i)
+	{
+		GameMessage *message = TheMessageStream->appendMessage(GameMessage::MSG_QUEUE_UNIT_CREATE);
+		message->appendIntegerArgument(unit->getTemplateID());
+		message->appendIntegerArgument(production->requestUniqueUnitID());
+	}
+}
+#endif
+
 void LoadScreen::update( Int percent )
 {
 	TheGameEngine->serviceWindowsOS();
 	if (TheGameEngine->getQuitting() || (TheGameLogic && TheGameLogic->isQuitToDesktopRequested()))
 		return;	//don't bother with any of this if the player is exiting game.
 
+#if defined(GENONLINE)
+	if (m_openingUnitButton)
+	{
+		TheMouse->update();
+		for (Int i = 0; const MouseIO *mouse = TheMouse->processLoadScreenEvent(i); ++i)
+		{
+			const Bool inside = m_openingUnitButton->winPointInWindow(mouse->pos.x, mouse->pos.y);
+			if (mouse->leftEvent == GWM_LEFT_DOWN)
+				m_openingUnitPressed = inside;
+			if (mouse->leftEvent == GWM_LEFT_UP)
+			{
+				if (m_openingUnitPressed && inside && m_openingUnitQueue.request(m_openingUnitCapacity))
+				{
+					const unsigned count = m_openingUnitQueue.pending();
+					UnicodeString label;
+					if (count < m_openingUnitCapacity)
+						label.format(L"Queue another (%u/%u)", count, m_openingUnitCapacity);
+					else
+						label.format(L"Opening units queued: %u", count);
+					GadgetButtonSetText(m_openingUnitButton, label);
+					if (count == m_openingUnitCapacity)
+						m_openingUnitButton->winEnable(FALSE);
+				}
+				m_openingUnitPressed = FALSE;
+			}
+		}
+	}
+#endif
 	TheWindowManager->update();
 	TheDisplay->update();
 	// redraw all views, update the GUI

@@ -1611,6 +1611,13 @@ bool NetworkMesh::BeginSyncedStart(int stage)
 	return st.active;
 }
 
+bool NetworkMesh::HasCompletedSyncedStart()
+{
+	std::lock_guard<std::recursive_mutex> lock(m_mapConnectionsMutex);
+	auto *lobby = GenOnlineServicesManager::GetInterface<GenOnlineLobbyInterface>();
+	return lobby && m_matchStartDoneMs != 0 && m_matchStartMatchID == lobby->GetCurrentMatchID();
+}
+
 bool NetworkMesh::SyncedStartDone(int stage)
 {
 	std::lock_guard<std::recursive_mutex> lock(m_mapConnectionsMutex);

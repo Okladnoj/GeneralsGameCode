@@ -270,6 +270,7 @@ public:
 	void BeginStartRunAhead(int routerSlot);	///< Call after the network parsed the user list.
 	void OnStartRunAheadMessage(int64_t connectionUserID, const uint8_t* data, size_t len);
 	bool BeginSyncedStart(int stage);	///< Call when the local part of the stage is done, false if there is nobody to start with.
+	bool HasCompletedSyncedStart();
 	bool SyncedStartDone(int stage);	///< Polled while waiting: true once every player is ready and the common leave time came, or on timeout.
 
 	int SendGamePacket(void* pBuffer, uint32_t totalDataSize, int64_t userID);

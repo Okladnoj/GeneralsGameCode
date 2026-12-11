@@ -2110,6 +2110,8 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 		if (GetOnlineGameHooks()->beginSyncedStart(0))
 		{
 			syncedStart = TRUE;
+			if (m_loadScreen && !loadingSaveGame)
+				m_loadScreen->enableOpeningUnitQueue();
 			while (!GetOnlineGameHooks()->isSyncedStartDone(0))
 			{
 				updateLoadProgress(101);
@@ -2322,7 +2324,8 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 	// the local setup took a different time on every machine, start the first frames together while the load screen is still up
 	if (syncedStart)
 	{
-		if (GetOnlineGameHooks()->beginSyncedStart(1))
+		const Bool secondBarrierStarted = GetOnlineGameHooks()->beginSyncedStart(1);
+		if (secondBarrierStarted)
 		{
 			while (!GetOnlineGameHooks()->isSyncedStartDone(1))
 			{
@@ -2331,8 +2334,13 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 			}
 		}
 
+		const unsigned openingUnitOrders = m_loadScreen ?
+			m_loadScreen->takeOpeningUnitOrders(secondBarrierStarted && TheNetwork &&
+				!m_forceGameStartByTimeOut && !TheGameEngine->getQuitting() && !m_quitToDesktopAfterMatch) : 0;
 		revealFromLoadScreen(loadingSaveGame);
 		ShowControlBar(FALSE);
+		if (openingUnitOrders > 0)
+			LoadScreen::submitOpeningUnitOrders(openingUnitOrders);
 		TheWritableGlobalData->m_loadScreenRender = FALSE;	///< mark to resume rendering as normal
 	}
 #endif

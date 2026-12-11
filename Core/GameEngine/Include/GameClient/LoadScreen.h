@@ -45,6 +45,7 @@ class VideoBuffer;
 class VideoStreamInterface;
 class WindowVideoManager;
 #if defined(GENONLINE)
+#include "GameNetwork/GenOnline/OpeningUnitQueue.h"
 class DisplayString;
 class Image;
 #endif
@@ -66,12 +67,22 @@ public:
 	virtual void update( Int percent ); ///< Update the state of the slider bars
 	virtual void processProgress(Int playerId, Int percentage) = 0;
 	virtual void setProgressRange( Int min, Int max ) = 0;
+#if defined(GENONLINE)
+	void enableOpeningUnitQueue();
+	unsigned takeOpeningUnitOrders(bool started);
+	static void submitOpeningUnitOrders(unsigned orders);
+#endif
 protected:
 	void setLoadScreen( GameWindow *g ) { m_loadScreen = g; }
 	GameWindow *m_loadScreen;		///< The GameWindow that is our loadscreen
 
 private:
-
+#if defined(GENONLINE)
+	OpeningUnitQueue m_openingUnitQueue;
+	unsigned m_openingUnitCapacity = 0;
+	GameWindow *m_openingUnitButton = nullptr;
+	Bool m_openingUnitPressed = FALSE;
+#endif
 };
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
