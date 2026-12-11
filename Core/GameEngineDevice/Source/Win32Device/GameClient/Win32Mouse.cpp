@@ -59,11 +59,15 @@ static UnsignedInt readCursorUInt32( const UnsignedByte *p )
 	return (UnsignedInt)p[0] | ((UnsignedInt)p[1] << 8) | ((UnsignedInt)p[2] << 16) | ((UnsignedInt)p[3] << 24);
 }
 
-// GenOnline @feature arcticdolphin 11/12/2026 The retail cursors are 32 pixels at 768 lines, so they grow with the screen height to keep their size on screen.
+// GenOnline @feature arcticdolphin 11/12/2026 The cursors take the size of the Windows cursor: 32 pixels at 100% display scaling, larger with display scaling.
+// GetDpiForWindow is looked up at run time, because Windows 7 does not have it.
 static Int scaledCursorSize()
 {
-	const Int height = TheGlobalData != nullptr ? TheGlobalData->m_yResolution : 768;
-	return (std::max)(32, (32 * height + 384) / 768);
+	typedef UINT (WINAPI *GetDpiForWindowFunc)(HWND);
+	static const GetDpiForWindowFunc getDpiForWindow =
+		reinterpret_cast<GetDpiForWindowFunc>(::GetProcAddress(::GetModuleHandleA("user32.dll"), "GetDpiForWindow"));
+	const UINT dpi = getDpiForWindow != nullptr && ApplicationHWnd != nullptr ? getDpiForWindow(ApplicationHWnd) : 0;
+	return dpi > 96 ? ::MulDiv(32, dpi, 96) : 32;
 }
 // GenOnline @feature arcticdolphin 11/12/2026 Load a cursor file at the scaled size, which LoadCursorFromFile cannot do.
 static HCURSOR loadScaledCursorFile( const char *path )
