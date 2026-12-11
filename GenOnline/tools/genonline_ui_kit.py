@@ -177,9 +177,9 @@ SLIDER_HOVER = rgba("#2B34B8", 0.25)
 SLIDER_TRACK = rgba("#2F37A8", 0.5)
 SLIDER_FILL = EDGE
 # the thumb is a plain bar at the value, 4 units wide and 1.75 track heights tall (W3DHorizontalSlider)
-# the thumb takes the pale edge tone at rest and white under the mouse, a slider has no text, so it never turns green
+# the thumb takes the hover edge tone at rest, so it stands off the value without the cyan of a pressed control, and white under the mouse
 SLIDER_MARKER = {
-    "": EDGE_PRESSED,
+    "": EDGE_HOVER,
     "Hilite": GLYPH,
     "Disabled": EDGE_OFF,
 }
