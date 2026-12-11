@@ -1,3 +1,4 @@
 genonline_platform_profile(posix)
 genonline_platform_use(GenOnlinePluginDlopenSystem Dyld)
 genonline_platform_use(GenOnlinePluginKeys Okladnoj)
+genonline_platform_use(GenOnlineFolderAnchors AppSupport)
