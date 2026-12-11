@@ -39,24 +39,25 @@ def _setup_rects(zero_hour=True):
         # the heading row is 41 to 79 tall, the pencil is a square of the 28 unit top bar button centred in it and right aligned like the room picker
         p + "ButtonEditLobby": (725, 46, 753, 74),
         p + "MapWindow": (572, 113, 718, 259),
-        p + "TextEntryMapDisplay": (545, 263, 745, 287),
-        p + "ButtonSelectMap": (545, 290, 745, 314),
+        p + "StaticTextMapSymbols": (545, 262, 745, 276),
+        p + "TextEntryMapDisplay": (545, 279, 745, 303),
+        p + "ButtonSelectMap": (545, 306, 745, 330),
     }
     # the options under SELECT MAP are a fixed grid of two columns, Generals keeps the camera height in the left one
     left, right = (545, 643), (647, 745)
     camera = left if not zero_hour else right
     cash = right if not zero_hour else left
-    rects[p + "MaxCameraHeightLabel"] = (camera[0], 320, camera[1], 336)
-    rects[p + "TextEntryMaxCameraHeight"] = (camera[0], 338, camera[1], 358)
-    rects[p + "StartingCashLabel"] = (cash[0], 320, cash[1], 336)
-    rects[p + "ComboBoxStartingCash"] = (cash[0], 338, cash[1], 358)
+    rects[p + "MaxCameraHeightLabel"] = (camera[0], 336, camera[1], 352)
+    rects[p + "TextEntryMaxCameraHeight"] = (camera[0], 354, camera[1], 374)
+    rects[p + "StartingCashLabel"] = (cash[0], 336, cash[1], 352)
+    rects[p + "ComboBoxStartingCash"] = (cash[0], 354, cash[1], 374)
     # the check boxes stack under the cash and camera row, the status list takes the rest of the panel and holds every row without scrolling
-    checks = 364
+    checks = 380
     if zero_hour:
-        rects[p + "CheckboxLimitSuperweapons"] = (545, 364, 745, 382)
-        rects[p + "CheckBoxLimitArmies"] = (545, 384, 745, 402)
-        checks = 404
-    rects[p + "CheckBoxUseStats"] = (545, 364, 745, 382)
+        rects[p + "CheckboxLimitSuperweapons"] = (545, 380, 745, 398)
+        rects[p + "CheckBoxLimitArmies"] = (545, 400, 745, 418)
+        checks = 420
+    rects[p + "CheckBoxUseStats"] = (545, 380, 745, 398)
     rects[p + "CheckBoxAllowObservers"] = (545, checks, 745, checks + 18)
     rects[p + "ListboxInfo"] = (545, checks + 24, 745, 503)
     # the rows touch with no gap and the chat takes the space under them, so the game grows the chat over rows it hides

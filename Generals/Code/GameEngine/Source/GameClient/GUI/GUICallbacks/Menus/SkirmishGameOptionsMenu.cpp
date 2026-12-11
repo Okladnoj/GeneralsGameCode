@@ -782,6 +782,10 @@ void positionAdditionalImages( MapMetaData *mmd, GameWindow *mapWindow, Bool for
 
 void positionStartSpots( AsciiString mapName, GameWindow *buttonMapStartPositions[], GameWindow *mapWindow)
 {
+#if defined(GENONLINE)
+	// GenOnline @feature arcticdolphin 11/12/2026 The setup screens show the supply and tech icons of the map under it, like the map select.
+	GenOnlineMapLegendShowForPreview(mapWindow, mapName);
+#endif
 	AsciiString lowerMap = mapName;
 	lowerMap.toLower();
 	std::map<AsciiString, MapMetaData>::iterator it = TheMapCache->find(lowerMap);

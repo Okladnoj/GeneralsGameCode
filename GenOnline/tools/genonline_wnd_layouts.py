@@ -475,6 +475,11 @@ KIT_LINE = (47, 55, 168)
 SETUP_BACK_WINDOWS = set()
 TOOLTIP_LINE_RE = r'^[ \t]*TOOLTIPTEXT[ \t]*=[ \t]*"[^"]*";\r?\n'
 
+# the supply and tech icons under the map of a setup screen, drawn by the menu code
+MAP_SYMBOLS_WINDOW = ("StaticTextMapSymbols", "StaticTextMapPreview", "ENABLED+NOINPUT+NOFOCUS",
+                      [(r'^[ \t]*TEXT[ \t]*=[ \t]*"[^"]*";\r?\n', ""),
+                       (r'FONT[ \t]*=[ \t]*NAME:[ \t]*"[^"]*",[ \t]*SIZE:[ \t]*\d+', 'FONT = NAME: "Arial", SIZE: 10')])
+
 SETUP_ADDED_WINDOWS = {
     # the options of the online setup on the skirmish and LAN screens: Limit Armies in Zero Hour, since Generals has no generals'
     # armies to limit, the camera height and, on LAN, the observer seats; the menu code sets the label text
@@ -482,6 +487,7 @@ SETUP_ADDED_WINDOWS = {
         ("CheckBoxLimitArmies", "CheckboxLimitSuperweapons", "ENABLED+IMAGE",
          [(r'"TOOLTIP:LimitSuperweapons"', '"TOOLTIP:LimitArmies"'), (r'"GUI:LimitSuperweapons"', '"GUI:LimitArmies"')]),
         ("MaxCameraHeightLabel", "TextEntryMapDisplay", "ENABLED", []),
+        MAP_SYMBOLS_WINDOW,
         ("TextEntryMaxCameraHeight", entry, "ENABLED+IMAGE", []),
         *((("CheckBoxAllowObservers", "CheckboxLimitSuperweapons", "ENABLED+IMAGE",
             [(TOOLTIP_LINE_RE, ""), (r'"GUI:LimitSuperweapons"', '"GUI:AllowObservers"')]),) if menu == "LanGameOptionsMenu" else ()))
@@ -3270,13 +3276,15 @@ def _map_column_rects(cash_label):
         "StaticTextMapPreview": (left, SCREEN_HEADING[0], right, SCREEN_HEADING[1]),
         # the map of the online setup: 148 units square, centred over the column
         "MapWindow": (580, SCREEN_CONTENT_TOP, 728, SCREEN_CONTENT_TOP + 148),
-        "TextEntryMapDisplay": (left, 246, right, 266), "ButtonSelectMap": (left, 270, right, 294),
+        # the supply and tech icons of the map, as in the map select
+        "StaticTextMapSymbols": (left, 245, right, 259),
+        "TextEntryMapDisplay": (left, 262, right, 282), "ButtonSelectMap": (left, 286, right, 310),
         # the starting cash and the camera height side by side, each label over its field
-        cash_label: (left, 300, 652, 317), "MaxCameraHeightLabel": (656, 300, right, 317),
-        "ComboBoxStartingCash": (left, 318, 652, 340), "TextEntryMaxCameraHeight": (656, 318, right, 340),
+        cash_label: (left, 316, 652, 333), "MaxCameraHeightLabel": (656, 316, right, 333),
+        "ComboBoxStartingCash": (left, 334, 652, 356), "TextEntryMaxCameraHeight": (656, 334, right, 356),
         # one row for each limit
-        "CheckboxLimitSuperweapons": (left, 346, right, 364), "CheckBoxLimitArmies": (left, 366, right, 384),
-        "CheckBoxAllowObservers": (left, 386, right, 404),
+        "CheckboxLimitSuperweapons": (left, 362, right, 380), "CheckBoxLimitArmies": (left, 382, right, 400),
+        "CheckBoxAllowObservers": (left, 402, right, 420),
     }
 
 
@@ -3368,7 +3376,7 @@ def _map_select_rects(generals=False):
             "TextEntryMapSearch": (left[0], 141, left[1], 163), "ComboBoxMapPlayers": (right[0], 141, right[1], 163),
             "ButtonTabMapsAll": (left[0], 169, 198, 189), "StaticTextMapCount": (right[0], 169, right[1], 189),
             "ButtonHeaderMap": (left[0] + 8, 195, 346, 213), "ListboxMap": (left[0], 215, left[1], bottom),
-            "WinMapPreview": (right[0], 195, right[1], bottom - 22), "StaticTextMapLegend": (right[0], bottom - 16, right[1], bottom),
+            "WinMapPreview": (right[0], 195, right[1], bottom - 40), "StaticTextMapLegend": (right[0], bottom - 34, right[1], bottom),
             "ButtonOK": ok, "ButtonBack": back,
         }
     return {
@@ -3377,8 +3385,9 @@ def _map_select_rects(generals=False):
         "ButtonHeaderMap": (left[0] + 8, 194, 346, 212),
         "ListboxMap": (left[0], 214, left[1], bottom),
         "StaticTextMapCount": (right[0], 141, right[1], 165),
-        "WinMapPreview": (right[0], 194, right[1], bottom - 22),
-        "StaticTextMapLegend": (right[0], bottom - 16, right[1], bottom),
+        "WinMapPreview": (right[0], 194, right[1], bottom - 40),
+        # the map name over its icons
+        "StaticTextMapLegend": (right[0], bottom - 34, right[1], bottom),
         "ButtonOK": ok, "ButtonBack": back,
     }
 
@@ -3526,7 +3535,7 @@ GENERALS_CONTROLS = {
     "window/menus/langameoptionsmenu.wnd": ("Menus/LanGameOptionsMenu.wnd", "GadgetParent", {
         "GUI:StartingMoney": None, "ComboBoxStartingCash": None,
         # Generals has neither limit, so the observer seats take the first limit row
-        "CheckBoxAllowObservers": (537, 347, 754, 365)}),
+        "CheckBoxAllowObservers": (537, 362, 754, 380)}),
     "window/diplomacy.wnd": ("Diplomacy.wnd", "InGameParent", {
         **{f"ButtonReport{row}": (420, 94 + 32 * row, 490, 118 + 32 * row) for row in range(8)},
         **{f"ButtonBlock{row}": (494, 94 + 32 * row, 564, 118 + 32 * row) for row in range(8)}}),

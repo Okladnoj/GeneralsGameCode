@@ -458,7 +458,7 @@ WINDOW
   WINDOW
     WINDOWTYPE = USER;
     SCREENRECT = UPPERLEFT: 476 194,
-                 BOTTOMRIGHT: 658 419,
+                 BOTTOMRIGHT: 658 401,
                  CREATIONRESOLUTION: 800 600;
     NAME = "LanMapSelectMenu.wnd:WinMapPreview";
     STATUS = ENABLED;
@@ -1545,7 +1545,7 @@ WINDOW
   CHILD
   WINDOW
     WINDOWTYPE = STATICTEXT;
-    SCREENRECT = UPPERLEFT: 476 425,
+    SCREENRECT = UPPERLEFT: 476 407,
                  BOTTOMRIGHT: 658 441,
                  CREATIONRESOLUTION: 800 600;
     NAME = "LanMapSelectMenu.wnd:StaticTextMapLegend";
