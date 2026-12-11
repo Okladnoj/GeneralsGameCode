@@ -32,9 +32,8 @@
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
 #include "PreRTS.h"	// This must go first in EVERY cpp file in the GameEngine
 
-#ifdef _UNIX
+#if defined(GENONLINE)
 #include <filesystem>
-#include <stdlib.h>
 #endif
 
 #include "WW3D2/ww3d.h"
@@ -68,6 +67,8 @@
 
 #include "GameNetwork/FirewallHelper.h"
 #if defined(GENONLINE)
+#include "GameNetwork/GenOnline/GenOnlineClientFile.h"
+#include "GameNetwork/GenOnline/GenOnlineFileApiPath.h"
 #include "GameNetwork/GenOnline/GenOnlineInit.h"
 #endif
 
@@ -77,52 +78,6 @@ GlobalData* TheWritableGlobalData = nullptr;				///< The global data singleton
 //-------------------------------------------------------------------------------------------------
 GlobalData* GlobalData::m_theOriginal = nullptr;
 
-#if defined(GENONLINE) && defined(_WIN32)
-// GenOnline @fix bobtista 03/12/2026 The code page conversion serves only the Windows user data path.
-#ifndef WC_NO_BEST_FIT_CHARS
-#define WC_NO_BEST_FIT_CHARS 0x00000400
-#endif
-
-//-------------------------------------------------------------------------------------------------
-// Converts to the process code page that every char* file API uses; fails instead of mangling characters it can't represent
-static Bool wideToProcessCodePage(const wchar_t* widePath, AsciiString& out)
-{
-	const Bool isUtf8 = GetACP() == CP_UTF8;
-	const UINT codePage = isUtf8 ? CP_UTF8 : CP_ACP;
-	const DWORD flags = isUtf8 ? 0 : WC_NO_BEST_FIT_CHARS;
-	BOOL usedDefaultChar = FALSE;
-	BOOL* pUsedDefaultChar = isUtf8 ? nullptr : &usedDefaultChar;
-
-	const int len = WideCharToMultiByte(codePage, flags, widePath, -1, nullptr, 0, nullptr, pUsedDefaultChar);
-	if (len <= 0 || usedDefaultChar)
-		return FALSE;
-
-	char* buffer = new char[len];
-	const int written = WideCharToMultiByte(codePage, flags, widePath, -1, buffer, len, nullptr, pUsedDefaultChar);
-	if (written > 0 && !usedDefaultChar)
-		out = buffer;
-	delete[] buffer;
-	return written > 0 && !usedDefaultChar;
-}
-
-//-------------------------------------------------------------------------------------------------
-// Narrow form of a wide path; falls back to the ASCII 8.3 short path when the code page can't hold it (pre UTF-8 Windows)
-static AsciiString widePathToFileApiPath(const wchar_t* widePath)
-{
-	AsciiString path;
-	if (wideToProcessCodePage(widePath, path))
-		return path;
-
-	wchar_t shortPath[_MAX_PATH + 1];
-	const DWORD shortLen = GetShortPathNameW(widePath, shortPath, _MAX_PATH + 1);
-	if (shortLen > 0 && shortLen <= _MAX_PATH && wideToProcessCodePage(shortPath, path))
-		return path;
-
-	DEBUG_LOG(("Documents path can't be represented in code page %u and has no short name", GetACP()));
-	return AsciiString::TheEmptyString;
-}
-
-#endif
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 // PRIVATE DATA ///////////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -1516,13 +1471,9 @@ static Bool isValidUserDataLeafName(const AsciiString& name)
 
 AsciiString GlobalData::BuildUserDataPath()
 {
-#ifdef _UNIX
-	// GenOnline @feature bobtista 28/04/2026 Non-Windows user data
-	// directory. Adapted from fbraz3/GeneralsX (Bender 01/04/2026).
-	//   macOS: ~/Library/Application Support/Command and Conquer Generals Zero Hour Data/
-	//   Linux: $XDG_DATA_HOME/Command and Conquer Generals Zero Hour Data/
-	//          (falls back to ~/.local/share/...)
-	// GenOnline @fix bobtista 05/12/2026 Pick the leaf like Windows: INI first, then registry, then the default.
+#if defined(GENONLINE)
+	// GenOnline @feature Okladnoj 11/12/2026 The user data folder lives in the folder the launcher passed, else in the folder of the
+	// system that the platform profile picks. It ends with the separator of the system. INI first, then registry, then the default.
 	AsciiString leafName = m_userDataLeafName;
 	if (!isValidUserDataLeafName(leafName))
 	{
@@ -1532,42 +1483,21 @@ AsciiString GlobalData::BuildUserDataPath()
 		}
 	}
 
-	std::filesystem::path basePath;
-	const char *home = getenv("HOME");
+	const std::wstring root = GenOnlineClientFile::UserDataRoot();
+	if (root.empty())
+		return AsciiString::TheEmptyString;
 
-#ifdef __APPLE__
-	if (home != nullptr && home[0] != '\0')
-	{
-		basePath = std::filesystem::path(home) / "Library" / "Application Support";
-	}
-#else
-	const char *xdgDataHome = getenv("XDG_DATA_HOME");
-	if (xdgDataHome != nullptr && xdgDataHome[0] != '\0')
-	{
-		basePath = std::filesystem::path(xdgDataHome);
-	}
-	else if (home != nullptr && home[0] != '\0')
-	{
-		basePath = std::filesystem::path(home) / ".local" / "share";
-	}
-#endif
-
-	if (basePath.empty())
-	{
-		basePath = ".";
-	}
-
-	std::filesystem::path fullPath = basePath / leafName.str();
+	const std::filesystem::path folder = std::filesystem::path(root) / leafName.str();
 	std::error_code ec;
-	std::filesystem::create_directories(fullPath, ec);
+	std::filesystem::create_directories(folder, ec);
 
-	AsciiString userDataDir = fullPath.string().c_str();
-	if (!userDataDir.endsWith("/"))
+	std::string userDataDir;
+	if (!GenOnlineFileApiPath::FromWide((folder / "").wstring(), userDataDir))
 	{
-		userDataDir.concat('/');
+		DEBUG_LOG(("The user data folder can't be represented for the char file functions"));
+		return AsciiString::TheEmptyString;
 	}
-
-	return userDataDir;
+	return AsciiString(userDataDir.c_str());
 #else
 #if defined(_MSC_VER) && (_MSC_VER < 1300)
 	// VC6 lacks FOLDERID_Documents and KF_FLAG_DEFAULT
@@ -1593,24 +1523,14 @@ AsciiString GlobalData::BuildUserDataPath()
 		HRESULT hr = pSHGetKnownFolderPath(FOLDERID_Documents, KF_FLAG_DEFAULT, nullptr, &pszPath);
 
 		if (SUCCEEDED(hr) && pszPath) {
-#if defined(GENONLINE)
-			myDocumentsDirectory = widePathToFileApiPath(pszPath);
-#else
 			myDocumentsDirectory.translate(pszPath);
-#endif
 			CoTaskMemFree(pszPath);
 		}
 	}
 	else {
-#if defined(GENONLINE)
-		wchar_t temp[_MAX_PATH + 1];
-		if (SHGetSpecialFolderPathW(nullptr, temp, CSIDL_PERSONAL, true)) {
-			myDocumentsDirectory = widePathToFileApiPath(temp);
-#else
 		char temp[_MAX_PATH + 1];
 		if (SHGetSpecialFolderPath(nullptr, temp, CSIDL_PERSONAL, true)) {
 			myDocumentsDirectory = temp;
-#endif
 		}
 	}
 
@@ -1637,5 +1557,5 @@ AsciiString GlobalData::BuildUserDataPath()
 	}
 
 	return myDocumentsDirectory;
-#endif // _UNIX
+#endif
 }
