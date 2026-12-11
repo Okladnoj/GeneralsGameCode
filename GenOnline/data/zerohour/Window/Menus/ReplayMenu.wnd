@@ -144,8 +144,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = SCROLLLISTBOX;
-        SCREENRECT = UPPERLEFT: 42 93,
-                     BOTTOMRIGHT: 567 548,
+        SCREENRECT = UPPERLEFT: 33 76,
+                     BOTTOMRIGHT: 767 513,
                      CREATIONRESOLUTION: 800 600;
         NAME = "ReplayMenu.wnd:ListboxReplayFiles";
         STATUS = ENABLED;
@@ -310,8 +310,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = PUSHBUTTON;
-        SCREENRECT = UPPERLEFT: 579 511,
-                     BOTTOMRIGHT: 758 548,
+        SCREENRECT = UPPERLEFT: 588 519,
+                     BOTTOMRIGHT: 767 556,
                      CREATIONRESOLUTION: 800 600;
         NAME = "ReplayMenu.wnd:ButtonBack";
         STATUS = ENABLED+IMAGE;
@@ -358,8 +358,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = PUSHBUTTON;
-        SCREENRECT = UPPERLEFT: 579 191,
-                     BOTTOMRIGHT: 758 228,
+        SCREENRECT = UPPERLEFT: 403 519,
+                     BOTTOMRIGHT: 582 556,
                      CREATIONRESOLUTION: 800 600;
         NAME = "ReplayMenu.wnd:ButtonCopyReplay";
         STATUS = ENABLED+IMAGE;
@@ -406,8 +406,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = PUSHBUTTON;
-        SCREENRECT = UPPERLEFT: 579 142,
-                     BOTTOMRIGHT: 758 179,
+        SCREENRECT = UPPERLEFT: 218 519,
+                     BOTTOMRIGHT: 397 556,
                      CREATIONRESOLUTION: 800 600;
         NAME = "ReplayMenu.wnd:ButtonDeleteReplay";
         STATUS = ENABLED+IMAGE;
@@ -454,8 +454,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = PUSHBUTTON;
-        SCREENRECT = UPPERLEFT: 579 93,
-                     BOTTOMRIGHT: 758 130,
+        SCREENRECT = UPPERLEFT: 33 519,
+                     BOTTOMRIGHT: 212 556,
                      CREATIONRESOLUTION: 800 600;
         NAME = "ReplayMenu.wnd:ButtonLoadReplay";
         STATUS = ENABLED+IMAGE;
@@ -502,8 +502,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = USER;
-        SCREENRECT = UPPERLEFT: 27 78,
-                     BOTTOMRIGHT: 773 79,
+        SCREENRECT = UPPERLEFT: 27 68,
+                     BOTTOMRIGHT: 773 69,
                      CREATIONRESOLUTION: 800 600;
         NAME = "ReplayMenu.wnd:Line";
         STATUS = ENABLED;
@@ -551,8 +551,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 40 35,
-                   BOTTOMRIGHT: 406 80,
+      SCREENRECT = UPPERLEFT: 33 36,
+                   BOTTOMRIGHT: 382 68,
                    CREATIONRESOLUTION: 800 600;
       NAME = "ReplayMenu.wnd:";
       STATUS = ENABLED;

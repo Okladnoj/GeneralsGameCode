@@ -98,8 +98,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 93 508,
-                   BOTTOMRIGHT: 267 544,
+      SCREENRECT = UPPERLEFT: 47 516,
+                   BOTTOMRIGHT: 219 552,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ButtonStart";
       STATUS = ENABLED+IMAGE+NOFOCUS;
@@ -194,8 +194,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 530 508,
-                   BOTTOMRIGHT: 701 544,
+      SCREENRECT = UPPERLEFT: 582 516,
+                   BOTTOMRIGHT: 754 552,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ButtonBack";
       STATUS = ENABLED+IMAGE+NOFOCUS;
@@ -242,7 +242,7 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = SCROLLLISTBOX;
-      SCREENRECT = UPPERLEFT: 51 281,
+      SCREENRECT = UPPERLEFT: 51 328,
                    BOTTOMRIGHT: 299 506,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ListboxInfo";
@@ -349,8 +349,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = STATICTEXT;
-        SCREENRECT = UPPERLEFT: 314 422,
-                     BOTTOMRIGHT: 468 450,
+        SCREENRECT = UPPERLEFT: 314 446,
+                     BOTTOMRIGHT: 468 474,
                      CREATIONRESOLUTION: 800 600;
         NAME = "SkirmishGameOptionsMenu.wnd:StaticTextLosses";
         STATUS = ENABLED+IMAGE;
@@ -398,8 +398,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = STATICTEXT;
-        SCREENRECT = UPPERLEFT: 468 422,
-                     BOTTOMRIGHT: 520 450,
+        SCREENRECT = UPPERLEFT: 468 446,
+                     BOTTOMRIGHT: 520 474,
                      CREATIONRESOLUTION: 800 600;
         NAME = "SkirmishGameOptionsMenu.wnd:StaticTextLossesValue";
         STATUS = ENABLED+IMAGE;
@@ -447,8 +447,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = STATICTEXT;
-        SCREENRECT = UPPERLEFT: 314 394,
-                     BOTTOMRIGHT: 468 421,
+        SCREENRECT = UPPERLEFT: 314 417,
+                     BOTTOMRIGHT: 468 445,
                      CREATIONRESOLUTION: 800 600;
         NAME = "SkirmishGameOptionsMenu.wnd:StaticTextWins";
         STATUS = ENABLED+IMAGE;
@@ -496,8 +496,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = STATICTEXT;
-        SCREENRECT = UPPERLEFT: 468 394,
-                     BOTTOMRIGHT: 520 421,
+        SCREENRECT = UPPERLEFT: 468 417,
+                     BOTTOMRIGHT: 520 445,
                      CREATIONRESOLUTION: 800 600;
         NAME = "SkirmishGameOptionsMenu.wnd:StaticTextWinsValue";
         STATUS = ENABLED+IMAGE;
@@ -545,8 +545,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = STATICTEXT;
-        SCREENRECT = UPPERLEFT: 314 365,
-                     BOTTOMRIGHT: 468 393,
+        SCREENRECT = UPPERLEFT: 314 389,
+                     BOTTOMRIGHT: 468 416,
                      CREATIONRESOLUTION: 800 600;
         NAME = "SkirmishGameOptionsMenu.wnd:StaticTextStreak";
         STATUS = ENABLED+IMAGE;
@@ -594,8 +594,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = STATICTEXT;
-        SCREENRECT = UPPERLEFT: 468 365,
-                     BOTTOMRIGHT: 520 393,
+        SCREENRECT = UPPERLEFT: 468 389,
+                     BOTTOMRIGHT: 520 416,
                      CREATIONRESOLUTION: 800 600;
         NAME = "SkirmishGameOptionsMenu.wnd:StaticTextStreakValue";
         STATUS = ENABLED+IMAGE;
@@ -643,8 +643,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = STATICTEXT;
-        SCREENRECT = UPPERLEFT: 314 337,
-                     BOTTOMRIGHT: 468 364,
+        SCREENRECT = UPPERLEFT: 314 360,
+                     BOTTOMRIGHT: 468 388,
                      CREATIONRESOLUTION: 800 600;
         NAME = "SkirmishGameOptionsMenu.wnd:StaticTextBestStreak";
         STATUS = ENABLED+IMAGE;
@@ -692,8 +692,8 @@ WINDOW
       CHILD
       WINDOW
         WINDOWTYPE = STATICTEXT;
-        SCREENRECT = UPPERLEFT: 468 337,
-                     BOTTOMRIGHT: 520 364,
+        SCREENRECT = UPPERLEFT: 468 360,
+                     BOTTOMRIGHT: 520 388,
                      CREATIONRESOLUTION: 800 600;
         NAME = "SkirmishGameOptionsMenu.wnd:StaticTextBestStreakValue";
         STATUS = ENABLED+IMAGE;
@@ -743,8 +743,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = HORZSLIDER;
-      SCREENRECT = UPPERLEFT: 636 405,
-                   BOTTOMRIGHT: 716 424,
+      SCREENRECT = UPPERLEFT: 648 465,
+                   BOTTOMRIGHT: 712 490,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:SliderGameSpeed";
       STATUS = ENABLED+IMAGE+TABSTOP;
@@ -819,8 +819,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 720 405,
-                   BOTTOMRIGHT: 754 424,
+      SCREENRECT = UPPERLEFT: 716 467,
+                   BOTTOMRIGHT: 754 488,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:StaticTextGameSpeed";
       STATUS = ENABLED;
@@ -867,8 +867,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 537 405,
-                   BOTTOMRIGHT: 632 424,
+      SCREENRECT = UPPERLEFT: 648 449,
+                   BOTTOMRIGHT: 754 465,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:StaticTextBattleHonors1";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -1063,8 +1063,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = PUSHBUTTON;
-      SCREENRECT = UPPERLEFT: 537 419,
-                   BOTTOMRIGHT: 754 443,
+      SCREENRECT = UPPERLEFT: 537 421,
+                   BOTTOMRIGHT: 754 445,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ButtonSelectMap";
       STATUS = ENABLED+IMAGE+NOFOCUS;
@@ -1112,7 +1112,7 @@ WINDOW
     WINDOW
       WINDOWTYPE = STATICTEXT;
       SCREENRECT = UPPERLEFT: 537 396,
-                   BOTTOMRIGHT: 754 416,
+                   BOTTOMRIGHT: 754 417,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:TextEntryMapDisplay";
       STATUS = ENABLED;
@@ -1160,8 +1160,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = USER;
-      SCREENRECT = UPPERLEFT: 545 103,
-                   BOTTOMRIGHT: 709 239,
+      SCREENRECT = UPPERLEFT: 537 98,
+                   BOTTOMRIGHT: 754 392,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:MapWindow";
       STATUS = ENABLED;
@@ -1584,8 +1584,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 540 79,
-                   BOTTOMRIGHT: 704 103,
+      SCREENRECT = UPPERLEFT: 537 80,
+                   BOTTOMRIGHT: 754 96,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:StaticTextMapPreview";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -1633,8 +1633,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 432 79,
-                   BOTTOMRIGHT: 544 103,
+      SCREENRECT = UPPERLEFT: 449 80,
+                   BOTTOMRIGHT: 532 96,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:StaticTextTeam";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -1682,8 +1682,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 449 249,
-                   BOTTOMRIGHT: 532 269,
+      SCREENRECT = UPPERLEFT: 449 291,
+                   BOTTOMRIGHT: 532 314,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ComboBoxTeam7";
       STATUS = ENABLED+IMAGE;
@@ -1923,8 +1923,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 449 228,
-                   BOTTOMRIGHT: 532 247,
+      SCREENRECT = UPPERLEFT: 449 263,
+                   BOTTOMRIGHT: 532 287,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ComboBoxTeam6";
       STATUS = ENABLED+IMAGE;
@@ -2164,8 +2164,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 449 206,
-                   BOTTOMRIGHT: 532 226,
+      SCREENRECT = UPPERLEFT: 449 236,
+                   BOTTOMRIGHT: 532 259,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ComboBoxTeam5";
       STATUS = ENABLED+IMAGE;
@@ -2405,8 +2405,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 449 185,
-                   BOTTOMRIGHT: 532 204,
+      SCREENRECT = UPPERLEFT: 449 208,
+                   BOTTOMRIGHT: 532 232,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ComboBoxTeam4";
       STATUS = ENABLED+IMAGE;
@@ -2646,8 +2646,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 449 163,
-                   BOTTOMRIGHT: 532 183,
+      SCREENRECT = UPPERLEFT: 449 181,
+                   BOTTOMRIGHT: 532 204,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ComboBoxTeam3";
       STATUS = ENABLED+IMAGE;
@@ -2887,8 +2887,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 449 141,
-                   BOTTOMRIGHT: 532 161,
+      SCREENRECT = UPPERLEFT: 449 153,
+                   BOTTOMRIGHT: 532 177,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ComboBoxTeam2";
       STATUS = ENABLED+IMAGE;
@@ -3128,8 +3128,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 449 120,
-                   BOTTOMRIGHT: 532 139,
+      SCREENRECT = UPPERLEFT: 449 126,
+                   BOTTOMRIGHT: 532 149,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ComboBoxTeam1";
       STATUS = ENABLED+IMAGE;
@@ -3370,7 +3370,7 @@ WINDOW
     WINDOW
       WINDOWTYPE = COMBOBOX;
       SCREENRECT = UPPERLEFT: 449 98,
-                   BOTTOMRIGHT: 532 118,
+                   BOTTOMRIGHT: 532 122,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ComboBoxTeam0";
       STATUS = ENABLED+IMAGE;
@@ -3610,8 +3610,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 315 79,
-                   BOTTOMRIGHT: 423 103,
+      SCREENRECT = UPPERLEFT: 305 80,
+                   BOTTOMRIGHT: 449 96,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:StaticTextFaction";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -3659,8 +3659,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 305 249,
-                   BOTTOMRIGHT: 449 269,
+      SCREENRECT = UPPERLEFT: 305 291,
+                   BOTTOMRIGHT: 449 314,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ComboBoxPlayerTemplate7";
       STATUS = ENABLED+IMAGE;
@@ -3900,8 +3900,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 305 228,
-                   BOTTOMRIGHT: 449 247,
+      SCREENRECT = UPPERLEFT: 305 263,
+                   BOTTOMRIGHT: 449 287,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ComboBoxPlayerTemplate6";
       STATUS = ENABLED+IMAGE;
@@ -4141,8 +4141,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 305 206,
-                   BOTTOMRIGHT: 449 226,
+      SCREENRECT = UPPERLEFT: 305 236,
+                   BOTTOMRIGHT: 449 259,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ComboBoxPlayerTemplate5";
       STATUS = ENABLED+IMAGE;
@@ -4382,8 +4382,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 305 185,
-                   BOTTOMRIGHT: 449 204,
+      SCREENRECT = UPPERLEFT: 305 208,
+                   BOTTOMRIGHT: 449 232,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ComboBoxPlayerTemplate4";
       STATUS = ENABLED+IMAGE;
@@ -4623,8 +4623,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 305 163,
-                   BOTTOMRIGHT: 449 183,
+      SCREENRECT = UPPERLEFT: 305 181,
+                   BOTTOMRIGHT: 449 204,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ComboBoxPlayerTemplate3";
       STATUS = ENABLED+IMAGE;
@@ -4864,8 +4864,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 305 141,
-                   BOTTOMRIGHT: 449 161,
+      SCREENRECT = UPPERLEFT: 305 153,
+                   BOTTOMRIGHT: 449 177,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ComboBoxPlayerTemplate2";
       STATUS = ENABLED+IMAGE;
@@ -5105,8 +5105,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 305 120,
-                   BOTTOMRIGHT: 449 139,
+      SCREENRECT = UPPERLEFT: 305 126,
+                   BOTTOMRIGHT: 449 149,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ComboBoxPlayerTemplate1";
       STATUS = ENABLED+IMAGE;
@@ -5347,7 +5347,7 @@ WINDOW
     WINDOW
       WINDOWTYPE = COMBOBOX;
       SCREENRECT = UPPERLEFT: 305 98,
-                   BOTTOMRIGHT: 449 118,
+                   BOTTOMRIGHT: 449 122,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ComboBoxPlayerTemplate0";
       STATUS = ENABLED+IMAGE;
@@ -5587,8 +5587,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 223 79,
-                   BOTTOMRIGHT: 303 103,
+      SCREENRECT = UPPERLEFT: 247 80,
+                   BOTTOMRIGHT: 305 96,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:StaticTextColor";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -5636,8 +5636,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 247 249,
-                   BOTTOMRIGHT: 305 269,
+      SCREENRECT = UPPERLEFT: 247 291,
+                   BOTTOMRIGHT: 305 314,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ComboBoxColor7";
       STATUS = ENABLED+IMAGE;
@@ -5877,8 +5877,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 247 228,
-                   BOTTOMRIGHT: 305 247,
+      SCREENRECT = UPPERLEFT: 247 263,
+                   BOTTOMRIGHT: 305 287,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ComboBoxColor6";
       STATUS = ENABLED+IMAGE;
@@ -6118,8 +6118,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 247 206,
-                   BOTTOMRIGHT: 305 226,
+      SCREENRECT = UPPERLEFT: 247 236,
+                   BOTTOMRIGHT: 305 259,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ComboBoxColor5";
       STATUS = ENABLED+IMAGE;
@@ -6359,8 +6359,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 247 185,
-                   BOTTOMRIGHT: 305 204,
+      SCREENRECT = UPPERLEFT: 247 208,
+                   BOTTOMRIGHT: 305 232,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ComboBoxColor4";
       STATUS = ENABLED+IMAGE;
@@ -6600,8 +6600,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 247 163,
-                   BOTTOMRIGHT: 305 183,
+      SCREENRECT = UPPERLEFT: 247 181,
+                   BOTTOMRIGHT: 305 204,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ComboBoxColor3";
       STATUS = ENABLED+IMAGE;
@@ -6841,8 +6841,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 247 141,
-                   BOTTOMRIGHT: 305 161,
+      SCREENRECT = UPPERLEFT: 247 153,
+                   BOTTOMRIGHT: 305 177,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ComboBoxColor2";
       STATUS = ENABLED+IMAGE;
@@ -7082,8 +7082,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 247 120,
-                   BOTTOMRIGHT: 305 139,
+      SCREENRECT = UPPERLEFT: 247 126,
+                   BOTTOMRIGHT: 305 149,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ComboBoxColor1";
       STATUS = ENABLED+IMAGE;
@@ -7324,7 +7324,7 @@ WINDOW
     WINDOW
       WINDOWTYPE = COMBOBOX;
       SCREENRECT = UPPERLEFT: 247 98,
-                   BOTTOMRIGHT: 305 118,
+                   BOTTOMRIGHT: 305 122,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ComboBoxColor0";
       STATUS = ENABLED+IMAGE;
@@ -7564,8 +7564,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = STATICTEXT;
-      SCREENRECT = UPPERLEFT: 71 79,
-                   BOTTOMRIGHT: 191 103,
+      SCREENRECT = UPPERLEFT: 47 80,
+                   BOTTOMRIGHT: 247 96,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:StaticTextPlayers";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
@@ -7613,8 +7613,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 47 249,
-                   BOTTOMRIGHT: 247 269,
+      SCREENRECT = UPPERLEFT: 47 291,
+                   BOTTOMRIGHT: 247 314,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ComboBoxPlayer7";
       STATUS = ENABLED+IMAGE;
@@ -7854,8 +7854,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 47 228,
-                   BOTTOMRIGHT: 247 247,
+      SCREENRECT = UPPERLEFT: 47 263,
+                   BOTTOMRIGHT: 247 287,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ComboBoxPlayer6";
       STATUS = ENABLED+IMAGE;
@@ -8095,8 +8095,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 47 206,
-                   BOTTOMRIGHT: 247 226,
+      SCREENRECT = UPPERLEFT: 47 236,
+                   BOTTOMRIGHT: 247 259,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ComboBoxPlayer5";
       STATUS = ENABLED+IMAGE;
@@ -8336,8 +8336,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 47 185,
-                   BOTTOMRIGHT: 247 204,
+      SCREENRECT = UPPERLEFT: 47 208,
+                   BOTTOMRIGHT: 247 232,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ComboBoxPlayer4";
       STATUS = ENABLED+IMAGE;
@@ -8577,8 +8577,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 47 163,
-                   BOTTOMRIGHT: 247 183,
+      SCREENRECT = UPPERLEFT: 47 181,
+                   BOTTOMRIGHT: 247 204,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ComboBoxPlayer3";
       STATUS = ENABLED+IMAGE;
@@ -8818,8 +8818,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 47 141,
-                   BOTTOMRIGHT: 247 161,
+      SCREENRECT = UPPERLEFT: 47 153,
+                   BOTTOMRIGHT: 247 177,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ComboBoxPlayer2";
       STATUS = ENABLED+IMAGE;
@@ -9059,8 +9059,8 @@ WINDOW
     CHILD
     WINDOW
       WINDOWTYPE = COMBOBOX;
-      SCREENRECT = UPPERLEFT: 47 120,
-                   BOTTOMRIGHT: 247 139,
+      SCREENRECT = UPPERLEFT: 47 126,
+                   BOTTOMRIGHT: 247 149,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:ComboBoxPlayer1";
       STATUS = ENABLED+IMAGE;
@@ -9301,7 +9301,7 @@ WINDOW
     WINDOW
       WINDOWTYPE = ENTRYFIELD;
       SCREENRECT = UPPERLEFT: 47 98,
-                   BOTTOMRIGHT: 247 118,
+                   BOTTOMRIGHT: 247 122,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:TextEntryPlayerName";
       STATUS = ENABLED+IMAGE;
@@ -9401,7 +9401,7 @@ WINDOW
     WINDOW
       WINDOWTYPE = STATICTEXT;
       SCREENRECT = UPPERLEFT: 47 41,
-                   BOTTOMRIGHT: 383 73,
+                   BOTTOMRIGHT: 383 72,
                    CREATIONRESOLUTION: 800 600;
       NAME = "SkirmishGameOptionsMenu.wnd:StaticTextTitle";
       STATUS = ENABLED+NOINPUT+NOFOCUS;
