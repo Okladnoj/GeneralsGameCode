@@ -3143,6 +3143,7 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 
 #if defined(GENONLINE)
 	Bool syncedStart = FALSE;
+	unsigned openingUnitOrders = 0;
 #else
 	// if we're in a load game, don't fade yet
 	if(loadingSaveGame == FALSE && TheTransitionHandler != nullptr && m_loadScreen)
@@ -3169,8 +3170,6 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 		if (GetOnlineGameHooks()->beginSyncedStart(0))
 		{
 			syncedStart = TRUE;
-			if (m_loadScreen && !loadingSaveGame)
-				m_loadScreen->enableOpeningUnitQueue();
 			while (!GetOnlineGameHooks()->isSyncedStartDone(0))
 			{
 				updateLoadProgress(101);
@@ -3189,6 +3188,8 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 #endif
 	{
 #if defined(GENONLINE)
+		// skirmish and LAN take the queued opening units with them as the load screen closes
+		openingUnitOrders = m_loadScreen && !loadingSaveGame ? m_loadScreen->takeOpeningUnitOrders(!TheGameEngine->getQuitting()) : 0;
 		revealFromLoadScreen(loadingSaveGame);
 #else
 		TheMouse->setVisibility(TRUE);
@@ -3378,7 +3379,7 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 #endif
 	if (syncedStart)
 	{
-		const unsigned openingUnitOrders = m_loadScreen ?
+		openingUnitOrders = m_loadScreen ?
 			m_loadScreen->takeOpeningUnitOrders(secondBarrierStarted && TheNetwork &&
 				!m_forceGameStartByTimeOut && !TheGameEngine->getQuitting() && !m_quitToDesktopAfterMatch) : 0;
 		revealFromLoadScreen(loadingSaveGame);
@@ -3387,6 +3388,8 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 			LoadScreen::submitOpeningUnitOrders(openingUnitOrders);
 		TheWritableGlobalData->m_loadScreenRender = FALSE;	///< mark to resume rendering as normal
 	}
+	else if (openingUnitOrders > 0)
+		LoadScreen::submitOpeningUnitOrders(openingUnitOrders);
 #else
     while ( drawable != nullptr )
     {

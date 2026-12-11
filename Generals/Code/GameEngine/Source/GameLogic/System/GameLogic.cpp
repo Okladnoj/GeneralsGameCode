@@ -2104,14 +2104,13 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 	}
 
 	Bool syncedStart = FALSE;
+	unsigned openingUnitOrders = 0;
 	// stay on the load screen until every player is ready to run frames, so nobody runs ahead into a stall
 	if (isInInternetGame() && !m_forceGameStartByTimeOut)
 	{
 		if (GetOnlineGameHooks()->beginSyncedStart(0))
 		{
 			syncedStart = TRUE;
-			if (m_loadScreen && !loadingSaveGame)
-				m_loadScreen->enableOpeningUnitQueue();
 			while (!GetOnlineGameHooks()->isSyncedStartDone(0))
 			{
 				updateLoadProgress(101);
@@ -2123,6 +2122,8 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 
 	if (!syncedStart)
 	{
+		// skirmish and LAN take the queued opening units with them as the load screen closes
+		openingUnitOrders = m_loadScreen && !loadingSaveGame ? m_loadScreen->takeOpeningUnitOrders(!TheGameEngine->getQuitting()) : 0;
 		revealFromLoadScreen(loadingSaveGame);
 	}
 #else
@@ -2334,7 +2335,7 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 			}
 		}
 
-		const unsigned openingUnitOrders = m_loadScreen ?
+		openingUnitOrders = m_loadScreen ?
 			m_loadScreen->takeOpeningUnitOrders(secondBarrierStarted && TheNetwork &&
 				!m_forceGameStartByTimeOut && !TheGameEngine->getQuitting() && !m_quitToDesktopAfterMatch) : 0;
 		revealFromLoadScreen(loadingSaveGame);
@@ -2343,6 +2344,8 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 			LoadScreen::submitOpeningUnitOrders(openingUnitOrders);
 		TheWritableGlobalData->m_loadScreenRender = FALSE;	///< mark to resume rendering as normal
 	}
+	else if (openingUnitOrders > 0)
+		LoadScreen::submitOpeningUnitOrders(openingUnitOrders);
 #endif
 
 	//ReAllows quit menu to work during loading scene

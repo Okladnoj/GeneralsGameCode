@@ -68,7 +68,8 @@ public:
 	virtual void processProgress(Int playerId, Int percentage) = 0;
 	virtual void setProgressRange( Int min, Int max ) = 0;
 #if defined(GENONLINE)
-	void enableOpeningUnitQueue();
+	static const unsigned OPENING_UNIT_QUEUE_LIMIT = 9; ///< the retail production queue of a Command Center
+	void showOpeningUnitQueue(GameInfo *game);
 	unsigned takeOpeningUnitOrders(bool started);
 	static void submitOpeningUnitOrders(unsigned orders);
 #endif
