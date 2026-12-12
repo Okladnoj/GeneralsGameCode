@@ -38,6 +38,7 @@ set(COREI_GOOGLETEST_SRC
     GameEngine/GameNetwork/GenOnline/GenOnlineRealtimeRecordSizeTest.cpp
     GameEngine/GameNetwork/GenOnline/GenOnlineSnapshotPartsTest.cpp
     GameEngine/GameNetwork/GenOnline/GenOnlineClientFileGameFolderTest.cpp
+    GameEngine/GameNetwork/GenOnline/GenOnlineClientFileDataFolderTest.cpp
     GameEngine/GameNetwork/GenOnline/GenOnlineGameFolderRuleTest.cpp
     GameEngine/GameNetwork/GenOnline/GenOnlineClientFileOverlayTest.cpp
     GameEngine/GameNetwork/GenOnline/GenOnlineTestProfile.cpp
