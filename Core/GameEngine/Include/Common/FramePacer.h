@@ -70,6 +70,8 @@ public:
 	void setMatchFramesPerSecondLimit( Int fps ); ///< Apply the render limit of an online match and remember the player's own limit.
 	void endMatchFramesPerSecondLimit(); ///< Restore the player's own render limit after an online match.
 	Bool isFastForwardActive() const; ///< TRUE while the replay fast forward steps the logic once per drawn frame.
+	void setCaughtUpLogicFrames( Int frames ); ///< Set how many logic frames the catch-up loop ran since the last drawn frame.
+	Int getCaughtUpLogicFrames() const; ///< Get how many logic frames the catch-up loop ran since the last drawn frame.
 	void keepPlayerFramesPerSecondLimit(); ///< Keep a render limit the player chose during an online match after the match.
 	void keepPlayerLogicTimeScale(); ///< Keep a logic time scale the player chose during a game after the game.
 #endif
@@ -112,6 +114,7 @@ protected:
 
 #endif
 #if defined(GENONLINE)
+	Int m_caughtUpLogicFrames; ///< Logic frames the catch-up loop ran since the last drawn frame.
 	Int m_gameSpeedFps; ///< Game speed of the next skirmish in logic frames per second
 	Int m_savedLogicTimeScaleFPS; ///< The player's own logic time scale fps while the game speed runs
 	Bool m_savedEnableLogicTimeScale; ///< The player's own logic time scale state while the game speed runs

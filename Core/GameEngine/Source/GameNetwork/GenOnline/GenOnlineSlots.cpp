@@ -2,6 +2,7 @@
 #include "GameNetwork/GameInfo.h"
 #include "Common/FileSystem.h"
 #include "Common/MultiplayerSettings.h"
+#include "GameNetwork/GenOnline/GenOnlineRealtimeBridge.h"
 
 static int s_networkSlotCount = GENONLINE_RETAIL_SLOTS;
 
@@ -13,6 +14,19 @@ int GenOnlineNetworkSlotCount()
 void GenOnlineSetNetworkSlotCount(int slots)
 {
 	s_networkSlotCount = GenOnlineIsSlotCount(slots) ? slots : GENONLINE_RETAIL_SLOTS;
+}
+
+// Every online game runs 12 slots, but only a lobby whose maker held the twelve slot permission offers the four past the retail eight.
+Int GenOnlineOfferedSlotCount(const GameInfo *game)
+{
+	if (game == nullptr || !GenOnlineIsWideSlotCount(game->getSlotCount()))
+		return GENONLINE_RETAIL_SLOTS;
+	Int offered = game->getTwelveSlotLobby();
+	// shortcut: an older service does not say, so the host goes by the own permission and the others by a slot in use; drop this once every service sends twelve_slots
+	if (offered < 0)
+		offered = game->amIHost() ? GenOnlineRealtimeBridge::HasPermission(GenOnlineRealtime::PERMISSION_LOBBY_TWELVE_SLOTS)
+			: GenOnlineIsWideSlotCount(GenOnlineShownSlotCount(game));
+	return offered ? game->getSlotCount() : GENONLINE_RETAIL_SLOTS;
 }
 
 // Every online game runs 12 slots, the rows past the retail eight show only once one of them is used.
@@ -27,6 +41,12 @@ Int GenOnlineShownSlotCount(const GameInfo *game)
 			return game->getSlotCount();
 	}
 	return GENONLINE_RETAIL_SLOTS;
+}
+
+// The permission answers from the ticket of the last sign-in while signed out, so it also covers offline skirmish and LAN games.
+Int GenOnlineHostSlotCount()
+{
+	return GenOnlineRealtimeBridge::HasPermission(GenOnlineRealtime::PERMISSION_LOBBY_TWELVE_SLOTS) ? GENONLINE_MAX_SLOTS : GENONLINE_RETAIL_SLOTS;
 }
 
 AsciiString GenOnlineLayoutForGame(const char *layout, const GameInfo *game)

@@ -48,6 +48,7 @@ FramePacer::FramePacer()
 	m_isTimeFrozen = FALSE;
 	m_isGameHalted = FALSE;
 #if defined(GENONLINE)
+	m_caughtUpLogicFrames = 0;
 	m_gameSpeedFps = LOGICFRAMES_PER_SECOND;
 	m_savedLogicTimeScaleFPS = LOGICFRAMES_PER_SECOND;
 	m_savedEnableLogicTimeScale = FALSE;
@@ -382,6 +383,16 @@ Bool FramePacer::isFastForwardActive() const
 #else
 	return TheGameLogic->isInReplayGame();
 #endif
+}
+
+void FramePacer::setCaughtUpLogicFrames(Int frames)
+{
+	m_caughtUpLogicFrames = frames;
+}
+
+Int FramePacer::getCaughtUpLogicFrames() const
+{
+	return m_caughtUpLogicFrames;
 }
 #endif
 

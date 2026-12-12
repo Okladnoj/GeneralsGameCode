@@ -364,8 +364,8 @@ static void DrawNoticePanel(GameWindow *window, WinInstanceData *)
 	Int x, y, width, height;
 	window->winGetScreenPosition(&x, &y);
 	window->winGetSize(&width, &height);
-	const Color hilite = GOUIColor(GOUICOLOR_LINE_HILITE, GameMakeColor(98, 109, 250, 255));
-	TheWindowManager->winFillRect(GameMakeColor(5, 7, 15, noticeAlpha(240)), 1.0f, x, y, x + width, y + height);
+	const Color hilite = GOUIColor(GOUICOLOR_LINE_HILITE, GameMakeColor(37, 52, 255, 255));
+	TheWindowManager->winFillRect(withAlpha(GOUIColor(GOUICOLOR_POPUP_FILL, GameMakeColor(0, 0, 0, 240)), noticeAlpha(240)), 1.0f, x, y, x + width, y + height);
 	GadgetListBoxDrawKitFrame(withAlpha(GOUIColor(GOUICOLOR_LINE, GameMakeColor(47, 55, 168, 255)), noticeAlpha(255)), x, y, width, height);
 	const Int bar = GameWindowManager::winScaleRounded(3, TheDisplay->getWidth(), 800);
 	TheWindowManager->winFillRect(withAlpha(hilite, noticeAlpha(255)), 1.0f, x + 1, y + 1, x + 1 + bar, y + height - 1);
@@ -1251,7 +1251,35 @@ Bool GenOnlineAnyPlayerMenuOpen()
 	// the player menu of the lobby is held by the lobby screen alone and shares the system callback
 	GameWindow *lone = TheWindowManager->winGetLoneWindow();
 	const Bool loneMenu = lone != nullptr && lone->winGetSystemFunc() == GenOnlineBuddyOverlayRCMenuSystem;
-	return rcMenu != nullptr || messageMenu != nullptr || reportMenu != nullptr || loneMenu || GenOnlineCommunicatorMenuOpen();
+	int64_t removeUser = 0;
+	UnicodeString removeName;
+	const Bool removeMenu = GenOnlineGameSetupRemoveMenuPlayer(lone, &removeUser, &removeName);
+	return rcMenu != nullptr || messageMenu != nullptr || reportMenu != nullptr || loneMenu || removeMenu || GenOnlineCommunicatorMenuOpen();
+}
+
+Bool GenOnlineContextMenuPlayer(GameWindow *menu, int64_t *user, UnicodeString *name)
+{
+	if (menu == nullptr)
+	{
+		return FALSE;
+	}
+	if (menu == messageMenu && messageMenuAuthorID > 0)
+	{
+		*user = messageMenuAuthorID;
+		*name = UnicodeString(from_utf8(messageMenuAuthorName.str()).c_str());
+		return TRUE;
+	}
+	if (menu->winGetSystemFunc() == GenOnlineBuddyOverlayRCMenuSystem)
+	{
+		const GameSpyRCMenuData *data = (const GameSpyRCMenuData *)menu->winGetUserData();
+		if (data != nullptr && data->m_id > 0)
+		{
+			*user = data->m_id;
+			*name = UnicodeString(from_utf8(data->m_nick.str()).c_str());
+			return TRUE;
+		}
+	}
+	return FALSE;
 }
 
 void GenOnlineCloseMatchReportMenu()

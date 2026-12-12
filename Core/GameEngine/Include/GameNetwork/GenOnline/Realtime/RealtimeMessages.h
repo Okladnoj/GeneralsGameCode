@@ -620,6 +620,8 @@ struct LobbyState : WireObject
 	// "public" or "friends".
 	std::string visibility;
 	bool has_password = false;
+	// Whether the user who made the lobby held the twelve slot permission. An older service leaves it out.
+	std::optional<bool> twelve_slots;
 	MapReference map;
 	std::string region;
 	std::string anticheat;
@@ -641,6 +643,7 @@ struct LobbyState : WireObject
 		v("state", state);
 		v("visibility", visibility);
 		v("has_password", has_password);
+		v("twelve_slots", twelve_slots);
 		v("map", map);
 		v("region", region);
 		v("anticheat", anticheat);
@@ -1534,6 +1537,8 @@ struct ChannelInfo : WireObject
 	std::optional<int64_t> slow_mode_s;
 	// True while only staff may post. Absent while the room is open.
 	std::optional<bool> locked;
+	// "generals" or "zerohour" for a room of one game, absent for a room of both.
+	std::optional<std::string> game;
 
 	template <class V> void Fields(V& v)
 	{
@@ -1543,6 +1548,7 @@ struct ChannelInfo : WireObject
 		v("show_all_matches", show_all_matches);
 		v("slow_mode_s", slow_mode_s);
 		v("locked", locked);
+		v("game", game);
 	}
 };
 

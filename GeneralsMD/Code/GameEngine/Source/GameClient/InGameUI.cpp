@@ -66,6 +66,7 @@
 #include "GameClient/GameWindowID.h"
 #include "GameClient/GUICallbacks.h"
 #include "GameClient/InGameUI.h"
+#include "GameClient/Keyboard.h"
 #include "GameClient/VideoPlayer.h"
 #include "GameClient/Mouse.h"
 #if defined(GENONLINE)
@@ -1901,6 +1902,21 @@ void InGameUI::update()
 {
 	//USE_PERF_TIMER(InGameUI_update)
 	Int i;
+
+#if defined(GENONLINE)
+	// GenOnline @bugfix arcticdolphin 11/12/2026 Force attack (CTRL), waypoints (ALT) and prefer selection (SHIFT) end when
+	// their key is up. A window that held the keyboard, such as the in-game panel, the disconnect screen or a chat line, could
+	// keep the release from the game and leave the mode on, so a click attacked or set a waypoint instead of selecting.
+	if (TheKeyboard != nullptr)
+	{
+		if (m_forceAttackMode && !TheKeyboard->isCtrl())
+			setForceAttackMode(false);
+		if (m_waypointMode && !TheKeyboard->isAlt())
+			setWaypointMode(false);
+		if (m_preferSelection && !TheKeyboard->isShift())
+			setPreferSelectionMode(false);
+	}
+#endif
 
 	/// @todo make sure this code gets called even when the UI is not being drawn
 	if ( m_videoStream && m_videoBuffer )
@@ -4129,6 +4145,11 @@ void InGameUI::disregardDrawable( Drawable *draw )
 //-------------------------------------------------------------------------------------------------
 /** This is called after the WindowManager has drawn the menus. */
 //-------------------------------------------------------------------------------------------------
+#if defined(GENONLINE)
+// GenOnline @bugfix arcticdolphin 11/12/2026 The bottom of the HUD row at the top left, kept so the messages of the next frame start under it.
+static Int s_hudRowBottom = 0;
+#endif
+
 void InGameUI::postWindowDraw()
 {
 	Int hudOffsetX = 0;
@@ -4148,6 +4169,15 @@ void InGameUI::postWindowDraw()
 	{
 		drawSystemTime(hudOffsetX, hudOffsetY);
 	}
+#if defined(GENONLINE)
+	s_hudRowBottom = 0;
+	if (hudOffsetX > 0 && m_renderFpsString != nullptr)
+	{
+		Int width, height;
+		m_renderFpsString->getSize(&width, &height);
+		s_hudRowBottom = kHudAnchorY + height;
+	}
+#endif
 
 	if ( (m_gameTimePointSize > 0) && !TheGameLogic->isInShellGame() && TheGameLogic->isInGame() )
 	{
@@ -4186,6 +4216,9 @@ void InGameUI::postDraw()
 
 		x = m_messagePosition.x;
 		y = m_messagePosition.y;
+#if defined(GENONLINE)
+		y = (std::max)(y, s_hudRowBottom);
+#endif
 #if defined(GENONLINE)
 		// GenOnline @feature arcticdolphin 09/12/2026 Staff hovering a chat line see its English text as the cursor tooltip.
 		const MouseIO *mouse = TheMouse->getMouseStatus();
