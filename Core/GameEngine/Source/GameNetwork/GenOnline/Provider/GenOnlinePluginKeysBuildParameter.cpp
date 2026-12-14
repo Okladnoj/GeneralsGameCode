@@ -22,15 +22,14 @@
 
 #include "GameNetwork/GenOnline/Provider/GenOnlinePluginKeys.h"
 
-// The slots follow the rules of GenOnlinePluginKeys.h and hold the keys of Okladnoj, who builds and signs the macOS plugins.
+#include "GenOnlinePluginKeysConfig.h"
+
+// The slots follow the rules of GenOnlinePluginKeys.h and hold the keys that the build pipeline passes in
+// GENONLINE_PLUGIN_PUBLIC_KEY_CURRENT and GENONLINE_PLUGIN_PUBLIC_KEY_NEXT, so a pipeline that signs its own
+// plugins builds a client that trusts them without a key in the repository.
 namespace
 {
-// Key id: 9481560293AE513D
-constexpr const char* kPluginsCurrent = "RWQ9Ua6TAlaBlHYKlOGtOR82kMKCrtijawexrEAOHUNm+Y4wOucSnfUa";
-
-constexpr const char* kPluginsNext = "";
-
-constexpr const char* kPublicKeys[] = { kPluginsCurrent, kPluginsNext };
+constexpr const char* kPublicKeys[] = { GENONLINE_PLUGIN_PUBLIC_KEY_CURRENT, GENONLINE_PLUGIN_PUBLIC_KEY_NEXT };
 } // namespace
 
 std::span<const char* const> GenOnlinePluginKeys::GetPublicKeys()

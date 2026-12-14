@@ -282,7 +282,7 @@ genonline_platform_sources(GenOnlinePluginPlatform GAMEENGINE_SRC
 
 genonline_platform_sources(GenOnlinePluginKeys GAMEENGINE_SRC
     ADAPTER Team Source/GameNetwork/GenOnline/Provider/GenOnlinePluginKeysTeam.cpp
-    ADAPTER Okladnoj Source/GameNetwork/GenOnline/Provider/GenOnlinePluginKeysOkladnoj.cpp
+    ADAPTER BuildParameter Source/GameNetwork/GenOnline/Provider/GenOnlinePluginKeysBuildParameter.cpp
     ADAPTER Null Source/GameNetwork/GenOnline/Provider/GenOnlinePluginKeysNull.cpp
 )
 
@@ -390,6 +390,25 @@ macro(genonline_core_gameengine_targets)
             CONTENT "#pragma once\n#define GENONLINE_RELEASE_EXECUTABLE_CRC_ZEROHOUR \"@GENONLINE_RELEASE_EXECUTABLE_CRC_ZEROHOUR@\"\n#define GENONLINE_RELEASE_EXECUTABLE_CRC_GENERALS \"@GENONLINE_RELEASE_EXECUTABLE_CRC_GENERALS@\"\n"
             @ONLY)
         target_include_directories(corei_gameengine_public INTERFACE "${GENONLINE_EXECUTABLE_CRC_CONFIG_DIR}")
+    endif()
+
+    # The BuildParameter adapter of GenOnlinePluginKeys trusts the minisign public keys that the build pipeline passes,
+    # the base64 line that starts with RW. The pipeline that signs the plugin manifests passes its own key.
+    genonline_platform_adapter(GenOnlinePluginKeys _genonline_plugin_keys_adapter)
+    if(_genonline_plugin_keys_adapter STREQUAL "BuildParameter")
+        set(GENONLINE_PLUGIN_PUBLIC_KEY_CURRENT "" CACHE STRING "Minisign public key that signs the plugin manifests of a BuildParameter build")
+        set(GENONLINE_PLUGIN_PUBLIC_KEY_NEXT "" CACHE STRING "Minisign public key that replaces the current one, empty for none")
+        if(NOT GENONLINE_PLUGIN_PUBLIC_KEY_CURRENT MATCHES "^RW[A-Za-z0-9+/]+=*$")
+            message(FATAL_ERROR "The BuildParameter plugin keys need GENONLINE_PLUGIN_PUBLIC_KEY_CURRENT, a minisign public key that starts with RW")
+        endif()
+        if(NOT GENONLINE_PLUGIN_PUBLIC_KEY_NEXT MATCHES "^(RW[A-Za-z0-9+/]+=*)?$")
+            message(FATAL_ERROR "GENONLINE_PLUGIN_PUBLIC_KEY_NEXT must be empty or a minisign public key that starts with RW")
+        endif()
+        set(GENONLINE_PLUGIN_KEYS_CONFIG_DIR "${CMAKE_CURRENT_BINARY_DIR}/GenOnlinePluginKeysConfig")
+        file(CONFIGURE OUTPUT "${GENONLINE_PLUGIN_KEYS_CONFIG_DIR}/GenOnlinePluginKeysConfig.h"
+            CONTENT "#pragma once\n#define GENONLINE_PLUGIN_PUBLIC_KEY_CURRENT \"@GENONLINE_PLUGIN_PUBLIC_KEY_CURRENT@\"\n#define GENONLINE_PLUGIN_PUBLIC_KEY_NEXT \"@GENONLINE_PLUGIN_PUBLIC_KEY_NEXT@\"\n"
+            @ONLY)
+        target_include_directories(corei_gameengine_public INTERFACE "${GENONLINE_PLUGIN_KEYS_CONFIG_DIR}")
     endif()
 endmacro()
 
