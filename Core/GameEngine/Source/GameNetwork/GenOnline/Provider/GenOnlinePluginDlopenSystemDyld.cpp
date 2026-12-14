@@ -23,7 +23,6 @@
 
 #include "GameNetwork/GenOnline/Provider/GenOnlinePluginDlopenSystem.h"
 
-#include <dlfcn.h>
 #include <fcntl.h>
 #include <mach-o/dyld.h>
 #include <sys/param.h>
@@ -49,35 +48,6 @@ bool GetDescriptorPath(int descriptor, std::string& outPath)
 
 	outPath = path;
 	return true;
-}
-
-bool GetModulePath(void* module, std::string& outPath)
-{
-	// dyld has no query from a handle to its image, so every loaded image is opened again without loading and compared.
-	const uint32_t imageCount = _dyld_image_count();
-	for (uint32_t i = 0; i < imageCount; ++i)
-	{
-		const char* imagePath = _dyld_get_image_name(i);
-		if (imagePath == nullptr)
-		{
-			continue;
-		}
-
-		void* image = dlopen(imagePath, RTLD_LAZY | RTLD_NOLOAD);
-		if (image == nullptr)
-		{
-			continue;
-		}
-
-		dlclose(image);
-		if (image == module)
-		{
-			outPath = imagePath;
-			return true;
-		}
-	}
-
-	return false;
 }
 
 bool GetExecutablePath(std::string& outPath)

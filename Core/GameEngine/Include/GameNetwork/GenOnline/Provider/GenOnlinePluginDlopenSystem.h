@@ -31,9 +31,6 @@ const char* ModuleSuffix();
 // The current path of the file that the descriptor holds open.
 bool GetDescriptorPath(int descriptor, std::string& outPath);
 
-// The path that the dynamic loader loaded the module from.
-bool GetModulePath(void* module, std::string& outPath);
-
 // The path of the running executable with every link in it resolved.
 bool GetExecutablePath(std::string& outPath);
 

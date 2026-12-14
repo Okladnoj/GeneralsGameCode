@@ -105,6 +105,7 @@ void* GetSymbol(Module module, const char* name);
 
 void UnloadModule(Module module);
 
-// True when the loaded module comes from the locked file. The check runs after the module code ran.
+// True when the loaded module comes from the locked file. The check runs after the module code ran, on a module that
+// exports the plugin entry point.
 bool IsModuleBackedByFile(Module module, Handle lockedFile);
 } // namespace GenOnlinePluginPlatform

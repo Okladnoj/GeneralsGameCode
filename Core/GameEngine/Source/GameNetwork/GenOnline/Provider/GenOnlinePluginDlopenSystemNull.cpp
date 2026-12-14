@@ -39,13 +39,6 @@ bool GetDescriptorPath(int descriptor, std::string& outPath)
 	return false;
 }
 
-bool GetModulePath(void* module, std::string& outPath)
-{
-	(void)module;
-	outPath.clear();
-	return false;
-}
-
 bool GetExecutablePath(std::string& outPath)
 {
 	outPath.clear();
