@@ -22,9 +22,9 @@
 
 #include <span>
 
-// The plugins of each platform come from the publisher who builds and signs them for it, so the platform profile
-// chooses the adapter that holds the keys of that publisher. A port that no profile names uses the Null adapter,
-// which holds no key.
+// The adapter chooses the publisher whose plugin manifests the build trusts. Team holds the keys of the Generals
+// Online team, BuildParameter takes the keys that the build pipeline passes, for a pipeline that signs its own
+// plugins, and Null holds no key. A port that no profile names uses the Null adapter.
 // Each adapter has two slots, and each slot holds one minisign public key for the purpose plugins. A maintainer
 // creates a key with minisign -G and pastes the second line of the public key file that it writes, the base64 line
 // that starts with RW, between the quotes. The first line of that file names the key id, which goes into the
