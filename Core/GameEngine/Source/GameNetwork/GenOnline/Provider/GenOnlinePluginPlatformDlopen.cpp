@@ -24,6 +24,8 @@
 #include "GameNetwork/GenOnline/Provider/GenOnlinePluginPlatform.h"
 #include "GameNetwork/GenOnline/Provider/GenOnlinePluginDlopenSystem.h"
 
+#include <GenOnlinePluginApi.h>
+
 #include <openssl/evp.h>
 #include <openssl/sha.h>
 
@@ -155,6 +157,26 @@ bool ReadFolderEntries(DIR* folder, const std::string& path, size_t maxEntries, 
 		folderEntry.identity = IdentityOf(info);
 		outEntries.push_back(folderEntry);
 	}
+}
+
+// The path that the loader recorded for the image that defines the plugin entry point. An entry point that the module
+// re-exports from another image yields the path of that image.
+bool GetModulePath(Module module, std::string& outPath)
+{
+	void* entryPoint = dlsym(module, GENONLINE_PLUGIN_GET_API_EXPORT_NAME);
+	if (entryPoint == nullptr)
+	{
+		return false;
+	}
+
+	Dl_info info = {};
+	if (dladdr(entryPoint, &info) == 0 || info.dli_fname == nullptr)
+	{
+		return false;
+	}
+
+	outPath = info.dli_fname;
+	return true;
 }
 } // namespace
 
@@ -374,6 +396,10 @@ void UnloadModule(Module module)
 	}
 }
 
+// The check stats the path of the loaded module after dlopen, so a file that is swapped in and swapped back between
+// the two passes, and only a swap that stays in place is refused. It is not the tamper protection of the loaded code.
+// On macOS that comes from the EAC integrity catalog, which covers the plugins folder, and from library validation
+// when the game is signed without com.apple.security.cs.disable-library-validation.
 bool IsModuleBackedByFile(Module module, Handle lockedFile)
 {
 	if (module == nullptr || lockedFile == nullptr)
@@ -384,7 +410,7 @@ bool IsModuleBackedByFile(Module module, Handle lockedFile)
 	std::string modulePath;
 	struct stat moduleInfo;
 	FileIdentity lockedIdentity;
-	return GenOnlinePluginDlopenSystem::GetModulePath(module, modulePath)
+	return GetModulePath(module, modulePath)
 		&& stat(modulePath.c_str(), &moduleInfo) == 0
 		&& GetFileIdentity(lockedFile, lockedIdentity)
 		&& IsSameFile(IdentityOf(moduleInfo), lockedIdentity);
