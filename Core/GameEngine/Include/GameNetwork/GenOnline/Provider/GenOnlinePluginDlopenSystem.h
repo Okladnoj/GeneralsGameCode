@@ -31,9 +31,6 @@ const char* ModuleSuffix();
 // The current path of the file that the descriptor holds open.
 bool GetDescriptorPath(int descriptor, std::string& outPath);
 
-// The path that the dynamic loader loaded the module from.
-bool GetModulePath(void* module, std::string& outPath);
-
 // A file system that cannot report case sensitivity counts as not case sensitive.
 bool HasCaseSensitiveNames(int folderDescriptor);
 
