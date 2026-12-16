@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleExecutable</key>
+    <string>@GENONLINE_EXECUTABLE_NAME@</string>
+    <key>CFBundleName</key>
+    <string>Generals Online</string>
+    <key>CFBundleShortVersionString</key>
+    <string>@GENONLINE_COMPAT@</string>
+    <key>CFBundleVersion</key>
+    <string>@GENONLINE_COMPAT@</string>
+    <key>NSHumanReadableCopyright</key>
+    <string>Copyright Electronic Arts Inc. and contributors, GPL-3.0-or-later</string>
+    <key>FileDescription</key>
+    <string>@GENONLINE_DESCRIPTION@</string>
+    <key>ProductVersion</key>
+    <string>@GENONLINE_PRODUCT_VERSION@</string>
+    <key>GenOnlineVersion</key>
+    <string>@GENONLINE_COMPAT@</string>
+    <key>GenOnlineChannel</key>
+    <string>@GENONLINE_CHANNEL@</string>
+    <key>GenOnlineBaselineDataPack</key>
+    <string>@GENONLINE_BASELINE_PACK@</string>
+    <key>GitReleaseTag</key>
+    <string>@GENONLINE_TAG@</string>
+    <key>GitCommit</key>
+    <string>@GENONLINE_SHA@</string>
+    <key>GitCommitDate</key>
+    <string>@GENONLINE_DATE@</string>
+</dict>
+</plist>
