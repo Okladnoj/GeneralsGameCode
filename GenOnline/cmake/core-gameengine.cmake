@@ -177,6 +177,7 @@ list(APPEND GAMEENGINE_SRC
     Include/GameNetwork/GenOnline/GenOnlineReleaseBuild.h
     Include/GameNetwork/GenOnline/GenOnlineInit.h
     Include/GameNetwork/GenOnline/GenOnlineCRuntimeFailureHandlers.h
+    Include/GameNetwork/GenOnline/GenOnlineStaticDetailLevel.h
     Include/GameNetwork/GenOnline/GenOnlineLobbyInterface.h
     Include/GameNetwork/GenOnline/GenOnlineMainMenuUtils.h
     Include/GameNetwork/GenOnline/GenOnlineChatFilter.h
@@ -309,6 +310,11 @@ endif()
 genonline_platform_sources(GenOnlineCRuntimeFailureHandlers GAMEENGINE_SRC
     ADAPTER Win32 Source/GameNetwork/GenOnline/GenOnlineCRuntimeFailureHandlersWin32.cpp
     ADAPTER Null Source/GameNetwork/GenOnline/GenOnlineCRuntimeFailureHandlersNull.cpp
+)
+
+genonline_platform_sources(GenOnlineStaticDetailLevel GAMEENGINE_SRC
+    ADAPTER VideoChip Source/GameNetwork/GenOnline/GenOnlineStaticDetailLevelVideoChip.cpp
+    ADAPTER Null Source/GameNetwork/GenOnline/GenOnlineStaticDetailLevelNull.cpp
 )
 
 macro(genonline_core_gameengine_targets)
