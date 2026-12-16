@@ -312,6 +312,26 @@ ShaderClass ShaderClass::_PresetAlpha2DShader(SC_ALPHA_2D);
 //         Private Functions
 //-----------------------------------------------------------------------------
 
+#if defined(GGC_RENDER_BACKEND_BGFX)
+extern "C" int GGC_GetBgfxSunShadowCullBox(float * center3, float * radius);
+
+// GenOnline @bugfix bobtista 16/12/2026 An off camera tree inside the sun shadow cull sphere stays visible so its shadow reaches the visible ground.
+static Bool isInSunShadowCull(const SphereClass &bounds)
+{
+	float center[3] = { 0.0f, 0.0f, 0.0f };
+	float radius = 0.0f;
+	if (GGC_GetBgfxSunShadowCullBox(center, &radius) == 0 || radius <= 0.0f)
+	{
+		return false;
+	}
+	const float dx = bounds.Center.X - center[0];
+	const float dy = bounds.Center.Y - center[1];
+	const float dz = bounds.Center.Z - center[2];
+	const float reach = radius + bounds.Radius;
+	return dx * dx + dy * dy + dz * dz <= reach * reach;
+}
+#endif
+
 //=============================================================================
 // W3DTreeBuffer::cull
 //=============================================================================
@@ -333,6 +353,12 @@ void W3DTreeBuffer::cull(const CameraClass * camera)
 	for (curTree=0; curTree<m_numTrees; curTree++) {
 		Bool doKey = false;	// We calculate the key when a tree becomes visible.
 		Bool visible = !camera->Cull_Sphere(m_trees[curTree].bounds);
+#if defined(GGC_RENDER_BACKEND_BGFX)
+		if (!visible)
+		{
+			visible = isInSunShadowCull(m_trees[curTree].bounds);
+		}
+#endif
 		if (visible != m_trees[curTree].visible) {
 			m_trees[curTree].visible=visible;
 			m_anythingChanged = true;
@@ -1171,6 +1197,13 @@ void W3DTreeBuffer::unitMoved(Object *unit)
 					treeNdx = m_trees[treeNdx].nextInPartition;
 					continue;	//  Tree is deleted. [7/11/2003]
 				}
+#if defined(GENONLINE)
+				// GenOnline @bugfix arcticdolphin 15/12/2026 A tree of a type without data, which a map can place, neither topples nor moves aside.
+				if (m_trees[treeNdx].treeType >= m_numTreeTypes || m_treeTypes[m_trees[treeNdx].treeType].m_data == nullptr) {
+					treeNdx = m_trees[treeNdx].nextInPartition;
+					continue;
+				}
+#endif
 				Coord3D delta;
 				delta.set(m_trees[treeNdx].location.X, m_trees[treeNdx].location.Y, m_trees[treeNdx].location.Z );
 				delta.sub(pos);
