@@ -20,13 +20,17 @@
 
 #include "PreRTS.h"	// This must go first in EVERY cpp file in the GameEngine
 
-#include "GameNetwork/GenOnline/GenOnlineStaticDetailLevel.h"
+#include "Common/GenOnlineStaticDetailLevel.h"
 
-// The adapter of a platform whose CPU the presets can name: their level stands.
+// The presets name only the x86 CPUs of their time. A CPU without CPUID, such as arm64, stands in as the lowest of them
+// and gets Low on any hardware, so the level follows the video chip by the rule of W3DShaderManager::getGPUPerformanceIndex.
 namespace GenOnlineStaticDetailLevel
 {
-StaticGameLODLevel Recommend(StaticGameLODLevel presetLevel, ChipsetType)
+StaticGameLODLevel Recommend(StaticGameLODLevel, ChipsetType videoChipType)
 {
-	return presetLevel;
+	if (videoChipType >= DC_GENERIC_PIXEL_SHADER_1_1)
+		return STATIC_GAME_LOD_VERY_HIGH;	//these chips draw the terrain in a single pass
+
+	return STATIC_GAME_LOD_LOW;
 }
 }
