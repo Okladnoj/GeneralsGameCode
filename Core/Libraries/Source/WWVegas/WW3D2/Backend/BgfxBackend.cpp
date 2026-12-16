@@ -4400,6 +4400,18 @@ int  BgfxBackend::Get_Present_Content_Height() { return g_device.height; }
 int  BgfxBackend::Get_Present_Offset_X() { return g_device.letterboxActive ? g_device.presentOffsetX : 0; }
 int  BgfxBackend::Get_Present_Offset_Y() { return g_device.letterboxActive ? g_device.presentOffsetY : 0; }
 
+// Alpha=1.0 matches TransparentWaterMinOpacity=1.0 from INI.
+static const uint32_t kDefaultEngineClearColor = 0x000000ff;
+
+static void SetEngineViewClearColor(uint32_t rgba)
+{
+    bgfx::setViewClear(kBgfxEngineView,
+                       BGFX_CLEAR_COLOR | BGFX_CLEAR_DEPTH | BGFX_CLEAR_STENCIL,
+                       rgba,
+                       1.0f,
+                       0);
+}
+
 void BgfxBackend::Initialize(void * hwnd, int /*width*/, int /*height*/)
 {
 #if defined(__APPLE__)
@@ -4474,7 +4486,7 @@ void BgfxBackend::Initialize(void * hwnd, int /*width*/, int /*height*/)
     initArgs.callback = &g_bgfxCallback;
     initArgs.resolution.width = static_cast<uint32_t>(g_device.width);
     initArgs.resolution.height = static_cast<uint32_t>(g_device.height);
-    initArgs.resolution.reset = BGFX_RESET_NONE;
+    initArgs.resolution.reset = BGFX_RESET_MAXANISOTROPY;
     {
         int msaaLevel = 0;
         const char * msaaEnv = GgcFlags::StringValue(GgcFlag_BgfxMsaa);
@@ -4599,11 +4611,7 @@ void BgfxBackend::Initialize(void * hwnd, int /*width*/, int /*height*/)
     // Without this, deep water areas without shoreline tiles have alpha=0
     // (transparent) and the water polygon edge creates a visible zigzag.
     // The RGB clear is black; terrain overwrites it with its own color.
-    bgfx::setViewClear(kBgfxEngineView,
-                       BGFX_CLEAR_COLOR | BGFX_CLEAR_DEPTH | BGFX_CLEAR_STENCIL,
-                       0x000000ff,  // Alpha=1.0 matches TransparentWaterMinOpacity=1.0 from INI
-                       1.0f,
-                       0);
+    SetEngineViewClearColor(kDefaultEngineClearColor);
     // Sequential mode preserves the engine's draw order: terrain
     // first, then shadow decals on top at equal depth. Without this,
     // Default sort can place decals before terrain → overwritten.
@@ -5464,7 +5472,8 @@ void BgfxBackend::Shutdown()
 // configuration instead of dropping bits.
 static uint32_t ComputeBgfxResetFlags()
 {
-    uint32_t resetFlags = BGFX_RESET_NONE | g_device.msaaResetFlags
+    // GenOnline @bugfix bobtista 15/12/2026 Without the max anisotropy flag bgfx clamps every anisotropic sampler to 1, so the Anisotropic texture filter option draws as bilinear.
+    uint32_t resetFlags = BGFX_RESET_NONE | BGFX_RESET_MAXANISOTROPY | g_device.msaaResetFlags
         | (g_device.srgbEnabled ? BGFX_RESET_SRGB_BACKBUFFER : 0)
         | (g_device.vsyncEnabled ? BGFX_RESET_VSYNC : 0);
     if (GgcFlags::Enabled(GgcFlag_BgfxDepthClamp))
@@ -5554,6 +5563,10 @@ bool BgfxBackend::Init_Render_System(void * hwnd, bool lite)
 {
     FixedFunctionState::Clear_Cached_State();
     FixedFunctionState::Clear_Raw();
+    // GenOnline @bugfix bobtista 15/12/2026 Clear_Raw zeroes the world and view that sorted draws capture, so a sorted draw
+    // before the first identity call collapsed to a point.
+    FixedFunctionState::Set_World_Identity();
+    FixedFunctionState::Set_View_Identity();
     g_device.window = static_cast<HWND>(hwnd);
     m_curRenderDevice = -1;
     Render2DClass::Set_Screen_Resolution(RectClass(0, 0, 640, 480));
@@ -6440,9 +6453,19 @@ void BgfxBackend::Clear(bool clear_color, bool clear_z_stencil,
                         const Vector3 & color,
                         float dest_alpha, float z, unsigned int stencil)
 {
-    if (!g_device.initialized || !g_views.renderToTexture
-        || g_views.renderTargetTexture == nullptr)
+    if (!g_device.initialized)
     {
+        return;
+    }
+    // GenOnline @bugfix bobtista 15/12/2026 A color clear before the first engine draw of the frame sets the engine view
+    // clear color. The alpha stays at the default the water technique relies on.
+    if (!g_views.renderToTexture || g_views.renderTargetTexture == nullptr)
+    {
+        if (clear_color && !g_views.engineViewDrawnThisFrame)
+        {
+            SetEngineViewClearColor(MakeBgfxClearColor(color, 1.0f));
+            g_views.engineClearColorOverridden = true;
+        }
         return;
     }
 
@@ -6661,6 +6684,12 @@ void BgfxBackend::End_Scene(bool /*flip_frame*/)
     }
     bgfx::frame();
     DropPixelShots(true);
+    g_views.engineViewDrawnThisFrame = false;
+    if (g_views.engineClearColorOverridden)
+    {
+        SetEngineViewClearColor(kDefaultEngineClearColor);
+        g_views.engineClearColorOverridden = false;
+    }
     // TheSuperHackers @perf bobtista 24/06/2026 Feed per-frame bgfx stats to
     // Tracy plots so CPU time, draw count, and GPU time share one timeline.
 #if defined(RTS_PROFILE_TRACY)
@@ -9460,13 +9489,6 @@ static void UpdateProjectedDecalModeForCurrentDraw()
 static bool IsEffectiveProjectedBlobShadowDraw()
 {
     return GetEffectiveProjectedDecalModeForCurrentDraw() == RB_PROJECTED_DECAL_BLOB_SHADOW;
-}
-
-static bool IsEffectiveProjectedShadowDraw()
-{
-    const RenderBackendProjectedDecalMode mode = GetEffectiveProjectedDecalModeForCurrentDraw();
-    return mode == RB_PROJECTED_DECAL_BLOB_SHADOW
-        || mode == RB_PROJECTED_DECAL_MULTIPLY;
 }
 
 static bool IsProjectedAdditiveDecalDraw()
@@ -13908,6 +13930,10 @@ void SubmitEngineDraw(unsigned short start_index,
         // model quads away from the object.
         submitView = kBgfxEngineView;
     }
+    if (submitView == kBgfxEngineView)
+    {
+        g_views.engineViewDrawnThisFrame = true;
+    }
     const BgfxDiagnosticFlags diagnostics = GetBgfxDiagnosticFlags();
     switch (submitView)
     {
@@ -14276,18 +14302,6 @@ void SubmitEngineDraw(unsigned short start_index,
     }
     UpdateProjectedDecalModeForCurrentDraw();
     const uint64_t earlyState = GetEffectiveDrawState();
-    if (IsMultiplicativeBlend(earlyState)
-        && (earlyState & BGFX_STATE_WRITE_Z) == 0
-        && (earlyState & BGFX_STATE_DEPTH_TEST_MASK) != BGFX_STATE_DEPTH_TEST_EQUAL
-        && !IsEffectiveProjectedShadowDraw())
-    {
-        LogBgfxRevealDraw("submit-engine", submitView,
-                          polygon_count, vertex_count, earlyState,
-                          "skip-multiply");
-        g_stats.skippedDraws++;
-        bgfx::discard(BGFX_DISCARD_ALL);
-        return;
-    }
     // TheSuperHackers @bugfix bobtista 17/07/2026 Shroud detection must run BEFORE the
     // guarded uniform uploads below: it can reassign submitView to the shroud overlay
     // view, and FrameConstUniformGuard keys on the view. Keying the uploads to the

@@ -36,6 +36,7 @@
 #include "Common/GameLOD.h"
 #if defined(GENONLINE)
 #include "AdaptiveQualityLevels.h"
+#include "GameNetwork/GenOnline/GenOnlineStaticDetailLevel.h"
 #endif
 #include "GameClient/TerrainVisual.h"
 #include "GameClient/GameClient.h"
@@ -503,25 +504,6 @@ const char *GameLODManager::getStaticGameLODLevelName(StaticGameLODLevel level)
 	return StaticGameLODNames[level];
 }
 
-#if defined(GENONLINE)
-// GenOnline @bugfix Okladnoj 15/12/2026 init() puts the lowest preset CPU in place of a CPU without CPUID, such as arm64, so the presets give it Low on any hardware.
-static Bool isCpuTypeUnknown()
-{
-	CpuType cpuType = XX;
-	testMinimumRequirements(nullptr,&cpuType,nullptr,nullptr,nullptr,nullptr,nullptr);
-	return cpuType == XX;
-}
-
-// The rule of W3DShaderManager::getGPUPerformanceIndex, which the game engine cannot call.
-static StaticGameLODLevel getVideoChipStaticLODLevel(ChipsetType videoChipType)
-{
-	if (videoChipType >= DC_GENERIC_PIXEL_SHADER_1_1)
-		return STATIC_GAME_LOD_VERY_HIGH;	//these chips draw the terrain in a single pass
-
-	return STATIC_GAME_LOD_LOW;
-}
-#endif
-
 /**Function which calculates the recommended LOD level for current hardware
 configuration.*/
 StaticGameLODLevel GameLODManager::getRecommendedStaticLODLevel()
@@ -561,9 +543,8 @@ StaticGameLODLevel GameLODManager::getRecommendedStaticLODLevel()
 					break;	//we already found a higher level than the remaining presets so no need to keep searching.
 		}
 #if defined(GENONLINE)
-		// GenOnline @bugfix Okladnoj 15/12/2026 A CPU that the presets cannot name takes the level from the video chip.
-		if (isCpuTypeUnknown())
-			m_idealDetailLevel = getVideoChipStaticLODLevel(m_videoChipType);
+		// GenOnline @bugfix Okladnoj 16/12/2026 The platform profile names the adapter that may replace the level of the presets.
+		m_idealDetailLevel = GenOnlineStaticDetailLevel::Recommend(m_idealDetailLevel, m_videoChipType);
 #endif
 		//Save ideal detail level for future usage
 		OptionPreferences optionPref;
