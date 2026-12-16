@@ -36,7 +36,7 @@
 #include "Common/GameLOD.h"
 #if defined(GENONLINE)
 #include "AdaptiveQualityLevels.h"
-#include "GameNetwork/GenOnline/GenOnlineStaticDetailLevel.h"
+#include "Common/GenOnlineStaticDetailLevel.h"
 #endif
 #include "GameClient/TerrainVisual.h"
 #include "GameClient/GameClient.h"
