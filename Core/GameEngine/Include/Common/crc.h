@@ -40,7 +40,7 @@ public:
 //	UnsignedInt get() { return htonl(crc); }	///< Get the combined CRC
 	UnsignedInt get();
 
-#if (defined(_MSC_VER) && _MSC_VER < 1300) && RETAIL_COMPATIBLE_CRC
+#if ((defined(_MSC_VER) && _MSC_VER < 1300) && RETAIL_COMPATIBLE_CRC) || defined(GENONLINE)
   void set( UnsignedInt v )
   {
     crc = v;
@@ -120,7 +120,7 @@ public:
     return crc;
   }
 
-#if (defined(_MSC_VER) && _MSC_VER < 1300) && RETAIL_COMPATIBLE_CRC
+#if ((defined(_MSC_VER) && _MSC_VER < 1300) && RETAIL_COMPATIBLE_CRC) || defined(GENONLINE)
   void set( UnsignedInt v )
   {
     crc = v;
