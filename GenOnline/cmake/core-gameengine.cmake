@@ -176,6 +176,7 @@ list(APPEND GAMEENGINE_SRC
     Include/GameNetwork/GenOnline/GenOnlineAnticheatKind.h
     Include/GameNetwork/GenOnline/GenOnlineAuth.h
     Include/GameNetwork/GenOnline/GenOnlineExecutableCrc.h
+    Include/GameNetwork/GenOnline/GenOnlineReleaseBuild.h
     Include/GameNetwork/GenOnline/GenOnlineInit.h
     Include/GameNetwork/GenOnline/GenOnlineCRuntimeFailureHandlers.h
     Include/GameNetwork/GenOnline/GenOnlineLobbyInterface.h
@@ -254,6 +255,7 @@ list(APPEND GAMEENGINE_SRC
     Source/GameNetwork/GenOnline/GenOnlineInit.cpp
     Source/GameNetwork/GenOnline/GenOnlineAnticheatKind.cpp
     Source/GameNetwork/GenOnline/GenOnlineAuth.cpp
+    Source/GameNetwork/GenOnline/GenOnlineReleaseBuild.cpp
     Source/GameNetwork/GenOnline/GenOnlineSignIn.cpp
     Source/GameNetwork/GenOnline/GenOnlineRealtimeBridge.cpp
     Source/GameNetwork/GenOnline/GenOnlineLobbyInterface.cpp
@@ -287,6 +289,18 @@ genonline_platform_sources(GenOnlineFileApiPath GAMEENGINE_SRC
     ADAPTER Utf8 Source/GameNetwork/GenOnline/GenOnlineFileApiPathUtf8.cpp
     ADAPTER Null Source/GameNetwork/GenOnline/GenOnlineFileApiPathNull.cpp
 )
+
+# A browser cannot send UDP, so the web build replaces the GameNetworkingSockets peer layer and plays offline only.
+if(EMSCRIPTEN)
+    list(REMOVE_ITEM GAMEENGINE_SRC
+        Source/GameNetwork/PeerTransport/GnsPeerNetwork.cpp
+        Source/GameNetwork/PeerTransport/GnsPeerTransport.cpp
+    )
+    list(APPEND GAMEENGINE_SRC Source/GameNetwork/PeerTransport/GnsPeerWeb.cpp Source/Common/Web/WebExit.cpp)
+    if(NOT GENONLINE_WEB_NODE)
+        list(APPEND GAMEENGINE_SRC Source/Common/Web/WebFileSystem.cpp)
+    endif()
+endif()
 
 genonline_platform_sources(GenOnlinePluginPlatform GAMEENGINE_SRC
     ADAPTER Win32 Source/GameNetwork/GenOnline/Provider/GenOnlinePluginPlatformWin32.cpp
@@ -331,9 +345,19 @@ macro(genonline_core_gameengine_targets)
 
     # Generals Online networking dependencies, provided by vcpkg (see vcpkg.json).
     if(NOT IS_VS6_BUILD)
+        # The browser has no native sockets and no native crash handler, so the web build links neither of them.
         find_package(CURL CONFIG REQUIRED)
-        find_package(GameNetworkingSockets CONFIG REQUIRED)
-        find_package(sentry CONFIG REQUIRED)
+        set(_genonline_native_service_libs CURL::libcurl)
+        if(NOT EMSCRIPTEN)
+            find_package(GameNetworkingSockets CONFIG REQUIRED)
+            find_package(sentry CONFIG REQUIRED)
+            list(APPEND _genonline_native_service_libs
+                GameNetworkingSockets::GameNetworkingSockets_s
+                sentry::sentry
+            )
+        else()
+            list(APPEND _genonline_native_service_libs genonline_gns_headers)
+        endif()
         # A checkout of genonline-plugin-sdk stands in for the vcpkg port on platforms where vcpkg does not build it.
         set(GENONLINE_PLUGIN_SDK_DIR "" CACHE PATH "Checkout of genonline-plugin-sdk used instead of the vcpkg port")
         if(GENONLINE_PLUGIN_SDK_DIR AND NOT TARGET GenOnline::PluginApi)
@@ -354,9 +378,7 @@ macro(genonline_core_gameengine_targets)
         endif()
 
         target_link_libraries(corei_gameengine_public INTERFACE
-            CURL::libcurl
-            GameNetworkingSockets::GameNetworkingSockets_s
-            sentry::sentry
+            ${_genonline_native_service_libs}
             GenOnline::PluginApi
             $<$<PLATFORM_ID:Windows>:bcrypt>
             ${CMAKE_DL_LIBS}
