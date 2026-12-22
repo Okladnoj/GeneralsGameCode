@@ -136,6 +136,11 @@ CTFontRef Create_Apple_Font(const char *font_name, int point_size, bool is_bold)
 		nullptr,
 		kCTFontBoldTrait,
 		kCTFontBoldTrait);
+	// GenOnline @bugfix Okladnoj 22/12/2026 A family without a bold face, like Arial Unicode MS, keeps its regular face, as GDI does, so bold text still has its alternate Unicode font.
+	if (bold_font == nullptr) {
+		return base_font;
+	}
+
 	CFRelease(base_font);
 	return bold_font;
 }
