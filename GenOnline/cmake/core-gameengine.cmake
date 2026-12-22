@@ -279,19 +279,6 @@ list(APPEND GAMEENGINE_SRC
     Source/GameNetwork/GenOnline/WifiLowLatency.cpp
 )
 
-genonline_platform_sources(GenOnlineFolderAnchors GAMEENGINE_SRC
-    ADAPTER KnownFolders Source/GameNetwork/GenOnline/GenOnlineFolderAnchorsKnownFolders.cpp
-    ADAPTER AppSupport Source/GameNetwork/GenOnline/GenOnlineFolderAnchorsAppSupport.cpp
-    ADAPTER Xdg Source/GameNetwork/GenOnline/GenOnlineFolderAnchorsXdg.cpp
-    ADAPTER Null Source/GameNetwork/GenOnline/GenOnlineFolderAnchorsNull.cpp
-)
-
-genonline_platform_sources(GenOnlineFileApiPath GAMEENGINE_SRC
-    ADAPTER CodePage Source/GameNetwork/GenOnline/GenOnlineFileApiPathCodePage.cpp
-    ADAPTER Utf8 Source/GameNetwork/GenOnline/GenOnlineFileApiPathUtf8.cpp
-    ADAPTER Null Source/GameNetwork/GenOnline/GenOnlineFileApiPathNull.cpp
-)
-
 # A browser cannot send UDP, so the web build replaces the GameNetworkingSockets peer layer and plays offline only.
 if(EMSCRIPTEN)
     list(REMOVE_ITEM GAMEENGINE_SRC
