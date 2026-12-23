@@ -266,9 +266,9 @@ Bool StdLocalFileSystem::doesFileExist(const Char *filename) const
 	return std::filesystem::exists(path, ec);
 }
 
-// TheSuperHackers @bugfix Match a file name against the search mask the way FindFirstFile does in
-// Win32LocalFileSystem: '*' stands for any run of characters, '?' for any one character, letter case
-// is ignored, and "*.*" matches every file, also one without an extension.
+// GenOnline @bugfix Okladnoj 24/12/2026 Match a file name against the search mask the way FindFirstFile
+// does in Win32LocalFileSystem: '*' stands for any run of characters, '?' for any one character, letter
+// case is ignored, and "*.*" matches every file, also one without an extension.
 static Bool matchesSearchMask(const char *name, const char *mask)
 {
 	if (strcmp(mask, "*.*") == 0) {
