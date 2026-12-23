@@ -195,6 +195,7 @@ list(APPEND GAMEENGINE_SRC
     Include/GameNetwork/GenOnline/GenOnlineSocialInterface.h
     Include/GameNetwork/GenOnline/GenOnlineMatchmakingInterface.h
     Include/GameNetwork/GenOnline/GenOnlineBotRunner.h
+    Include/GameNetwork/GenOnline/GenOnlineRelaunch.h
     Include/GameNetwork/GenOnline/GenOnlineClientDescription.h
     Include/GameNetwork/GenOnline/GenOnlineClientFile.h
     Include/GameNetwork/GenOnline/GenOnlineFileApiPath.h
@@ -203,6 +204,7 @@ list(APPEND GAMEENGINE_SRC
     Include/GameNetwork/GenOnline/GenOnlineMapArchive.h
     Include/GameNetwork/GenOnline/GenOnlineCrashReport.h
     Include/GameNetwork/GenOnline/GenOnlinePluginRoles.h
+    Include/GameNetwork/GenOnline/GenOnlineRenderBackend.h
     Include/GameNetwork/GenOnline/GenOnlineSettings.h
     Include/GameNetwork/GenOnline/HTTP/HTTPManager.h
     Include/GameNetwork/GenOnline/HTTP/HTTPRequest.h
@@ -269,6 +271,7 @@ list(APPEND GAMEENGINE_SRC
     Source/GameNetwork/GenOnline/GenOnlineSocialInterface.cpp
     Source/GameNetwork/GenOnline/GenOnlineMatchmakingInterface.cpp
     Source/GameNetwork/GenOnline/GenOnlineBotRunner.cpp
+    Source/GameNetwork/GenOnline/GenOnlineRelaunch.cpp
     Source/GameNetwork/GenOnline/GenOnlineTransport.cpp
     Source/GameNetwork/GenOnline/Provider/GenOnlineGameHooks.cpp
     Source/GameNetwork/GenOnline/Provider/GenOnlineNetworkOverlay.cpp

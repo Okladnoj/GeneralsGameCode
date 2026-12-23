@@ -90,11 +90,6 @@ typedef MultiListIterator<PolyRemover>		PolyRemoverListIterator;
 
 #define VERTEX_BUFFER_OVERFLOW	0xffff		//'Generals' flag to signal when a mesh didn't fit in streaming vertex buffer.
 
-#if defined(GGC_RENDER_BACKEND_BGFX)
-extern "C" void GGC_BgfxSetShadowCasterOnly(int enable);
-extern "C" int GGC_BgfxIsRotorBlurTexture(TextureBaseClass * texture);
-#endif
-
 /**
 ** PolyRenderTaskClass
 ** This is a record of a polyrendere that needs to be rendered
@@ -110,9 +105,7 @@ public:
 		Renderer(p_renderer),
 		Mesh(p_mesh),
 		NextVisible(nullptr)
-#if defined(GGC_RENDER_BACKEND_BGFX)
 		,ShadowCasterOnly(false)
-#endif
 	{
 		WWASSERT(Renderer != nullptr);
 		WWASSERT(Mesh != nullptr);
@@ -130,19 +123,15 @@ public:
 	PolyRenderTaskClass *		Get_Next_Visible()									{ return NextVisible; }
 	void								Set_Next_Visible(PolyRenderTaskClass * prtc)		{ NextVisible = prtc; }
 
-#if defined(GGC_RENDER_BACKEND_BGFX)
 	bool								Is_Shadow_Caster_Only() const						{ return ShadowCasterOnly; }
 	void								Set_Shadow_Caster_Only(bool enable)				{ ShadowCasterOnly = enable; }
-#endif
 
 protected:
 
 	DX8PolygonRendererClass *	Renderer;
 	MeshClass *						Mesh;
 	PolyRenderTaskClass *		NextVisible;
-#if defined(GGC_RENDER_BACKEND_BGFX)
 	bool								ShadowCasterOnly;
-#endif
 
 };
 
@@ -220,9 +209,7 @@ static bool Render_Instanced_Batch(PolyRenderTaskClass * prt, DX8PolygonRenderer
 		if (task->Peek_Polygon_Renderer() != renderer
 			|| task_mesh->Get_Base_Vertex_Offset() != mesh->Get_Base_Vertex_Offset()
 			|| task_mesh->Get_Lighting_Environment() != mesh->Get_Lighting_Environment()
-#if defined(GGC_RENDER_BACKEND_BGFX)
 			|| task->Is_Shadow_Caster_Only() != prt->Is_Shadow_Caster_Only()
-#endif
 			|| !Is_Instancing_Candidate(task_mesh))
 		{
 			break;
@@ -349,13 +336,11 @@ void DX8TextureCategoryClass::Add_Render_Task(DX8PolygonRendererClass * p_render
 	container->Add_Visible_Texture_Category(this,pass);
 }
 
-#if defined(GGC_RENDER_BACKEND_BGFX)
 void DX8TextureCategoryClass::Add_Render_Task(DX8PolygonRendererClass * p_renderer,MeshClass * p_mesh,bool shadow_caster_only)
 {
 	Add_Render_Task(p_renderer,p_mesh);
 	render_task_head->Set_Shadow_Caster_Only(shadow_caster_only);
 }
-#endif
 
 void DX8TextureCategoryClass::Add_Polygon_Renderer(DX8PolygonRendererClass* p_renderer,DX8PolygonRendererClass* add_after_this)
 {
@@ -1472,6 +1457,7 @@ void DX8SkinFVFCategoryContainer::Render()
 				const Vector2* uv0=mmc->Get_UV_Array_By_Index(0);
 				const Vector2* uv1=mmc->Get_UV_Array_By_Index(1);
 				const unsigned* diffuse=mmc->Get_Color_Array(0,false);
+				const unsigned default_diffuse=Renderer::Get_Default_Skin_Diffuse();
 
 				VertexFormatXYZNDUV2* verts=dest_verts+vertex_offset;
 
@@ -1488,12 +1474,7 @@ void DX8SkinFVFCategoryContainer::Render()
 						verts[v].diffuse=*diffuse++;
 					}
 					else {
-#if defined(GGC_RENDER_BACKEND_BGFX)
-						// GenOnline @bugfix bobtista 13/12/2026 The bgfx shader multiplies by the vertex diffuse of a skin, so a skin without a color array needs opaque white.
-						verts[v].diffuse=0xFFFFFFFF;
-#else
-						verts[v].diffuse=0;
-#endif
+						verts[v].diffuse=default_diffuse;
 					}
 					if (uv0) {
 						verts[v].u1=(*uv0)[0];
@@ -2003,26 +1984,20 @@ void DX8TextureCategoryClass::Render()
 		//(gth) this if statement's contents are not tabbed to avoid perforce merge problems...
 		if (!DX8RendererDebugger::Is_Enabled() || !mesh->Is_Disabled_By_Debugger()) {
 
-#if defined(GGC_RENDER_BACKEND_BGFX)
 		const bool shadowCasterOnly = prt->Is_Shadow_Caster_Only();
 		if (shadowCasterOnly)
 		{
-			GGC_BgfxSetShadowCasterOnly(1);
+			Renderer::Set_Shadow_Caster_Only(true);
 		}
-#endif
 		if ((!!mesh->Peek_Model()->Get_Flag(MeshGeometryClass::SORT)) && WW3D::Is_Sorting_Enabled()) {
-#if defined(GGC_RENDER_BACKEND_BGFX)
 			// GenOnline @performance bobtista 16/12/2026 A caster only sorted mesh is skipped unless it can cast, which needs an opaque depth write or the rotor blur disc.
 			const bool sortedMayCast = theShader.Get_Depth_Mask() == ShaderClass::DEPTH_WRITE_ENABLE
 				&& theShader.Get_Src_Blend_Func() == ShaderClass::SRCBLEND_ONE
 				&& theShader.Get_Dst_Blend_Func() == ShaderClass::DSTBLEND_ZERO;
-			if (!shadowCasterOnly || sortedMayCast || GGC_BgfxIsRotorBlurTexture(Peek_Texture(0)) != 0)
+			if (!shadowCasterOnly || sortedMayCast || Renderer::Is_Rotor_Blur_Texture(Peek_Texture(0)))
 			{
 				renderer->Render_Sorted(mesh->Get_Base_Vertex_Offset(),mesh->Get_Bounding_Sphere());
 			}
-#else
-			renderer->Render_Sorted(mesh->Get_Base_Vertex_Offset(),mesh->Get_Bounding_Sphere());
-#endif
 		} else {
 			//non-transparent mesh that will be rendered immediately.  Okay to adjust the shader/material
 			//if necessary
@@ -2082,12 +2057,10 @@ void DX8TextureCategoryClass::Render()
 				renderer->Render(mesh->Get_Base_Vertex_Offset());
 			}
 		}
-#if defined(GGC_RENDER_BACKEND_BGFX)
 		if (shadowCasterOnly)
 		{
-			GGC_BgfxSetShadowCasterOnly(0);
+			Renderer::Set_Shadow_Caster_Only(false);
 		}
-#endif
 //--------------------------------------------------------------------
 		if (mesh->Get_ObjectScale() != 1.0f)
 			Renderer::Set_Normalize_Normals(false);
