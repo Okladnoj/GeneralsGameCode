@@ -23,6 +23,7 @@
 #include "GameNetwork/GenOnline/GenOnlineCharacterLocale.h"
 
 #include <clocale>
+#include <cstdio>
 
 // The adapter of a C runtime whose vswprintf fails with EILSEQ on any character its C locale cannot encode, such as the span
 // markers of a chat line or Cyrillic, so the line is dropped. Only the character type moves to UTF-8: numbers keep the C format.
@@ -30,6 +31,12 @@ namespace GenOnlineCharacterLocale
 {
 void Apply()
 {
-	std::setlocale(LC_CTYPE, "C.UTF-8");
+	if (std::setlocale(LC_CTYPE, "C.UTF-8") != nullptr || std::setlocale(LC_CTYPE, "UTF-8") != nullptr)
+	{
+		return;
+	}
+
+	// The network log is not open this early. Its session header names the character locale that stayed in use.
+	std::fprintf(stderr, "[GenOnline] No UTF-8 character locale, chat lines may not be drawn\n");
 }
 }

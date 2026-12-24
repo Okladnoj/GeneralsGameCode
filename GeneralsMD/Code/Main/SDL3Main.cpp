@@ -185,7 +185,7 @@ static LONG WINAPI SDL3UnhandledExceptionFilter( struct _EXCEPTION_POINTERS *e_i
 int main(int argc, char **argv)
 {
 #if defined(GENONLINE)
-	// GenOnline @bugfix The text formatting of the game, chat lines first, needs a character locale that encodes all of Unicode.
+	// GenOnline @bugfix Okladnoj 23/12/2026 The text formatting of the game, chat lines first, needs a character locale that encodes all of Unicode.
 	GenOnlineCharacterLocale::Apply();
 #endif
 #if !defined(_WIN32)
