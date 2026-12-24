@@ -139,7 +139,7 @@ void BIGFileSystem::init() {
 #endif
 
 #if defined(GENONLINE)
-	// GenOnline @bugfix The data packs are mounted with the game folders and not in loadMods, so the reads
+	// GenOnline @bugfix Okladnoj 24/12/2026 The data packs are mounted with the game folders and not in loadMods, so the reads
 	// before loadMods, like GameData.ini, see a data pack as they see a mod in the game folder.
 	const GenOnlineSettings& settings = GenOnlineServicesManager::Settings;
 	mountDataPacks(settings.Data_HasInclude() ? &settings.Data_Include() : nullptr);
