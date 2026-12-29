@@ -176,10 +176,12 @@ list(APPEND GAMEENGINE_SRC
     Include/GameNetwork/GenOnline/GenOnlineAnticheatKind.h
     Include/GameNetwork/GenOnline/GenOnlineAuth.h
     Include/GameNetwork/GenOnline/GenOnlineReleaseBuild.h
+    Include/GameNetwork/GenOnline/GenOnlineReplayGenerations.h
     Include/GameNetwork/GenOnline/GenOnlineInit.h
     Include/GameNetwork/GenOnline/GenOnlineCRuntimeFailureHandlers.h
     Include/GameNetwork/GenOnline/GenOnlineCrashReports.h
     Include/GameNetwork/GenOnline/GenOnlineCrashReportsSentry.h
+    Include/GameNetwork/GenOnline/GenOnlineCharacterLocale.h
     Include/GameNetwork/GenOnline/GenOnlineLobbyInterface.h
     Include/GameNetwork/GenOnline/GenOnlineMainMenuUtils.h
     Include/GameNetwork/GenOnline/GenOnlineChatFilter.h
@@ -193,12 +195,14 @@ list(APPEND GAMEENGINE_SRC
     Include/GameNetwork/GenOnline/GenOnlineSocialInterface.h
     Include/GameNetwork/GenOnline/GenOnlineMatchmakingInterface.h
     Include/GameNetwork/GenOnline/GenOnlineBotRunner.h
+    Include/GameNetwork/GenOnline/GenOnlineRelaunch.h
     Include/GameNetwork/GenOnline/GenOnlineClientDescription.h
     Include/GameNetwork/GenOnline/GenOnlineClientFile.h
     Include/GameNetwork/GenOnline/GenOnlineGameFolder.h
     Include/GameNetwork/GenOnline/GenOnlineMapArchive.h
     Include/GameNetwork/GenOnline/GenOnlineCrashReport.h
     Include/GameNetwork/GenOnline/GenOnlinePluginRoles.h
+    Include/GameNetwork/GenOnline/GenOnlineRenderBackend.h
     Include/GameNetwork/GenOnline/GenOnlineSettings.h
     Include/GameNetwork/GenOnline/HTTP/HTTPManager.h
     Include/GameNetwork/GenOnline/HTTP/HTTPRequest.h
@@ -255,6 +259,7 @@ list(APPEND GAMEENGINE_SRC
     Source/GameNetwork/GenOnline/GenOnlineAnticheatKind.cpp
     Source/GameNetwork/GenOnline/GenOnlineAuth.cpp
     Source/GameNetwork/GenOnline/GenOnlineReleaseBuild.cpp
+    Source/GameNetwork/GenOnline/GenOnlineReplayGenerations.cpp
     Source/GameNetwork/GenOnline/GenOnlineSignIn.cpp
     Source/GameNetwork/GenOnline/GenOnlineRealtimeBridge.cpp
     Source/GameNetwork/GenOnline/GenOnlineLobbyInterface.cpp
@@ -265,6 +270,7 @@ list(APPEND GAMEENGINE_SRC
     Source/GameNetwork/GenOnline/GenOnlineSocialInterface.cpp
     Source/GameNetwork/GenOnline/GenOnlineMatchmakingInterface.cpp
     Source/GameNetwork/GenOnline/GenOnlineBotRunner.cpp
+    Source/GameNetwork/GenOnline/GenOnlineRelaunch.cpp
     Source/GameNetwork/GenOnline/GenOnlineTransport.cpp
     Source/GameNetwork/GenOnline/Provider/GenOnlineGameHooks.cpp
     Source/GameNetwork/GenOnline/Provider/GenOnlineNetworkOverlay.cpp
@@ -305,6 +311,7 @@ if(GENONLINE_PLUGIN_PLATFORM_ADAPTER STREQUAL "Dlopen")
     list(APPEND GAMEENGINE_SRC Include/GameNetwork/GenOnline/Provider/GenOnlinePluginDlopenSystem.h)
     genonline_platform_sources(GenOnlinePluginDlopenSystem GAMEENGINE_SRC
         ADAPTER Dyld Source/GameNetwork/GenOnline/Provider/GenOnlinePluginDlopenSystemDyld.cpp
+        ADAPTER Procfs Source/GameNetwork/GenOnline/Provider/GenOnlinePluginDlopenSystemProcfs.cpp
         ADAPTER Null Source/GameNetwork/GenOnline/Provider/GenOnlinePluginDlopenSystemNull.cpp
     )
 endif()
@@ -312,6 +319,11 @@ endif()
 genonline_platform_sources(GenOnlineCRuntimeFailureHandlers GAMEENGINE_SRC
     ADAPTER Win32 Source/GameNetwork/GenOnline/GenOnlineCRuntimeFailureHandlersWin32.cpp
     ADAPTER Null Source/GameNetwork/GenOnline/GenOnlineCRuntimeFailureHandlersNull.cpp
+)
+
+genonline_platform_sources(GenOnlineCharacterLocale GAMEENGINE_SRC
+    ADAPTER Utf8 Source/GameNetwork/GenOnline/GenOnlineCharacterLocaleUtf8.cpp
+    ADAPTER Null Source/GameNetwork/GenOnline/GenOnlineCharacterLocaleNull.cpp
 )
 
 genonline_platform_sources(GenOnlineStaticDetailLevel GAMEENGINE_SRC

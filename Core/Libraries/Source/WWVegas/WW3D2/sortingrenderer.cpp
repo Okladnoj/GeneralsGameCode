@@ -46,6 +46,11 @@
 #include "d3d8.h"
 #include "statistics.h"
 #include <WWDebug/wwprofile.h>
+#if defined(GENONLINE)
+// GenOnline @performance bobtista 22/12/2026 Sorted triangle batching helper.
+#include "GenOnlineSortedBatch.h"
+#include <vector>
+#endif
 #include <Utility/cmath_adapter.h>
 #include <algorithm>
 #include <list>
@@ -392,91 +397,6 @@ static RenderLight Make_Render_Backend_Light(const RenderStateStruct & render_st
 	return rb_light;
 }
 
-#if defined(GGC_RENDER_BACKEND_BGFX)
-// GenOnline @bugfix bobtista 13/12/2026 Shared materials are changed and restored around each draw, so the bgfx sorted flush uses the material state captured at insert time.
-static RenderSortedMaterialSnapshot Make_Render_Backend_Sorted_Material_Snapshot(const RenderStateStruct& render_state)
-{
-	RenderSortedMaterialSnapshot snapshot;
-	snapshot.valid = true;
-	const VertexMaterialClass* material = render_state.material;
-	if (material == nullptr)
-	{
-		return snapshot;
-	}
-
-	Vector3 diffuse(1.0f, 1.0f, 1.0f);
-	Vector3 ambient(1.0f, 1.0f, 1.0f);
-	const VertexMaterialClass::ColorSourceType diffuse_source =
-		const_cast<VertexMaterialClass*>(material)->Get_Diffuse_Color_Source();
-	const VertexMaterialClass::ColorSourceType ambient_source =
-		const_cast<VertexMaterialClass*>(material)->Get_Ambient_Color_Source();
-	const VertexMaterialClass::ColorSourceType emissive_source =
-		const_cast<VertexMaterialClass*>(material)->Get_Emissive_Color_Source();
-	if (diffuse_source == VertexMaterialClass::MATERIAL)
-	{
-		material->Get_Diffuse(&diffuse);
-	}
-	if (ambient_source == VertexMaterialClass::MATERIAL)
-	{
-		material->Get_Ambient(&ambient);
-	}
-	snapshot.diffuse[0] = diffuse.X;
-	snapshot.diffuse[1] = diffuse.Y;
-	snapshot.diffuse[2] = diffuse.Z;
-	snapshot.diffuse[3] = material->Get_Opacity();
-	snapshot.ambient[0] = ambient.X;
-	snapshot.ambient[1] = ambient.Y;
-	snapshot.ambient[2] = ambient.Z;
-	snapshot.ambient[3] = 1.0f;
-	snapshot.vertex_color_flags[1] = (diffuse_source == VertexMaterialClass::COLOR1) ? 1.0f : 0.0f;
-	snapshot.vertex_color_flags[2] = (ambient_source == VertexMaterialClass::COLOR1) ? 1.0f : 0.0f;
-	snapshot.vertex_color_flags[3] = (emissive_source == VertexMaterialClass::COLOR1) ? 1.0f : 0.0f;
-	snapshot.lighting_enabled[0] =
-		(material->Get_Lighting() && !WW3D::Is_Coloring_Enabled()) ? 1.0f : 0.0f;
-
-	Vector3 emissive(0.0f, 0.0f, 0.0f);
-	material->Get_Emissive(&emissive);
-	snapshot.emissive[0] = emissive.X;
-	snapshot.emissive[1] = emissive.Y;
-	snapshot.emissive[2] = emissive.Z;
-	snapshot.emissive[3] = 0.0f;
-
-	Vector3 specular(0.0f, 0.0f, 0.0f);
-	material->Get_Specular(&specular);
-	snapshot.specular[0] = specular.X;
-	snapshot.specular[1] = specular.Y;
-	snapshot.specular[2] = specular.Z;
-	snapshot.specular[3] = material->Get_Shininess();
-	return snapshot;
-}
-
-// GenOnline @bugfix bobtista 13/12/2026 Nodes that share a material pointer can carry different captured material state.
-static bool Sorted_Material_Snapshots_Match(const RenderSortedMaterialSnapshot& left, const RenderSortedMaterialSnapshot& right)
-{
-	if (left.valid != right.valid)
-	{
-		return false;
-	}
-	if (!left.valid)
-	{
-		return true;
-	}
-	for (int i = 0; i < 4; ++i)
-	{
-		if (left.diffuse[i] != right.diffuse[i]
-			|| left.ambient[i] != right.ambient[i]
-			|| left.specular[i] != right.specular[i]
-			|| left.emissive[i] != right.emissive[i]
-			|| left.vertex_color_flags[i] != right.vertex_color_flags[i]
-			|| left.lighting_enabled[i] != right.lighting_enabled[i])
-		{
-			return false;
-		}
-	}
-	return true;
-}
-#endif
-
 static RenderSortedBatchState Make_Render_Backend_Sorted_State(const RenderStateStruct& render_state)
 {
 	static_assert(sizeof(render_state.world) == sizeof(Matrix4x4), "sorted matrix snapshot must match Matrix4x4 for reinterpret_cast");
@@ -495,13 +415,7 @@ static RenderSortedBatchState Make_Render_Backend_Sorted_State(const RenderState
 		rb_state.lights.lights[i] = Make_Render_Backend_Light(render_state, i);
 		rb_state.lights.enabled[i] = use_lights && render_state.LightEnable[i];
 	}
-#if defined(GGC_RENDER_BACKEND_BGFX)
-	// GenOnline @bugfix bobtista 13/12/2026 Pass the captured sorted draw flags on, so particles stop flickering between draw routes.
-	rb_state.material_snapshot = Make_Render_Backend_Sorted_Material_Snapshot(render_state);
-	rb_state.draw_flags = render_state.sorted_draw_flags;
-	rb_state.resolved_state = (static_cast<std::uint64_t>(render_state.resolved_state_hi) << 32) | render_state.resolved_state_lo;
-	rb_state.resolved_state_valid = render_state.resolved_state_valid;
-#endif
+	Renderer::Capture_Sorted_Batch_Snapshot(rb_state, render_state);
 	return rb_state;
 }
 
@@ -512,12 +426,10 @@ static bool Same_Render_State(const RenderStateStruct& a, const RenderStateStruc
 		return false;
 	}
 
-#if defined(GGC_RENDER_BACKEND_BGFX)
-	if (a.sorted_draw_flags != b.sorted_draw_flags)
+	if (!Renderer::Sorted_Render_States_Match(a, b))
 	{
 		return false;
 	}
-#endif
 
 	for (int i = 0; i < Renderer::Get_Max_Textures_Per_Pass(); ++i)
 	{
@@ -548,6 +460,28 @@ static void Apply_Render_State(SortingNodeStruct* state)
 	Renderer::Apply_Sorted_Batch_State(state->render_backend_state);
 }
 
+#if defined(GENONLINE)
+// GenOnline @performance bobtista 22/12/2026 Two nodes share a batch class only when the draw loop below would merge them.
+static bool Same_Sorting_Node_State(unsigned node_a, unsigned node_b)
+{
+	const SortingNodeStruct* a = overlapping_nodes[node_a];
+	const SortingNodeStruct* b = overlapping_nodes[node_b];
+	if (a->sorting_state.material == nullptr || b->sorting_state.material == nullptr)
+	{
+		return false;
+	}
+	if (!Same_Render_State(a->sorting_state, b->sorting_state))
+	{
+		return false;
+	}
+	if (!Renderer::Sorted_Batch_Snapshots_Match(a->render_backend_state, b->render_backend_state))
+	{
+		return false;
+	}
+	return true;
+}
+#endif
+
 // ----------------------------------------------------------------------------
 
 void SortingRendererClass::Flush_Sorting_Pool()
@@ -566,6 +500,19 @@ void SortingRendererClass::Flush_Sorting_Pool()
 		vertexAllocCount = overlapping_vertex_count;
 	WWASSERT(DEFAULT_SORTING_VERTEX_COUNT == 1 || vertexAllocCount <= DEFAULT_SORTING_VERTEX_COUNT);
 	DynamicVBAccessClass dyn_vb_access(BUFFER_TYPE_DYNAMIC_DX8,dynamic_fvf_type,vertexAllocCount/*overlapping_vertex_count*/);
+#if defined(GENONLINE)
+	// GenOnline @performance bobtista 22/12/2026 Batching projects every pool vertex to the screen to find the triangles that can move.
+	bool genonline_batch = GenOnlineSortedBatch::Is_Enabled();
+	if (genonline_batch)
+	{
+		Matrix4x4 projection;
+		genonline_batch = Renderer::Get_Sorted_Reorder_Projection(projection);
+		if (genonline_batch)
+		{
+			GenOnlineSortedBatch::Begin(projection,overlapping_node_count,overlapping_vertex_count);
+		}
+	}
+#endif
 	{
 		DynamicVBAccessClass::WriteLockClass lock(&dyn_vb_access);
 		VertexFormatXYZNDUV2* dest_verts=(VertexFormatXYZNDUV2 *)lock.Get_Formatted_Vertex_Array();
@@ -590,6 +537,15 @@ void SortingRendererClass::Flush_Sorting_Pool()
 			dest_verts += state->vertex_count;
 
 			const Matrix4x4 mtx=To_Matrix4x4(state->sorting_state.view)*To_Matrix4x4(state->sorting_state.world);
+#if defined(GENONLINE)
+			if (genonline_batch)
+			{
+				bool screen_box;
+				bool additive;
+				Renderer::Get_Sorted_Reorder_Node(state->render_backend_state,screen_box,additive);
+				GenOnlineSortedBatch::Add_Node(node_id,src_verts,state->vertex_count,vertex_array_offset,mtx,state->sorting_state.shader,screen_box,additive);
+			}
+#endif
 
 			unsigned short* indices=nullptr;
 			SortingIndexBufferClass* index_buffer=static_cast<SortingIndexBufferClass*>(state->sorting_state.index_buffer);
@@ -652,6 +608,12 @@ void SortingRendererClass::Flush_Sorting_Pool()
 	}
 
 	Sort(tis, tis + overlapping_polygon_count);
+#if defined(GENONLINE)
+	if (genonline_batch)
+	{
+		GenOnlineSortedBatch::Classify_Nodes(Same_Sorting_Node_State);
+	}
+#endif
 
 	// TheSuperHackers @fix stephanmeesters 10/06/2026
 	// Split rendering into chunks to prevent a crash when exceeding the 16-bit index buffer limit.
@@ -665,6 +627,24 @@ void SortingRendererClass::Flush_Sorting_Pool()
 			chunkCount = MAX_INDEX_CHUNK / 3;
 		}
 		const unsigned chunkEnd = chunkOffset + chunkCount;
+#if defined(GENONLINE)
+		// GenOnline @performance bobtista 22/12/2026 Reorders the chunk so the draw loop below finds longer runs of one render state.
+		if (genonline_batch)
+		{
+			static std::vector<TempIndexStruct> genonline_chunk;
+			genonline_chunk.assign(tis + chunkOffset, tis + chunkEnd);
+			for (unsigned a=0;a<chunkCount;++a)
+			{
+				const TempIndexStruct& t=genonline_chunk[a];
+				GenOnlineSortedBatch::Add_Triangle(t.tri.i,t.tri.j,t.tri.k,t.idx);
+			}
+			const unsigned* order=GenOnlineSortedBatch::Build_Order();
+			for (unsigned a=0;a<chunkCount;++a)
+			{
+				tis[chunkOffset + a]=genonline_chunk[order[a]];
+			}
+		}
+#endif
 
 		DynamicIBAccessClass dyn_ib_access(BUFFER_TYPE_DYNAMIC_DX8,chunkCount*3);
 		{
@@ -697,12 +677,10 @@ void SortingRendererClass::Flush_Sorting_Pool()
 				{
 					break;
 				}
-#if defined(GGC_RENDER_BACKEND_BGFX)
-				if (node != start_node && !Sorted_Material_Snapshots_Match(start_node->render_backend_state.material_snapshot, node->render_backend_state.material_snapshot))
+				if (node != start_node && !Renderer::Sorted_Batch_Snapshots_Match(start_node->render_backend_state, node->render_backend_state))
 				{
 					break;
 				}
-#endif
 			}
 
 			Apply_Render_State(start_node);

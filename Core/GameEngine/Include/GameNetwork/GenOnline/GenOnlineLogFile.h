@@ -7,6 +7,7 @@
 #include <intrin.h>
 #else
 #include <chrono>
+#include <clocale>
 #include <ctime>
 #include <filesystem>
 #include <stdlib.h>
@@ -125,10 +126,11 @@ inline std::vector<std::string> GetSystemInfoLogLines()
 {
 	std::vector<std::string> lines;
 	const char* locale = getenv("LANG");
+	const char* characterLocale = setlocale(LC_CTYPE, nullptr);
 	lines.push_back("OS: " + GetOsVersionForLog());
 	lines.push_back("CPU: " + GetCpuBrandForLog());
 	lines.push_back("Physical RAM: " + GetPhysicalMemoryForLog());
-	lines.push_back("Locale: " + std::string(locale != nullptr ? locale : "unknown"));
+	lines.push_back("Locale: " + std::string(locale != nullptr ? locale : "unknown") + ", character locale " + std::string(characterLocale != nullptr ? characterLocale : "unknown"));
 	lines.push_back("Local UTC offset: " + GetLocalUtcOffsetString());
 	return lines;
 }
@@ -271,6 +273,15 @@ inline std::string GetProcessBitnessForLog()
 
 inline std::string GetCpuBrandForLog()
 {
+#if defined(_M_ARM64)
+	// ARM64 has no cpuid instruction, so Windows publishes the processor name in the registry.
+	char brand[128] = {};
+	DWORD brandSize = sizeof(brand);
+	if (RegGetValueA(HKEY_LOCAL_MACHINE, "HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\0", "ProcessorNameString", RRF_RT_REG_SZ, nullptr, brand, &brandSize) != ERROR_SUCCESS)
+	{
+		return "unknown";
+	}
+#else
 	int cpuInfo[4] = {};
 	__cpuid(cpuInfo, 0x80000000);
 	if (static_cast<unsigned int>(cpuInfo[0]) < 0x80000004)
@@ -284,6 +295,7 @@ inline std::string GetCpuBrandForLog()
 		__cpuid(cpuInfo, 0x80000002 + i);
 		memcpy(brand + i * 16, cpuInfo, sizeof(cpuInfo));
 	}
+#endif
 
 	std::string result(brand);
 	const size_t first = result.find_first_not_of(' ');

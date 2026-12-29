@@ -19,6 +19,7 @@
 #if defined(__APPLE__)
 #include <SDL3/SDL_metal.h>
 #endif
+#include <cmath>
 #include <cstdio>
 #include <cstdlib>
 #include <string>
@@ -52,6 +53,7 @@
 #endif
 #if defined(GENONLINE)
 #include "../GenOnlineInit.h"
+#include "GameNetwork/GenOnline/GenOnlineCharacterLocale.h"
 #include "GameNetwork/GenOnline/GenOnlineClientFile.h"
 #endif
 #if defined(GENONLINE_WEB_BROWSER)
@@ -183,6 +185,10 @@ static LONG WINAPI SDL3UnhandledExceptionFilter( struct _EXCEPTION_POINTERS *e_i
 
 int main(int argc, char **argv)
 {
+#if defined(GENONLINE)
+	// GenOnline @bugfix Okladnoj 23/12/2026 The text formatting of the game, chat lines first, needs a character locale that encodes all of Unicode.
+	GenOnlineCharacterLocale::Apply();
+#endif
 #if !defined(_WIN32)
 	__argc = argc;
 	__argv = argv;
@@ -361,7 +367,7 @@ int main(int argc, char **argv)
 	{
 		windowFlags |= SDL_WINDOW_HIDDEN;
 	}
-#if defined(__linux__)
+#if defined(__linux__) || defined(__APPLE__)
 	// On a scaled desktop the window is otherwise drawn at its size in points and the compositor stretches it.
 	// The game resolution then follows the window size in pixels, see W3DDisplay.
 	windowFlags |= SDL_WINDOW_HIGH_PIXEL_DENSITY;
@@ -390,7 +396,10 @@ int main(int argc, char **argv)
 #if defined(__APPLE__)
 	// Only the macOS window can be dragged to a new size. Elsewhere the minimum, in points, would clamp the
 	// game's own windowed sizes on a scaled desktop, where 800x600 pixels is fewer than 800x600 points.
-	SDL_SetWindowMinimumSize(TheSDL3Window, kMinWindowWidth, kMinWindowHeight);
+	// GenOnline @feature bobtista 22/12/2026 The minimum is a game resolution in pixels, and SDL takes it in points.
+	const float windowDensity = SDL_GetWindowPixelDensity(TheSDL3Window);
+	const float minimumDensity = windowDensity > 0.0f ? windowDensity : 1.0f;
+	SDL_SetWindowMinimumSize(TheSDL3Window, (int)std::ceil(kMinWindowWidth / minimumDensity), (int)std::ceil(kMinWindowHeight / minimumDensity));
 #endif
 
 #if defined(_WIN32)
