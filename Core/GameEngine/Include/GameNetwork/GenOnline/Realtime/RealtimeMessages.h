@@ -861,6 +861,7 @@ struct CreateLobbyRequest : WireObject
 	int preferred_port = 0;
 	LobbySettings settings;
 	bool require_anticheat = false;
+	int side_count = 0;
 
 	template <class V> void Fields(V& v)
 	{
@@ -872,6 +873,7 @@ struct CreateLobbyRequest : WireObject
 		v("preferred_port", preferred_port);
 		v("settings", settings);
 		v("require_anticheat", require_anticheat);
+		v("side_count", side_count);
 	}
 };
 

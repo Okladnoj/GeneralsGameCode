@@ -16,6 +16,7 @@
 #include "GameNetwork/GenOnline/Realtime/RealtimeLobbyMember.h"
 #include "GameNetwork/GenOnline/Realtime/RealtimeChatTranslations.h"
 #include "Common/LocalApiLive.h"
+#include "Common/PlayerTemplate.h"
 #include "GameClient/GenOnlineChatWrap.h"
 
 #include <algorithm>
@@ -1786,6 +1787,7 @@ void GenOnlineLobbyInterface::CreateLobby(UnicodeString strLobbyName, UnicodeStr
 			choices.maxCameraHeight = (int)GenOnlineServicesManager::Settings.Camera_GetMaxHeight_WhenLobbyHost();
 			request.settings = GenOnlineCreateLobbySettings(choices);
 			request.require_anticheat = bRequireEac;
+			request.side_count = ThePlayerTemplateStore->getPlayerTemplateCount();
 			InvokeLobbyHub(request, [onCreateResponse](const GenOnlineRealtime::InvokeOutcome& outcome)
 				{
 					// A create the hub may still complete leaves again, so the service never keeps a lobby the client gave up on.
